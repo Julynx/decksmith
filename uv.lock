@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12'",
@@ -22,6 +22,22 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/21/28/9b3f50ce0e048515135495f198351908d99540d69bfdc8c1d15b73dc55ce/blinker-1.9.0.tar.gz", hash = "sha256:b4ce2265a7abece45e7cc896e98dbebe6cead56bcf805a3d23136d145f5445bf", size = 22460, upload-time = "2024-11-08T17:25:47.436Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/10/cb/f2ad4230dc2eb1a74edf38f1a38b9b52277f75bef262d8908e60d957e13c/blinker-1.9.0-py3-none-any.whl", hash = "sha256:ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc", size = 8458, upload-time = "2024-11-08T17:25:46.184Z" },
+]
+
+[[package]]
+name = "boceto"
+version = "0.1.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "click" },
+    { name = "jval" },
+    { name = "pillow" },
+    { name = "platformdirs" },
+    { name = "ruamel-yaml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f7/1d/babc689ead5fae27e0915042257caaab499af19569e1e01361a77eb1f2d5/boceto-0.1.2.tar.gz", hash = "sha256:dde94b63aba51d60612c038a7967195d3e698844cd17b61de800a668b1a3a009", size = 23351751, upload-time = "2026-12-17T22:14:02.729Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5e/6e/cda8cc1ad68cca3c52ec22cc2181e59620c19d08802357b90e859cc5c946/boceto-0.1.2-py3-none-any.whl", hash = "sha256:adddf03b923fd2110f76a36ada08851e6f8f280f845e2de26c4c7ca3822d7301", size = 38579, upload-time = "2026-12-17T22:13:58.601Z" },
 ]
 
 [[package]]
@@ -113,9 +129,10 @@ wheels = [
 
 [[package]]
 name = "decksmith"
-version = "0.9.9"
+version = "0.9.10"
 source = { editable = "." }
 dependencies = [
+    { name = "boceto" },
     { name = "click" },
     { name = "crossfiledialog" },
     { name = "flask" },
@@ -144,6 +161,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "boceto" },
     { name = "click" },
     { name = "crossfiledialog", specifier = ">=1.1.0" },
     { name = "flask", specifier = ">=3.1.2" },
