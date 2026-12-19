@@ -129,7 +129,7 @@ wheels = [
 
 [[package]]
 name = "decksmith"
-version = "0.9.10"
+version = "0.9.12"
 source = { editable = "." }
 dependencies = [
     { name = "boceto" },
