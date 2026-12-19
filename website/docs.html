@@ -87,6 +87,7 @@
         <ul>
           <li><a href="#deck-yaml-syntax">Structure</a></li>
           <li><a href="#common-attributes">Common attributes</a></li>
+          <li><a href="#colors">Colors</a></li>
           <li><a href="#positioning">Positioning</a></li>
           <li><a href="#text">Text</a></li>
           <li><a href="#images">Images</a></li>
@@ -205,9 +206,70 @@ type: text | image | ..
 position: [0, 0]
 relative_to: ["&lt;id&gt;", "&lt;anchor&gt;"]
 anchor: top-left | center | ..
+opacity: 100
+rotation: 0
+blur: 0
+shadow:
+  offset: [3, 3]
+  blur: 3
+  color: [0, 0, 0]
 
 # They can also have other attributes specific to their type
 # ...</code></pre>
+            <p>
+              The <code>opacity</code> attribute sets the element transparency
+              as a percentage (<code>0</code> to <code>100</code>).
+            </p>
+            <p>
+              The <code>rotation</code> attribute rotates the whole element
+              around its center, in degrees, counter-clockwise.
+            </p>
+            <p>
+              The <code>blur</code> attribute applies a Gaussian blur of the
+              given radius to the whole element.
+            </p>
+            <p>
+              The <code>shadow</code> attribute draws a drop shadow under the
+              element, shifted by <code>offset</code> (in pixels), softened by
+              <code>blur</code> and drawn in <code>color</code>.
+            </p>
+            <p>
+              Effects decorate the element without changing its geometry: the
+              element stays anchored to its position, and its bounding box
+              (used by <code>relative_to</code>) is unaffected.
+            </p>
+          </section>
+
+          <section id="colors">
+            <h3>Colors</h3>
+            <p>
+              Every color accepts a component list <code>[r, g, b]</code> or
+              <code>[r, g, b, a]</code>, a hexadecimal string
+              (<code>#rgb</code>, <code>#rgba</code>, <code>#rrggbb</code>,
+              <code>#rrggbbaa</code>) or a named color: <code>black</code>,
+              <code>white</code>, <code>red</code>, <code>green</code>,
+              <code>lime</code>, <code>blue</code>, <code>yellow</code>,
+              <code>cyan</code>, <code>magenta</code>, <code>orange</code>,
+              <code>purple</code>, <code>pink</code>, <code>brown</code>,
+              <code>gray</code>/<code>grey</code>,
+              <code>lightgray</code>/<code>lightgrey</code>,
+              <code>darkgray</code>/<code>darkgrey</code>,
+              <code>transparent</code>.
+            </p>
+            <p>
+              The fill <code>color</code> of any element can also be a gradient
+              object:
+            </p>
+            <pre><code class="language-yaml">color:
+  gradient: linear   # or radial
+  from: "#ff0000"    # color at the gradient start
+  to: "#0000ff"      # color at the gradient end
+  angle: 45          # optional, linear only, in degrees, 0 = top-to-bottom</code></pre>
+            <p>
+              Radial gradients radiate from the element center outwards.
+              <code>stroke_color</code>, <code>outline_color</code> and
+              <code>shadow.color</code> only accept plain colors.
+            </p>
           </section>
 
           <section id="positioning">
@@ -238,6 +300,11 @@ anchor: top-left | center | ..
               <code>anchor</code> and the <code>relative_to</code> anchor for
               the other element.
             </p>
+            <p>
+              Coordinates also accept percentages: <code>"50%"</code> resolves
+              to half the canvas width for the horizontal axis and half the
+              canvas height for the vertical axis.
+            </p>
           </section>
 
           <section id="text">
@@ -254,12 +321,14 @@ position: [0, 0]
 # "text" specific attributes:
 text: "Hello, world!"
 color: [0, 0, 0]
-font_path: arial.ttf
+font_path: arial.ttf       # or a list of candidates tried in order
 font_size: 10
 font_variant: Regular | Bold | ..
 line_spacing: 4
+letter_spacing: 0
 width: 300
-align: left | center | justify | ..
+overflow: wrap | fit | crop | overflow
+align: left | center | right
 stroke_width: 1
 stroke_color: [255, 255, 255]</code></pre>
             <p>
@@ -267,8 +336,19 @@ stroke_color: [255, 255, 255]</code></pre>
               in pixels between lines of text.
             </p>
             <p>
+              The <code>letter_spacing</code> attribute defines the extra
+              horizontal space in pixels between characters.
+            </p>
+            <p>
               The <code>width</code> attribute limits the width in pixels for
-              each line before the text wraps to the next line.
+              each line. The <code>overflow</code> attribute defines what
+              happens when the text exceeds it: <code>wrap</code> breaks the
+              text into several lines, <code>fit</code> scales the font down so
+              it fits, <code>crop</code> cuts the text off at the limit, and
+              <code>overflow</code> lets the text extend beyond it.
+              <code>true</code>/<code>1</code>/<code>yes</code> are aliases for
+              <code>overflow</code> and <code>false</code>/<code>0</code>/
+              <code>no</code> are aliases for <code>crop</code>.
             </p>
           </section>
 
@@ -296,13 +376,31 @@ filters:
   rotate: 90
   flip: horizontal | vertical
   resize: [400, 400]
-  opacity: 50</code></pre>
+  opacity: 50
+  saturate: 1.5
+  contrast: 1.2
+  brightness: 0.8
+  greyscale: true
+  blur: 2</code></pre>
             <p>
               Positive values in a <code>crop_xxxx</code> filter will cut
               rows/columns of pixels from that side of the image moving inwards,
               while negative values will add rows/columns of transparent pixels
               to that side of the image moving outwards.
             </p>
+            <p>
+              The <code>crop_box</code> filter keeps the rectangle
+              <code>[x, y, w, h]</code> of the source image, padding the outside
+              with transparency.
+            </p>
+            <p>
+              The <code>saturate</code>, <code>contrast</code> and
+              <code>brightness</code> filters are multipliers (<code>1</code>
+              leaves the image unchanged). The <code>greyscale</code> filter
+              converts the image to greyscale, and <code>blur</code> applies a
+              Gaussian blur of the given radius.
+            </p>
+            <p>Unknown filter names raise an error.</p>
           </section>
 
           <section id="shapes">
@@ -322,6 +420,31 @@ outline_width: 2
 
 # Each type of shape has its own specific attributes
 # ...</code></pre>
+            <p>
+              The fill <code>color</code> accepts a plain color or a gradient
+              object (see <a href="#colors">Colors</a>).
+            </p>
+
+            <div class="sub-section">
+              <h4>Line</h4>
+              <p>
+                The <code>line</code> shape is drawn diagonally inside the
+                rectangle given by <code>position</code>:
+                <code>[x1, y1, x2, y2]</code> are the two opposite corners.
+              </p>
+              <pre><code class="language-yaml"># ... (common attributes) ...
+    
+# Attributes specific to lines:
+position: [100, 100, 160, 140]
+thickness: 2</code></pre>
+              <p>
+                With <code>relative_to</code>, the whole rectangle moves as a
+                block: the coordinates become offsets from the resolved anchor
+                point. The <code>anchor</code> attribute places the selected
+                anchor point of the line's bounding box on
+                <code>(position[0], position[1])</code>.
+              </p>
+            </div>
 
             <div class="sub-section">
               <h4>Circle</h4>
@@ -368,8 +491,10 @@ points: [[0, -100], [30, -30], [100, -30], [40, 20],
               <p>
                 The <code>regular-polygon</code> shape is constructed from a
                 bounding circle (center <code>position</code>,
-                <code>radius</code>), a certain number of <code>sides</code>,
-                and a <code>rotation</code> angle.
+                <code>radius</code>) and a certain number of
+                <code>sides</code>. Like every element, it can be rotated with
+                the top-level <code>rotation</code> attribute (degrees,
+                counter-clockwise around its center).
               </p>
               <pre><code class="language-yaml"># ... (common attributes) ...
     

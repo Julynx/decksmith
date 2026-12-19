@@ -7,10 +7,12 @@
   - [Creating a project](#creating-a-project)
 - [`deck.yaml` syntax](#deckyaml-syntax)
   - [Common attributes](#common-attributes)
+  - [Colors](#colors)
   - [Positioning](#positioning)
   - [Text](#text)
   - [Images](#images)
   - [Shapes](#shapes)
+    - [Line](#line)
     - [Circle](#circle)
     - [Ellipse](#ellipse)
     - [Polygon](#polygon)
@@ -89,10 +91,43 @@ type: text | image | ..
 position: [0, 0]
 relative_to: ["<id>", "<anchor>"]
 anchor: top-left | center | ..
+opacity: 100
+rotation: 0
+blur: 0
+shadow:
+  offset: [3, 3]
+  blur: 3
+  color: [0, 0, 0]
 
 # They can also have other attributes specific to their type
 # ...
 ```
+
+The `opacity` attribute sets the element transparency as a percentage (`0` to `100`).
+
+The `rotation` attribute rotates the whole element around its center, in degrees, counter-clockwise.
+
+The `blur` attribute applies a Gaussian blur of the given radius to the whole element.
+
+The `shadow` attribute draws a drop shadow under the element, shifted by `offset` (in pixels), softened by `blur` and drawn in `color`.
+
+Effects decorate the element without changing its geometry: the element stays anchored to its position, and its bounding box (used by `relative_to`) is unaffected.
+
+### Colors
+
+Every color accepts a component list `[r, g, b]` or `[r, g, b, a]`, a hexadecimal string (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`) or a named color: `black`, `white`, `red`, `green`, `lime`, `blue`, `yellow`, `cyan`, `magenta`, `orange`, `purple`, `pink`, `brown`, `gray`/`grey`, `lightgray`/`lightgrey`, `darkgray`/`darkgrey`, `transparent`.
+
+The fill `color` of any element can also be a gradient object:
+
+```yaml
+color:
+  gradient: linear   # or radial
+  from: "#ff0000"    # color at the gradient start
+  to: "#0000ff"      # color at the gradient end
+  angle: 45          # optional, linear only, in degrees, 0 = top-to-bottom
+```
+
+Radial gradients radiate from the element center outwards. `stroke_color`, `outline_color` and `shadow.color` only accept plain colors.
 
 ### Positioning
 
@@ -112,6 +147,8 @@ The possible anchors are:
 
 The `relative_to` attribute allows positioning elements relative to other elements by referencing their `id`, and an `anchor` point for the referenced element. The element will be positioned according to its own `anchor` and the `relative_to` anchor for the other element.
 
+Coordinates also accept percentages: `"50%"` resolves to half the canvas width for the horizontal axis and half the canvas height for the vertical axis.
+
 ### Text
 
 An element of type `text` can have the following attributes:
@@ -125,19 +162,23 @@ position: [0, 0]
 # "text" specific attributes:
 text: "Hello, world!"
 color: [0, 0, 0]
-font_path: arial.ttf
+font_path: arial.ttf       # or a list of candidates tried in order
 font_size: 10
 font_variant: Regular | Bold | ..
 line_spacing: 4
+letter_spacing: 0
 width: 300
-align: left | center | justify | ..
+overflow: wrap | fit | crop | overflow
+align: left | center | right
 stroke_width: 1
 stroke_color: [255, 255, 255]
 ```
 
 The `line_spacing` attribute defines the vertical space in pixels between lines of text.
 
-The `width` attribute limits the width in pixels for each line before the text wraps to the next line.
+The `letter_spacing` attribute defines the extra horizontal space in pixels between characters.
+
+The `width` attribute limits the width in pixels for each line. The `overflow` attribute defines what happens when the text exceeds it: `wrap` breaks the text into several lines, `fit` scales the font down so it fits, `crop` cuts the text off at the limit, and `overflow` lets the text extend beyond it. `true`/`1`/`yes` are aliases for `overflow` and `false`/`0`/`no` are aliases for `crop`.
 
 ### Images
 
@@ -163,9 +204,20 @@ filters:
   flip: horizontal | vertical
   resize: [400, 400]
   opacity: 50
+  saturate: 1.5
+  contrast: 1.2
+  brightness: 0.8
+  greyscale: true
+  blur: 2
 ```
 
 Positive values in a `crop_xxxx` filter will cut rows/columns of pixels from that side of the image moving inwards, while negative values will add rows/columns of transparent pixels to that side of the image moving outwards.
+
+The `crop_box` filter keeps the rectangle `[x, y, w, h]` of the source image, padding the outside with transparency.
+
+The `saturate`, `contrast` and `brightness` filters are multipliers (`1` leaves the image unchanged). The `greyscale` filter converts the image to greyscale, and `blur` applies a Gaussian blur of the given radius.
+
+Unknown filter names raise an error.
 
 ### Shapes
 
@@ -187,6 +239,22 @@ outline_width: 2
 # Each type of shape has its own specific attributes
 # ...
 ```
+
+The fill `color` accepts a plain color or a gradient object (see Colors).
+
+#### Line
+
+The `line` shape is drawn diagonally inside the rectangle given by `position`: `[x1, y1, x2, y2]` are the two opposite corners.
+
+```yaml
+# ... (common attributes) ...
+
+# Attributes specific to lines:
+position: [100, 100, 160, 140]
+thickness: 2
+```
+
+With `relative_to`, the whole rectangle moves as a block: the coordinates become offsets from the resolved anchor point. The `anchor` attribute places the selected anchor point of the line's bounding box on `(position[0], position[1])`.
 
 #### Circle
 
@@ -226,7 +294,7 @@ points: [[0, -100], [30, -30], [100, -30], [40, 20],
 
 #### Regular polygon
 
-The `regular-polygon` shape is constructed from a bounding circle (center `position`, `radius`), a certain number of `sides`, and a `rotation` angle.
+The `regular-polygon` shape is constructed from a bounding circle (center `position`, `radius`) and a certain number of `sides`. Like every element, it can be rotated with the top-level `rotation` attribute (degrees, counter-clockwise around its center).
 
 ```yaml
 # ... (common attributes) ...

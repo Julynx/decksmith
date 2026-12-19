@@ -1,6 +1,6 @@
 [project]
 name = "decksmith"
-version = "0.9.10"
+version = "0.9.11"
 description = "A command-line application to dynamically generate decks of cards from a YAML specification and a CSV data file, inspired by nandeck."
 authors = [
     {name = "Julio Cabria", email = "juliocabria@tutanota.com"},
@@ -9,11 +9,11 @@ license = "GPL-2.0-only"
 readme = "docs/README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "boceto",
+    "boceto>=0.2.0",
     "click",
     "crossfiledialog>=1.1.0",
     "flask>=3.1.2",
-    "jval==1.0.6",
+    "jval>=1.0.8",
     "pandas",
     "pillow>=11.3.0",
     "platformdirs>=4.5.1",
