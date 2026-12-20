@@ -6,7 +6,7 @@
     <title>Documentation - DeckSmith Card Generator</title>
     <meta
       name="description"
-      content="Comprehensive documentation for DeckSmith. Learn how to create card layouts using YAML, import data from CSV, and generate decks."
+      content="Documentation for DeckSmith. Learn the deck.yaml syntax, import data from CSV, and generate decks of cards."
     />
     <meta
       name="keywords"
@@ -52,17 +52,23 @@
     <link rel="icon" type="image/x-icon" href="assets/decksmith.ico" />
   </head>
 
-  <body>
+  <body class="docs-page">
+    <a class="skip-link" href="#docs-content">Skip to content</a>
     <nav class="navbar">
       <div class="container">
         <a href="index.html" class="logo">
           <img src="assets/decksmith.ico" alt="DeckSmith Logo" />
           <span>DeckSmith</span>
         </a>
-        <button class="mobile-menu-btn" aria-label="Toggle navigation">
+        <button
+          class="mobile-menu-btn"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
           <i class="fas fa-bars"></i>
         </button>
-        <div class="nav-links">
+        <div class="nav-links" id="nav-links">
           <a href="index.html">Home</a>
           <a href="docs.html" class="active">Docs</a>
           <a href="https://github.com/Julynx/decksmith" target="_blank"
@@ -71,484 +77,568 @@
         </div>
       </div>
     </nav>
+    <div class="docs-progress" aria-hidden="true">
+      <span id="docs-progress-bar"></span>
+    </div>
 
     <div class="docs-layout">
-      <button class="docs-mobile-toggle" style="display: none">
+      <button
+        class="docs-mobile-toggle"
+        style="display: none"
+        aria-expanded="false"
+        aria-controls="sidebar"
+      >
         <i class="fas fa-list"></i> Table of Contents
       </button>
-      <aside class="sidebar">
-        <h3>Getting Started</h3>
+      <aside class="sidebar" id="sidebar">
+                <h3>Getting Started</h3>
         <ul>
           <li><a href="#getting-started" class="active">Introduction</a></li>
           <li><a href="#installation">Installation</a></li>
           <li><a href="#creating-a-project">Creating a project</a></li>
         </ul>
-        <h3>deck.yaml syntax</h3>
+        <h3>Syntax Guide</h3>
         <ul>
           <li><a href="#deck-yaml-syntax">Structure</a></li>
-          <li><a href="#common-attributes">Common attributes</a></li>
-          <li><a href="#colors">Colors</a></li>
+          <li><a href="#common-attributes">Common element properties</a></li>
           <li><a href="#positioning">Positioning</a></li>
+          <li><a href="#colors">Colors and gradients</a></li>
           <li><a href="#text">Text</a></li>
           <li><a href="#images">Images</a></li>
           <li><a href="#shapes">Shapes</a></li>
         </ul>
-        <h3>Basic example</h3>
+        <h3>Examples</h3>
         <ul>
-          <li><a href="#basic-example">Example with deck.csv</a></li>
+          <li><a href="#basic-example">Basic example with CSV</a></li>
+        </ul>
+        <h3>Building a Deck</h3>
+        <ul>
           <li><a href="#building-the-deck">Building the deck</a></li>
           <li><a href="#exporting-to-pdf">Exporting to PDF</a></li>
         </ul>
+        <h3>Going Further</h3>
+        <ul>
+          <li><a href="#practical-example">Event badge example</a></li>
+        </ul>
+        <h3>Troubleshooting</h3>
+        <ul>
+          <li><a href="#troubleshooting">Common errors</a></li>
+        </ul>
       </aside>
 
-      <main class="docs-content">
-        <div class="docs-card">
+      <main class="docs-content" id="docs-content" tabindex="-1">
+                <div class="docs-card">
           <section id="getting-started">
-            <h1>Getting Started</h1>
-            <p>
-              Welcome to the DeckSmith documentation. This guide will help you
-              get started with creating your own card decks using simple
-              configuration files.
-            </p>
+            <div class="docs-header">
+              <h1>Getting Started</h1>
+              <a class="btn btn-secondary docs-download" href="docs.md" download="decksmith-docs.md" aria-label="Download Markdown"><i class="fas fa-download"></i> Markdown</a>
+            </div>
+            <p>DeckSmith generates a deck of card images from two files: <code>deck.yaml</code> defines the layout of one card, and <code>deck.csv</code> supplies the data for each card.</p>
           </section>
 
           <section id="installation">
             <h2>Installation</h2>
-
-            <div class="sub-section">
-              <h3>Windows</h3>
-              <p>Download and run the installer.</p>
-              <p>
-                <a
-                  href="https://github.com/julynx/decksmith/releases/latest/download/DeckSmith_Setup.exe"
-                  class="btn btn-primary btn-windows"
-                >
-                  <i class="fab fa-windows"></i> Download for Windows
-                </a>
-              </p>
-              <p>
-                Once installed, you can launch DeckSmith from the Start Menu.
-              </p>
-            </div>
-
-            <div class="sub-section">
-              <h3>PyPI (Linux/Universal)</h3>
-              <p>Install DeckSmith via pip:</p>
-              <pre><code class="language-bash">pip install decksmith</code></pre>
-              <p>To launch the GUI, run:</p>
-              <pre><code class="language-bash">decksmith --gui</code></pre>
-            </div>
+            <div class="sub-section" id="windows"><h3>Windows</h3><p>Download and run the installer.</p><p><a class="btn btn-primary btn-windows" href="https://github.com/julynx/decksmith/releases/latest/download/DeckSmith_Setup.exe"><i class="fab fa-windows"></i> Download for Windows</a></p><p>Once installed, launch DeckSmith from the Start Menu.</p></div>
+            <div class="sub-section" id="pypi-linuxuniversal"><h3>PyPI (Linux/Universal)</h3><p>Install DeckSmith with pip (requires Python 3.11 or newer):</p><pre><code class="language-bash">pip install decksmith
+</code></pre><p>Launch the graphical interface with:</p><pre><code class="language-bash">decksmith --gui
+</code></pre></div>
           </section>
 
           <section id="creating-a-project">
             <h2>Creating a project</h2>
-            <p>
-              To create a new project in the GUI, click the
-              <strong>New Project</strong> button on the welcome screen or the
-              <strong>New</strong> button in the top header. Select a
-              destination folder and enter a name for your project.
-            </p>
-            <div class="cli-section">
-              <button class="cli-toggle">
-                Show CLI Instructions <i class="fas fa-chevron-down"></i>
-              </button>
-              <div class="cli-content">
-                <p>
-                  Create a new folder and run
-                  <code>decksmith init</code> inside.
-                </p>
-                <p>This will create two different files:</p>
-                <p>
-                  <code>deck.yaml</code> defines the structure for the cards in
-                  the deck. The different elements that compose a card, such as
-                  text blocks, images, and shapes, are declared here, along with
-                  their sizes, positions, and other attributes. Edit this file
-                  with your favorite text editor to add and remove elements or
-                  modify their properties.
-                </p>
-                <p>
-                  <code>deck.csv</code> is a data file that holds the contents
-                  for the cards of the deck, with each row representing one
-                  card. The columns of this file represent dynamic fields that
-                  can be referenced in the YAML by name as
-                  <code>%column_name%</code>. Adding a new card to the deck is
-                  as easy as creating a new row in this file.
-                </p>
-              </div>
-            </div>
+            <p>In the GUI, click <strong>New Project</strong> on the welcome screen or <strong>New</strong> in the top header. Choose a destination folder and enter a project name. DeckSmith creates <code>deck.yaml</code> and <code>deck.csv</code> there.</p>
+            <div class="cli-section"><button class="cli-toggle">Show CLI Instructions <i class="fas fa-chevron-down"></i></button><div class="cli-content"><p>Create a folder and run <code>decksmith init</code> inside it. This creates two files:</p>
+<ul>
+<li><code>deck.yaml</code> defines the card layout: its canvas, elements, styles, and positions.</li>
+<li><code>deck.csv</code> holds the data for the deck. It is a semicolon-separated table with a header row and one row per card. Columns can be referenced in <code>deck.yaml</code> as <code>%column_name%</code>.</li>
+</ul></div></div>
+            <p>Image and font paths in <code>deck.yaml</code> are resolved relative to the folder that contains <code>deck.yaml</code>.</p>
           </section>
         </div>
 
         <div class="docs-card">
           <section id="deck-yaml-syntax">
-            <h2><code>deck.yaml</code> syntax</h2>
-            <p>The basic structure of a card is defined as:</p>
+            <h2>Syntax Guide: <code>deck.yaml</code></h2>
+            <p>A <code>deck.yaml</code> file describes one card. DeckSmith renders the same layout once per row of <code>deck.csv</code>, replacing macros with each row's values.</p>
             <pre><code class="language-yaml">width: 250
 height: 350
-background_color: [255, 255, 255, 0]
+background_color: "#ffffff"
 elements:
-  # &lt;- Card elements go here, like images, text, shapes, etc.</code></pre>
-            <p>
-              The <code>elements</code> array can contain objects of different
-              types, such as <code>text</code>, <code>image</code>,
-              <code>circle</code>, <code>rectangle</code>, etc.
-            </p>
+  - type: text
+    text: "Hello, world!"
+    position: [125, 25]
+    anchor: top-center
+</code></pre>
+            <div class="table-wrapper"><table><caption class="sr-only">Canvas keys</caption>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><code>width</code>, <code>height</code></th>
+<td data-label="Required">Yes</td>
+<td data-label="Default">-</td>
+<td data-label="Description">Canvas size in pixels.</td>
+</tr>
+<tr>
+<th scope="row"><code>background_color</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">transparent</td>
+<td data-label="Description">Canvas background. Accepts any plain color.</td>
+</tr>
+<tr>
+<th scope="row"><code>id</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">-</td>
+<td data-label="Description">Name for the canvas, so elements can position relative to it, for example <code>relative_to: [canvas, top-center]</code>. Its bounding box is the whole card.</td>
+</tr>
+<tr>
+<th scope="row"><code>elements</code></th>
+<td data-label="Required">Yes</td>
+<td data-label="Default">-</td>
+<td data-label="Description">List of elements. Elements are drawn in list order, so later elements appear on top of earlier ones.</td>
+</tr>
+</tbody>
+</table></div>
           </section>
 
           <section id="common-attributes">
-            <h3>Common attributes</h3>
-            <p>
-              All elements, regardless of their type, share the following
-              attributes:
-            </p>
-            <pre><code class="language-yaml">id: example-element
-type: text | image | ..
-position: [0, 0]
-relative_to: ["&lt;id&gt;", "&lt;anchor&gt;"]
-anchor: top-left | center | ..
-opacity: 100
-rotation: 0
-blur: 0
-shadow:
-  offset: [3, 3]
-  blur: 3
-  color: [0, 0, 0]
-
-# They can also have other attributes specific to their type
-# ...</code></pre>
-            <p>
-              The <code>opacity</code> attribute sets the element transparency
-              as a percentage (<code>0</code> to <code>100</code>).
-            </p>
-            <p>
-              The <code>rotation</code> attribute rotates the whole element
-              around its center, in degrees, counter-clockwise.
-            </p>
-            <p>
-              The <code>blur</code> attribute applies a Gaussian blur of the
-              given radius to the whole element.
-            </p>
-            <p>
-              The <code>shadow</code> attribute draws a drop shadow under the
-              element, shifted by <code>offset</code> (in pixels), softened by
-              <code>blur</code> and drawn in <code>color</code>.
-            </p>
-            <p>
-              Effects decorate the element without changing its geometry: the
-              element stays anchored to its position, and its bounding box
-              (used by <code>relative_to</code>) is unaffected.
-            </p>
-          </section>
-
-          <section id="colors">
-            <h3>Colors</h3>
-            <p>
-              Every color accepts a component list <code>[r, g, b]</code> or
-              <code>[r, g, b, a]</code>, a hexadecimal string
-              (<code>#rgb</code>, <code>#rgba</code>, <code>#rrggbb</code>,
-              <code>#rrggbbaa</code>) or a named color: <code>black</code>,
-              <code>white</code>, <code>red</code>, <code>green</code>,
-              <code>lime</code>, <code>blue</code>, <code>yellow</code>,
-              <code>cyan</code>, <code>magenta</code>, <code>orange</code>,
-              <code>purple</code>, <code>pink</code>, <code>brown</code>,
-              <code>gray</code>/<code>grey</code>,
-              <code>lightgray</code>/<code>lightgrey</code>,
-              <code>darkgray</code>/<code>darkgrey</code>,
-              <code>transparent</code>.
-            </p>
-            <p>
-              The fill <code>color</code> of any element can also be a gradient
-              object:
-            </p>
-            <pre><code class="language-yaml">color:
-  gradient: linear   # or radial
-  from: "#ff0000"    # color at the gradient start
-  to: "#0000ff"      # color at the gradient end
-  angle: 45          # optional, linear only, in degrees, 0 = top-to-bottom</code></pre>
-            <p>
-              Radial gradients radiate from the element center outwards.
-              <code>stroke_color</code>, <code>outline_color</code> and
-              <code>shadow.color</code> only accept plain colors.
-            </p>
+            <h3>Common element properties</h3>
+            <p>Every element accepts these properties, whatever its type.</p>
+            <div class="table-wrapper"><table><caption class="sr-only">Common element properties</caption>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><code>type</code></th>
+<td data-label="Required">Yes</td>
+<td data-label="Default">-</td>
+<td data-label="Description">One of <code>text</code>, <code>image</code>, <code>rectangle</code>, <code>circle</code>, <code>ellipse</code>, <code>line</code>, <code>polygon</code>, <code>regular-polygon</code>.</td>
+</tr>
+<tr>
+<th scope="row"><code>id</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">-</td>
+<td data-label="Description">Name that later elements can reference in <code>relative_to</code>.</td>
+</tr>
+<tr>
+<th scope="row"><code>position</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>[0, 0]</code></td>
+<td data-label="Description"><code>[x, y]</code> placement in pixels. Lines use <code>[x1, y1, x2, y2]</code>. See <a href="#positioning">Positioning</a>.</td>
+</tr>
+<tr>
+<th scope="row"><code>relative_to</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">canvas top-left</td>
+<td data-label="Description"><code>[id, anchor]</code>: reference element and the point on it that <code>position</code> is measured from. The referenced element must appear earlier in <code>elements</code>, or be the canvas <code>id</code>.</td>
+</tr>
+<tr>
+<th scope="row"><code>anchor</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">top-left</td>
+<td data-label="Description">Point of this element placed at the resolved position: <code>top-left</code>, <code>top-center</code>, <code>top-right</code>, <code>middle-left</code>, <code>center</code>, <code>middle-right</code>, <code>bottom-left</code>, <code>bottom-center</code>, <code>bottom-right</code>.</td>
+</tr>
+<tr>
+<th scope="row"><code>opacity</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>100</code></td>
+<td data-label="Description">Opacity percentage for the whole element, from <code>0</code> to <code>100</code>.</td>
+</tr>
+<tr>
+<th scope="row"><code>rotation</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>0</code></td>
+<td data-label="Description">Rotation around the element center, in degrees, counter-clockwise. Supported by every element type.</td>
+</tr>
+<tr>
+<th scope="row"><code>blur</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>0</code></td>
+<td data-label="Description">Gaussian blur radius applied to the whole element.</td>
+</tr>
+<tr>
+<th scope="row"><code>shadow</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">-</td>
+<td data-label="Description">Drop shadow object: <code>offset: [x, y]</code> (default <code>[0, 0]</code>), <code>blur</code> (default <code>0</code>), and <code>color</code> (default black, plain color only). Positive offsets move the shadow right and down. The shadow is visible when <code>offset</code> or <code>blur</code> is nonzero.</td>
+</tr>
+</tbody>
+</table></div>
           </section>
 
           <section id="positioning">
             <h3>Positioning</h3>
-            <p>
-              The <code>anchor</code> attribute defines the point or corner of
-              the element that will be used to position it within the card.
-            </p>
-            <p>
-              For example, declaring an element with
-              <code>position: [50, 50]</code> and
-              <code>anchor: center</code> means the center of the element will
-              be in the coordinates <code>[50, 50]</code>. Using an anchor of
-              <code>bottom-left</code> will position the bottom-left corner of
-              the element in that position instead.
-            </p>
-            <p>The possible anchors are:</p>
+            <p>Positioning uses a triad of properties: <code>position</code>, <code>anchor</code>, and <code>relative_to</code>. By default, <code>anchor</code> is <code>top-left</code>, and <code>relative_to</code> is the top-left corner of the canvas. What this means: <code>position</code> is a vector from the top-left corner of the card to the top-left corner of the element (the x axis points right and the y axis points down). <code>anchor</code> specifies which part of the element this vector is attached to, while <code>relative_to</code> selects the reference element and its anchor point.</p>
+            <p>For example:</p>
+            <pre><code class="language-yaml">- type: text
+  text: "Subtitle"
+  position: [0, 20]
+  relative_to: ["title", "bottom-center"]
+  anchor: "top-center"
+</code></pre>
+            <p>This places the subtitle's top-center 20 pixels below the bottom-center of the element with <code>id: title</code>. With no <code>relative_to</code>, <code>position: [50, 50]</code> and <code>anchor: center</code> places the element's center at <code>[50, 50]</code>.</p>
+            <p>The nine anchors are:</p>
             <pre><code class="language-text"> top-left      | top-center    | top-right
 ---------------+---------------+---------------
  middle-left   | center        | middle-right
 ---------------+---------------+---------------
- bottom-left   | bottom-center | bottom-right</code></pre>
-            <p>
-              The <code>relative_to</code> attribute allows positioning elements
-              relative to other elements by referencing their <code>id</code>,
-              and an <code>anchor</code> point for the referenced element. The
-              element will be positioned according to its own
-              <code>anchor</code> and the <code>relative_to</code> anchor for
-              the other element.
-            </p>
-            <p>
-              Coordinates also accept percentages: <code>"50%"</code> resolves
-              to half the canvas width for the horizontal axis and half the
-              canvas height for the vertical axis.
-            </p>
+ bottom-left   | bottom-center | bottom-right
+</code></pre>
+            <p>Geometry values also accept percentage strings. Horizontal values resolve against the canvas width and vertical values against the canvas height. Percentages always refer to the canvas, not to the <code>relative_to</code> element. Quote them in YAML, for example <code>position: ["50%", 0]</code>. Percentages work for <code>position</code>, <code>size</code>, text <code>width</code>, polygon <code>points</code>, and <code>shadow.offset</code>. Fractional coordinates are rounded to the nearest whole pixel.</p>
+          </section>
+
+          <section id="colors">
+            <h3>Colors and gradients</h3>
+            <p>A plain color can be written in three ways:</p>
+            <ul>
+<li>A component list <code>[r, g, b]</code> or <code>[r, g, b, a]</code>, with values from <code>0</code> to <code>255</code>. Omitted alpha is <code>255</code> (opaque).</li>
+<li>A hexadecimal string: <code>#rgb</code>, <code>#rgba</code>, <code>#rrggbb</code>, or <code>#rrggbbaa</code>.</li>
+<li>A named color: <code>black</code>, <code>white</code>, <code>red</code>, <code>green</code>, <code>lime</code>, <code>blue</code>, <code>yellow</code>, <code>cyan</code>, <code>magenta</code>, <code>orange</code>, <code>purple</code>, <code>pink</code>, <code>brown</code>, <code>gray</code>/<code>grey</code>, <code>lightgray</code>/<code>lightgrey</code>, <code>darkgray</code>/<code>darkgrey</code>, <code>transparent</code>.</li>
+</ul>
+            <p>The fill <code>color</code> of text, lines, and shapes can also be a gradient object:</p>
+            <pre><code class="language-yaml">color:
+  gradient: linear   # or radial
+  from: "#ff0000"    # start color
+  to: "#0000ff"      # end color
+  angle: 45          # optional, linear only
+</code></pre>
+            <ul>
+<li><code>gradient</code> must be <code>linear</code> or <code>radial</code>. <code>from</code> and <code>to</code> are required plain colors.</li>
+<li>Linear gradients run from <code>from</code> to <code>to</code>. <code>angle</code> is in degrees and defaults to <code>0</code> (top to bottom). Positive angles rotate the direction counter-clockwise, so <code>90</code> runs left to right.</li>
+<li>Radial gradients run from <code>from</code> at the element center outwards to <code>to</code> at the edges. They ignore <code>angle</code>.</li>
+</ul>
+            <p><code>stroke_color</code>, <code>outline_color</code>, <code>shadow.color</code>, and <code>background_color</code> accept plain colors only.</p>
           </section>
 
           <section id="text">
             <h3>Text</h3>
-            <p>
-              An element of type <code>text</code> can have the following
-              attributes:
-            </p>
-            <pre><code class="language-yaml"># Attributes common to all elements:
-id: example-text
-type: text
-position: [0, 0]
-
-# "text" specific attributes:
-text: "Hello, world!"
-color: [0, 0, 0]
-font_path: arial.ttf       # or a list of candidates tried in order
-font_size: 10
-font_variant: Regular | Bold | ..
-line_spacing: 4
-letter_spacing: 0
-width: 300
-overflow: wrap | fit | crop | overflow
-align: left | center | right
-stroke_width: 1
-stroke_color: [255, 255, 255]</code></pre>
-            <p>
-              The <code>line_spacing</code> attribute defines the vertical space
-              in pixels between lines of text.
-            </p>
-            <p>
-              The <code>letter_spacing</code> attribute defines the extra
-              horizontal space in pixels between characters.
-            </p>
-            <p>
-              The <code>width</code> attribute limits the width in pixels for
-              each line. The <code>overflow</code> attribute defines what
-              happens when the text exceeds it: <code>wrap</code> breaks the
-              text into several lines, <code>fit</code> scales the font down so
-              it fits, <code>crop</code> cuts the text off at the limit, and
-              <code>overflow</code> lets the text extend beyond it.
-              <code>true</code>/<code>1</code>/<code>yes</code> are aliases for
-              <code>overflow</code> and <code>false</code>/<code>0</code>/
-              <code>no</code> are aliases for <code>crop</code>.
-            </p>
+            <p><code>type: text</code></p>
+            <div class="table-wrapper"><table><caption class="sr-only">Text properties</caption>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><code>text</code></th>
+<td data-label="Required">Yes</td>
+<td data-label="Default">-</td>
+<td data-label="Description">Text to draw. Numbers are converted to strings.</td>
+</tr>
+<tr>
+<th scope="row"><code>font_path</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">built-in font</td>
+<td data-label="Description">Path to a TTF or OTF font file, or a list of candidate paths tried in order. Relative paths resolve from the project folder.</td>
+</tr>
+<tr>
+<th scope="row"><code>font_size</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>10</code></td>
+<td data-label="Description">Font size in pixels.</td>
+</tr>
+<tr>
+<th scope="row"><code>font_variant</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">-</td>
+<td data-label="Description">Named variation of a variable font, such as <code>Bold</code>.</td>
+</tr>
+<tr>
+<th scope="row"><code>width</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">-</td>
+<td data-label="Description">Width limit in pixels for each line. Accepts percentages.</td>
+</tr>
+<tr>
+<th scope="row"><code>overflow</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>wrap</code></td>
+<td data-label="Description">What happens when text exceeds <code>width</code>: <code>wrap</code>, <code>fit</code>, <code>crop</code>, or <code>overflow</code>.</td>
+</tr>
+<tr>
+<th scope="row"><code>align</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>left</code></td>
+<td data-label="Description">Horizontal alignment of lines: <code>left</code>, <code>center</code>, <code>right</code>, or <code>justify</code>. <code>justify</code> stretches spaces between words on all but the last line and is ignored when <code>letter_spacing</code> is set.</td>
+</tr>
+<tr>
+<th scope="row"><code>line_spacing</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>4</code></td>
+<td data-label="Description">Extra vertical space between lines, in pixels.</td>
+</tr>
+<tr>
+<th scope="row"><code>letter_spacing</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>0</code></td>
+<td data-label="Description">Extra horizontal space between characters, in pixels. Line wrapping accounts for it.</td>
+</tr>
+<tr>
+<th scope="row"><code>color</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">black</td>
+<td data-label="Description">Text color. Plain color or gradient.</td>
+</tr>
+<tr>
+<th scope="row"><code>stroke_width</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>0</code></td>
+<td data-label="Description">Outline width around glyphs, in pixels.</td>
+</tr>
+<tr>
+<th scope="row"><code>stroke_color</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">text color</td>
+<td data-label="Description">Glyph outline color. Plain color only.</td>
+</tr>
+</tbody>
+</table></div>
+            <p>Set <code>font_path</code> for consistent typography across machines.</p>
+            <p><code>overflow</code> modes:</p>
+            <ul>
+<li><code>wrap</code> breaks text into lines that fit within <code>width</code>. Without <code>width</code> it draws the text unchanged.</li>
+<li><code>fit</code> scales the font down until the text fits within <code>width</code>. Requires <code>width</code>.</li>
+<li><code>crop</code> cuts off text beyond <code>width</code>. Requires <code>width</code>.</li>
+<li><code>overflow</code> draws text past <code>width</code> unchanged.</li>
+</ul>
+            <p>The aliases <code>true</code>, <code>1</code>, and <code>yes</code> mean <code>overflow</code>; <code>false</code>, <code>0</code>, and <code>no</code> mean <code>crop</code>.</p>
+            <pre><code class="language-yaml">- type: text
+  text: "A short paragraph that wraps."
+  font_size: 18
+  color: [40, 40, 40]
+  width: 200
+  overflow: wrap
+  align: center
+  position: [125, 40]
+  anchor: top-center
+</code></pre>
           </section>
 
           <section id="images">
             <h3>Images</h3>
-            <p>
-              An element of type <code>image</code> can have the following
-              attributes:
-            </p>
-            <pre><code class="language-yaml"># Attributes common to all elements:
-id: example-image
-type: image
-position: [0, 10]
-relative_to: ["example-text", "bottom-left"]
-anchor: top-left
-
-# "image" specific attributes:
-path: image.png
-filters:
-  crop_top: 50
-  crop_bottom: 100
-  crop_left: -50
-  crop_right: 10
-  crop_box: [0, 10, 20, 10]
-  rotate: 90
-  flip: horizontal | vertical
-  resize: [400, 400]
-  opacity: 50
-  saturate: 1.5
-  contrast: 1.2
-  brightness: 0.8
-  greyscale: true
-  blur: 2</code></pre>
-            <p>
-              Positive values in a <code>crop_xxxx</code> filter will cut
-              rows/columns of pixels from that side of the image moving inwards,
-              while negative values will add rows/columns of transparent pixels
-              to that side of the image moving outwards.
-            </p>
-            <p>
-              The <code>crop_box</code> filter keeps the rectangle
-              <code>[x, y, w, h]</code> of the source image, padding the outside
-              with transparency.
-            </p>
-            <p>
-              The <code>saturate</code>, <code>contrast</code> and
-              <code>brightness</code> filters are multipliers (<code>1</code>
-              leaves the image unchanged). The <code>greyscale</code> filter
-              converts the image to greyscale, and <code>blur</code> applies a
-              Gaussian blur of the given radius.
-            </p>
-            <p>Unknown filter names raise an error.</p>
+            <p>An element of <code>type: image</code> requires <code>path</code>: the path to an image file, resolved from the project folder. Its optional <code>filters</code> object applies image filters in the order written.</p>
+            <div class="table-wrapper"><table class="three-column"><caption class="sr-only">Image filters</caption>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><code>crop_top</code>, <code>crop_bottom</code>, <code>crop_left</code>, <code>crop_right</code></th>
+<td data-label="Value">pixels</td>
+<td data-label="Description">Trim that many pixels from that edge. Negative values pad that edge with transparent pixels instead.</td>
+</tr>
+<tr>
+<th scope="row"><code>crop_box</code></th>
+<td data-label="Value"><code>[x, y, w, h]</code></td>
+<td data-label="Description">Keeps that rectangle of the source image. Areas outside the source image are transparent.</td>
+</tr>
+<tr>
+<th scope="row"><code>resize</code></th>
+<td data-label="Value"><code>[w, h]</code></td>
+<td data-label="Description">Resizes the image. Use <code>null</code> for one axis to preserve the aspect ratio, for example <code>[null, 200]</code>.</td>
+</tr>
+<tr>
+<th scope="row"><code>rotate</code></th>
+<td data-label="Value">degrees (integer)</td>
+<td data-label="Description">Rotates counter-clockwise and expands the image box to fit.</td>
+</tr>
+<tr>
+<th scope="row"><code>flip</code></th>
+<td data-label="Value"><code>horizontal</code> or <code>vertical</code></td>
+<td data-label="Description">Flips the image.</td>
+</tr>
+<tr>
+<th scope="row"><code>opacity</code></th>
+<td data-label="Value"><code>0</code> to <code>100</code></td>
+<td data-label="Description">Image opacity percentage.</td>
+</tr>
+<tr>
+<th scope="row"><code>saturate</code></th>
+<td data-label="Value">multiplier</td>
+<td data-label="Description">Color saturation. <code>1</code> leaves it unchanged.</td>
+</tr>
+<tr>
+<th scope="row"><code>contrast</code></th>
+<td data-label="Value">multiplier</td>
+<td data-label="Description">Contrast. <code>1</code> leaves it unchanged.</td>
+</tr>
+<tr>
+<th scope="row"><code>brightness</code></th>
+<td data-label="Value">multiplier</td>
+<td data-label="Description">Brightness. <code>1</code> leaves it unchanged.</td>
+</tr>
+<tr>
+<th scope="row"><code>greyscale</code></th>
+<td data-label="Value"><code>true</code> or <code>false</code></td>
+<td data-label="Description">Converts the image to greyscale when <code>true</code>.</td>
+</tr>
+<tr>
+<th scope="row"><code>blur</code></th>
+<td data-label="Value">radius in pixels</td>
+<td data-label="Description">Gaussian blur.</td>
+</tr>
+</tbody>
+</table></div>
+            <p>The image's size comes from the file after filters, so use <code>resize</code> or <code>crop_box</code> to control its dimensions. <code>anchor</code> and <code>relative_to</code> use the processed image's bounding box.</p>
+            <pre><code class="language-yaml">- type: image
+  id: portrait
+  path: images/portrait.png
+  filters:
+    crop_box: [0, 0, 400, 400]
+    resize: [200, 200]
+  position: [125, 100]
+  anchor: top-center
+  shadow: {offset: [3, 3], blur: 4, color: "#00000080"}
+</code></pre>
           </section>
 
           <section id="shapes">
             <h3>Shapes</h3>
-            <p>The following attributes are common to all shapes:</p>
-            <pre><code class="language-yaml"># Attributes common to all elements:
-id: example-shape
-type: circle | ellipse | ..
-position: [0, 0]
-relative_to: ["&lt;id&gt;", "&lt;anchor&gt;"]
-anchor: top-left | center | ..
-
-# Attributes common to all shapes:
-color: [255, 255, 255]
-outline_color: [0, 0, 0]
-outline_width: 2
-
-# Each type of shape has its own specific attributes
-# ...</code></pre>
-            <p>
-              The fill <code>color</code> accepts a plain color or a gradient
-              object (see <a href="#colors">Colors</a>).
-            </p>
-
-            <div class="sub-section">
-              <h4>Line</h4>
-              <p>
-                The <code>line</code> shape is drawn diagonally inside the
-                rectangle given by <code>position</code>:
-                <code>[x1, y1, x2, y2]</code> are the two opposite corners.
-              </p>
-              <pre><code class="language-yaml"># ... (common attributes) ...
-    
-# Attributes specific to lines:
-position: [100, 100, 160, 140]
-thickness: 2</code></pre>
-              <p>
-                With <code>relative_to</code>, the whole rectangle moves as a
-                block: the coordinates become offsets from the resolved anchor
-                point. The <code>anchor</code> attribute places the selected
-                anchor point of the line's bounding box on
-                <code>(position[0], position[1])</code>.
-              </p>
-            </div>
-
-            <div class="sub-section">
-              <h4>Circle</h4>
-              <p>
-                The <code>circle</code> shape is defined by a center
-                <code>position</code> and a <code>radius</code>.
-              </p>
-              <pre><code class="language-yaml"># ... (common attributes) ...
-    
-# Attributes specific to circles:
-position: [1000, 650]
-radius: 200</code></pre>
-            </div>
-
-            <div class="sub-section">
-              <h4>Ellipse</h4>
-              <p>
-                The <code>ellipse</code> shape is defined by a bounding
-                <code>size</code> box. The ellipse will be drawn inside the box,
-                its curve being tangent to its sides.
-              </p>
-              <pre><code class="language-yaml"># ... (common attributes) ...
-    
-# Attributes specific to ellipses:
-size: [1000, 500]</code></pre>
-            </div>
-
-            <div class="sub-section">
-              <h4>Polygon</h4>
-              <p>
-                The <code>polygon</code> shape is defined by a list of
-                <code>points</code> that will be used as vertices.
-              </p>
-              <pre><code class="language-yaml"># ... (common attributes) ...
-    
-# Attributes specific to polygons:
-points: [[0, -100], [30, -30], [100, -30], [40, 20],
-         [60, 100], [0, 50], [-60, 100], [-40, 20],
-         [-100, -30], [-30, -30]]</code></pre>
-            </div>
-
-            <div class="sub-section">
-              <h4>Regular polygon</h4>
-              <p>
-                The <code>regular-polygon</code> shape is constructed from a
-                bounding circle (center <code>position</code>,
-                <code>radius</code>) and a certain number of
-                <code>sides</code>. Like every element, it can be rotated with
-                the top-level <code>rotation</code> attribute (degrees,
-                counter-clockwise around its center).
-              </p>
-              <pre><code class="language-yaml"># ... (common attributes) ...
-    
-# Attributes specific to regular polygons:
-position: [-100, 100]
-radius: 50
-sides: 6
-rotation: 45</code></pre>
-            </div>
-
-            <div class="sub-section">
-              <h4>Rectangle</h4>
-              <p>
-                The <code>rectangle</code> shape is described by a
-                <code>size</code>, and can have its <code>corners</code> rounded
-                by a given <code>corner_radius</code>.
-              </p>
-              <pre><code class="language-yaml"># ... (common attributes) ...
-    
-# Attributes specific to rectangles:
-size: [200, 300]
-corners: [false, false, true, true]
-corner_radius: 40</code></pre>
-              <p>
-                The <code>corners</code> attribute defines which corners should
-                be rounded (<code>true</code>) or straight (<code>false</code>).
-              </p>
-            </div>
+            <nav aria-label="Jump to section" class="anchor-chips"><a href="#line">Line</a><a href="#rectangle">Rectangle</a><a href="#circle">Circle</a><a href="#ellipse">Ellipse</a><a href="#polygon">Polygon</a><a href="#regular-polygon">Regular polygon</a></nav>
+            <p>Filled shapes accept these properties, in addition to the common element properties:</p>
+            <div class="table-wrapper"><table><caption class="sr-only">Filled shape properties</caption>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><code>color</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">no fill</td>
+<td data-label="Description">Fill color. Plain color or gradient.</td>
+</tr>
+<tr>
+<th scope="row"><code>outline_color</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default">no outline</td>
+<td data-label="Description">Outline color. Plain color only.</td>
+</tr>
+<tr>
+<th scope="row"><code>outline_width</code></th>
+<td data-label="Required">No</td>
+<td data-label="Default"><code>1</code></td>
+<td data-label="Description">Outline width in pixels.</td>
+</tr>
+</tbody>
+</table></div>
+            <p>Shapes are placed by their bounding box. By default <code>anchor</code> is <code>top-left</code>, so <code>position</code> is the top-left corner of that box. To place a circle or regular polygon by its center, set <code>anchor: center</code>.</p>
+            <div class="table-wrapper"><table class="three-column"><caption class="sr-only">Shape types</caption>
+<thead>
+<tr>
+<th>Type</th>
+<th>Required keys</th>
+<th>Bounding box and details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><code>rectangle</code></th>
+<td data-label="Required keys"><code>size: [w, h]</code></td>
+<td data-label="Bounding box and details">Box is <code>w</code> by <code>h</code>. Supports <code>corner_radius</code> and <code>corners</code>.</td>
+</tr>
+<tr>
+<th scope="row"><code>circle</code></th>
+<td data-label="Required keys"><code>radius</code></td>
+<td data-label="Bounding box and details">Box is a square of side <code>2 * radius</code>.</td>
+</tr>
+<tr>
+<th scope="row"><code>ellipse</code></th>
+<td data-label="Required keys"><code>size: [w, h]</code></td>
+<td data-label="Bounding box and details">Fills a <code>w</code> by <code>h</code> box, tangent to all four sides.</td>
+</tr>
+<tr>
+<th scope="row"><code>polygon</code></th>
+<td data-label="Required keys"><code>points: [[x, y], ...]</code></td>
+<td data-label="Bounding box and details">Points are the vertices.</td>
+</tr>
+<tr>
+<th scope="row"><code>regular-polygon</code></th>
+<td data-label="Required keys"><code>radius</code>, <code>sides</code></td>
+<td data-label="Bounding box and details">Regular polygon inscribed in a circle of <code>radius</code>, inside a <code>2 * radius</code> box. Rotate it with the common <code>rotation</code> property.</td>
+</tr>
+<tr>
+<th scope="row"><code>line</code></th>
+<td data-label="Required keys"><code>position: [x1, y1, x2, y2]</code></td>
+<td data-label="Bounding box and details">Straight segment between two points. Supports <code>thickness</code> and <code>color</code>.</td>
+</tr>
+</tbody>
+</table></div>
+            <div class="sub-section" id="line"><h4>Line</h4><p>A <code>line</code> is drawn diagonally inside the rectangle given by <code>position</code>: <code>[x1, y1, x2, y2]</code> are two opposite corners, and the line connects them. Its <code>position</code> therefore requires four values instead of two. Lines use <code>color</code> (plain or gradient) instead of <code>outline_color</code>; without a color the line is not visible.</p><pre><code class="language-yaml">- type: line
+  position: [50, 100, 200, 100]
+  thickness: 2
+  color: "#333333"
+</code></pre><p><code>anchor</code> and <code>relative_to</code> use the line's bounding box. With <code>relative_to</code>, both endpoints are translated by the referenced anchor point. When <code>anchor</code> is set, the line is shifted so the chosen anchor point of its bounding box lands on its first endpoint.</p></div>
+            <div class="sub-section" id="rectangle"><h4>Rectangle</h4><p>A <code>rectangle</code> has <code>size: [w, h]</code>. Set <code>corner_radius</code> (pixels, default <code>0</code>) to round its corners. <code>corners</code> is four booleans in the order top-left, top-right, bottom-right, bottom-left: <code>true</code> rounds that corner and <code>false</code> leaves it square. When omitted, all four corners use <code>corner_radius</code>.</p><pre><code class="language-yaml">- type: rectangle
+  size: [200, 300]
+  corner_radius: 40
+  corners: [false, false, true, true]
+  color: [255, 255, 255]
+  outline_color: [0, 0, 0]
+  outline_width: 2
+  position: [25, 25]
+</code></pre></div>
+            <div class="sub-section" id="circle"><h4>Circle</h4><p>A <code>circle</code> has a <code>radius</code>. Its bounding box is a square of side <code>2 * radius</code>. Use <code>anchor: center</code> to place it by its center.</p><pre><code class="language-yaml">- type: circle
+  radius: 50
+  color: "#ff0000"
+  position: [125, 175]
+  anchor: center
+</code></pre></div>
+            <div class="sub-section" id="ellipse"><h4>Ellipse</h4><p>An <code>ellipse</code> has <code>size: [w, h]</code>. It is drawn inside that box, tangent to its four sides.</p><pre><code class="language-yaml">- type: ellipse
+  size: [200, 100]
+  color: [0, 255, 0]
+  position: [25, 40]
+</code></pre></div>
+            <div class="sub-section" id="polygon"><h4>Polygon</h4><p>A <code>polygon</code> has a list of <code>points: [[x, y], ...]</code> used as vertices. The points are relative to each other; <code>position</code> and <code>anchor</code> place the bounding box around them.</p><pre><code class="language-yaml">- type: polygon
+  points: [[0, -100], [30, -30], [100, -30], [40, 20],
+           [60, 100], [0, 50], [-60, 100], [-40, 20],
+           [-100, -30], [-30, -30]]
+  color: [0, 0, 255]
+  position: [125, 150]
+  anchor: center
+</code></pre></div>
+            <div class="sub-section" id="regular-polygon"><h4>Regular polygon</h4><p>A <code>regular-polygon</code> has a <code>radius</code> and a number of <code>sides</code>. Its bounding box is a square of side <code>2 * radius</code>. Rotate it with <code>rotation</code>. Use <code>anchor: center</code> to place it by its center.</p><pre><code class="language-yaml">- type: regular-polygon
+  radius: 50
+  sides: 6
+  rotation: 45
+  color: "#800080"
+  position: [100, 100]
+  anchor: center
+</code></pre></div>
           </section>
         </div>
 
         <div class="docs-card">
           <section id="basic-example">
             <h2>Basic example with <code>deck.csv</code></h2>
-
-            <div class="sub-section">
-              <h3>deck.csv</h3>
-              <p>
-                The <code>deck.csv</code> file is a semicolon-separated table
-                with a title row and a data row for each card in the deck.
-              </p>
-              <pre><code class="language-csv">name;greeting;r;g;b
+            <div class="sub-section" id="example-with-deckcsv"><h3>Example with <code>deck.csv</code></h3><p><code>deck.csv</code> is a UTF-8 semicolon-separated file. The first row holds column names; each following row produces one card. Reference a column anywhere in <code>deck.yaml</code> as <code>%column_name%</code>. Quote macros in YAML so <code>%</code> is not parsed as a directive, for example <code>text: "%greeting%"</code>.</p><p>An exact macro as a whole value keeps the CSV value's type; a macro inside a longer string is replaced as text. Macros are replaced in all strings, including lists and objects.</p><pre><code class="language-csv">name;greeting;r;g;b
 John;Nice to see you again;0;255;0
-Alice;Have a great day;255;0;0</code></pre>
-            </div>
-
-            <div class="sub-section">
-              <h3>deck.yaml</h3>
-              <p>
-                You can reference columns from <code>deck.csv</code> in
-                <code>deck.yaml</code> by their name enclosed in
-                <code>%</code> signs.
-              </p>
-              <pre><code class="language-yaml">width: 250
+Alice;Have a great day;255;0;0
+</code></pre><p>This <code>deck.yaml</code> uses the CSV columns for the text and color of each card:</p><pre><code class="language-yaml">width: 250
 height: 350
 background_color: [100, 100, 100]
 elements:
@@ -569,64 +659,110 @@ elements:
     width: 200
     position: [0, 25]
     relative_to: ["name", "bottom-center"]
-    anchor: top-center</code></pre>
-            </div>
+    anchor: top-center
+</code></pre></div>
+            <div class="card-preview"><img alt="Card 1 Example" src="assets/card_1.png"/><img alt="Card 2 Example" src="assets/card_2.png"/></div>
           </section>
 
           <section id="building-the-deck">
             <h3>Building the deck</h3>
-            <p>
-              To build the deck in the GUI, simply click the
-              <strong>Build Deck</strong> button in the right panel. This will
-              generate the card images in the <code>output</code> folder.
-            </p>
-
-            <div class="card-preview">
-              <img src="assets/card_1.png" alt="Card 1 Example" />
-              <img src="assets/card_2.png" alt="Card 2 Example" />
-            </div>
-            <div class="cli-section">
-              <button class="cli-toggle">
-                Show CLI Instructions <i class="fas fa-chevron-down"></i>
-              </button>
-              <div class="cli-content">
-                <p>
-                  Running <code>decksmith build</code> will create an
-                  <code>output</code> folder containing two card images, each
-                  with its own greeting in a different color.
-                </p>
-              </div>
-            </div>
+            <p>In the GUI, click <strong>Build Deck</strong> in the right panel. DeckSmith creates the <code>output</code> folder with one PNG per CSV row, named <code>card_1.png</code>, <code>card_2.png</code>, and so on.</p>
+            <div class="cli-section"><button class="cli-toggle">Show CLI Instructions <i class="fas fa-chevron-down"></i></button><div class="cli-content"><p>Run <code>decksmith build</code>. It reads:</p>
+<ul>
+<li><code>deck.yaml</code> (change with <code>--spec</code>)</li>
+<li><code>deck.csv</code> (change with <code>--data</code>)</li>
+</ul>
+<p>It writes card images to the <code>output</code> folder (change with <code>--output</code>). If <code>deck.csv</code> is missing, it renders a single card from <code>deck.yaml</code>.</p></div></div>
           </section>
 
           <section id="exporting-to-pdf">
             <h3>Exporting to PDF</h3>
-            <p>
-              To export to PDF in the GUI, click the
-              <strong>Export PDF</strong> button. A dialog will appear where you
-              can configure the page size, card dimensions, and margins before
-              exporting.
-            </p>
-            <div class="cli-section">
-              <button class="cli-toggle">
-                Show CLI Instructions <i class="fas fa-chevron-down"></i>
-              </button>
-              <div class="cli-content">
-                <p>
-                  Finally, you can export the deck to PDF by running the
-                  command:
-                </p>
-                <pre><code class="language-bash">decksmith export --width 63.5 --height 88.9 --gap 0.2 output</code></pre>
-                <p>
-                  The <code>--width</code> and <code>--height</code> flags
-                  define the real-world width and height in mm for each card,
-                  and the <code>--gap</code> flag adds a small line or gap
-                  between the cards, to facilitate the job of cutting them,
-                  which is especially useful for cards with no border and a
-                  similar background color.
-                </p>
-              </div>
-            </div>
+            <p>In the GUI, click <strong>Export PDF</strong>. The dialog lets you set the filename, card width and height in millimeters, gap, and margins. DeckSmith builds the deck and writes the PDF to the project folder.</p>
+            <div class="cli-section"><button class="cli-toggle">Show CLI Instructions <i class="fas fa-chevron-down"></i></button><div class="cli-content"><p>Export a folder of card images to PDF with:</p>
+<pre><code class="language-bash">decksmith export --width 63.5 --height 88.9 --gap 0.2 output
+</code></pre>
+<ul>
+<li><code>output</code> is the folder containing the card images.</li>
+<li><code>--width</code> and <code>--height</code> are each card's width and height in millimeters (default <code>63.5</code> and <code>88.9</code>).</li>
+<li><code>--gap</code> adds a gap in millimeters between cards (default <code>0</code>). A small gap makes cutting easier, especially for cards with similar background colors or no border.</li>
+<li><code>--margins</code> sets the horizontal and vertical page margins in millimeters (default <code>2 2</code>).</li>
+<li><code>--output</code> sets the PDF path (default <code>output.pdf</code>). Cards are laid out on A4 pages.</li>
+</ul></div></div>
+          </section>
+        </div>
+
+        <div class="docs-card">
+          <section id="practical-example">
+            <h2>Practical example: event badge</h2>
+            <p>Put the pieces together: a gradient header band, text placed absolutely on the band, a resized photo with a drop shadow, a divider line, and text anchored below the photo.</p>
+            <pre><code class="language-yaml">width: 300
+height: 420
+background_color: "#f4efe6"
+elements:
+  - type: rectangle # gradient header band
+    size: [300, 64]
+    color:
+      gradient: linear
+      from: "#1c263a"
+      to: "#2f4468"
+    id: header
+  - type: text # card title, centered on the band
+    text: "PLAYER CARD"
+    font_size: 20
+    letter_spacing: 4
+    color: [255, 255, 255]
+    position: [150, 22]
+    anchor: top-center
+  - type: text # badge number, right-aligned on the band
+    text: "NO. 0017"
+    font_size: 12
+    color: "#9fb4d4"
+    position: [284, 42]
+    anchor: top-right
+  - type: image # portrait, centered, with a soft drop shadow
+    path: photo.jpg
+    filters: {resize: [200, 200]}
+    position: [50, 88]
+    shadow: {offset: [4, 4], blur: 6, color: "#000000"}
+    id: photo
+  - type: line # divider under the photo
+    position: [50, 300, 250, 300]
+    thickness: 2
+    color: "#2f4468"
+  - type: text # name, centered under the photo
+    text: "Ada Lovelace"
+    font_size: 24
+    color: "#101622"
+    relative_to: ["photo", "bottom-center"]
+    position: [0, 24]
+    anchor: top-center
+    id: name
+  - type: text # role line, centered under the name
+    text: "Analyst - London"
+    font_size: 14
+    color: "#5f7ba8"
+    relative_to: ["name", "bottom-center"]
+    position: [0, 10]
+    anchor: top-center
+</code></pre>
+            <p>Save this as <code>deck.yaml</code> and replace <code>photo.jpg</code> with your own image path, relative to the project folder. With no <code>deck.csv</code> present, <code>decksmith build</code> renders it as a single card.</p>
+            <div class="card-preview"><img alt="Event badge example rendered card" src="assets/event_badge.png"/></div>
+          </section>
+        </div>
+
+        <div class="docs-card">
+          <section id="troubleshooting">
+            <h2>Troubleshooting</h2>
+            <ul>
+<li><strong><code>Element with id '...' not found for relative positioning.</code></strong> The referenced <code>id</code> is missing or defined later. Define the referenced element earlier in <code>elements</code>, or use the canvas <code>id</code>.</li>
+<li><strong>A shape or line is invisible.</strong> Shapes need <code>color</code> or <code>outline_color</code>; lines need <code>color</code>.</li>
+<li><strong><code>overflow: fit requires width</code> or <code>overflow: crop requires width</code>.</strong> Set <code>width</code> on the text element.</li>
+<li><strong><code>Could not load any font</code>.</strong> Check <code>font_path</code> relative to the folder containing <code>deck.yaml</code>.</li>
+<li><strong><code>Unknown image filter</code>.</strong> Check the filter name spelling.</li>
+<li><strong><code>Image not found</code>.</strong> Check the image <code>path</code> relative to the folder containing <code>deck.yaml</code>.</li>
+<li><strong>A CSV macro appears literally as <code>%name%</code>.</strong> Column names are case-sensitive and must match the CSV header exactly.</li>
+<li><strong>Wrong number of cards or stale data.</strong> Rebuild the deck.</li>
+</ul>
           </section>
         </div>
       </main>
@@ -638,6 +774,20 @@ elements:
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csv.min.js"></script>
 
     <script>
+      // Reading progress indicator
+      const progressBar = document.getElementById("docs-progress-bar");
+      if (progressBar) {
+        const updateProgress = () => {
+          const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+          progressBar.style.transform = `scaleX(${Math.min(progress, 1)})`;
+        };
+        window.addEventListener("scroll", updateProgress, { passive: true });
+        window.addEventListener("resize", updateProgress);
+        updateProgress();
+      }
+
       // Simple active state highlighting for sidebar
       const sections = document.querySelectorAll("section");
       const navLi = document.querySelectorAll(".sidebar ul li a");
@@ -654,7 +804,7 @@ elements:
 
         navLi.forEach((a) => {
           a.classList.remove("active");
-          if (a.getAttribute("href").includes(current)) {
+          if (a.getAttribute("href") === "#" + current) {
             a.classList.add("active");
           }
         });
@@ -712,8 +862,10 @@ elements:
       if (mobileBtn) {
         mobileBtn.addEventListener("click", () => {
           navLinks.classList.toggle("active");
+          const expanded = navLinks.classList.contains("active");
+          mobileBtn.setAttribute("aria-expanded", expanded);
           const icon = mobileBtn.querySelector("i");
-          if (navLinks.classList.contains("active")) {
+          if (expanded) {
             icon.classList.remove("fa-bars");
             icon.classList.add("fa-times");
           } else {
@@ -734,6 +886,7 @@ elements:
             docsToggle.style.display = "flex";
           } else {
             docsToggle.style.display = "none";
+            docsToggle.setAttribute("aria-expanded", "false");
             sidebar.classList.remove("active");
             sidebar.style.display = ""; // Reset to CSS default
           }
@@ -744,6 +897,10 @@ elements:
 
         docsToggle.addEventListener("click", () => {
           sidebar.classList.toggle("active");
+          docsToggle.setAttribute(
+            "aria-expanded",
+            sidebar.classList.contains("active")
+          );
         });
 
         // Close sidebar when clicking a link on mobile
@@ -752,6 +909,7 @@ elements:
           link.addEventListener("click", () => {
             if (window.innerWidth <= 768) {
               sidebar.classList.remove("active");
+              docsToggle.setAttribute("aria-expanded", "false");
             }
           });
         });

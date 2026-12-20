@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation - DeckSmith Card Generator</title>
+    <meta
+      name="description"
+      content="Documentation for DeckSmith. Learn the deck.yaml syntax, import data from CSV, and generate decks of cards."
+    />
+    <meta
+      name="keywords"
+      content="DeckSmith documentation, card layout YAML, deck generation tutorial, python card maker docs"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://julynx.github.io/decksmith/docs.html" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://julynx.github.io/decksmith/docs.html"
+    />
+    <meta property="og:title" content="DeckSmith Documentation" />
+    <meta
+      property="og:description"
+      content="Learn how to use DeckSmith to create professional decks. YAML syntax, CSV integration, and more."
+    />
+    <meta
+      property="og:image"
+      content="https://julynx.github.io/decksmith/assets/screenshot.png"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Prism.js for Syntax Highlighting -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" type="image/x-icon" href="assets/decksmith.ico" />
+  </head>
+
+  <body class="docs-page">
+    <a class="skip-link" href="#docs-content">Skip to content</a>
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="assets/decksmith.ico" alt="DeckSmith Logo" />
+          <span>DeckSmith</span>
+        </a>
+        <button
+          class="mobile-menu-btn"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="index.html">Home</a>
+          <a href="docs.html" class="active">Docs</a>
+          <a href="https://github.com/Julynx/decksmith" target="_blank"
+            ><i class="fab fa-github"></i> GitHub</a
+          >
+        </div>
+      </div>
+    </nav>
+    <div class="docs-progress" aria-hidden="true">
+      <span id="docs-progress-bar"></span>
+    </div>
+
+    <div class="docs-layout">
+      <button
+        class="docs-mobile-toggle"
+        style="display: none"
+        aria-expanded="false"
+        aria-controls="sidebar"
+      >
+        <i class="fas fa-list"></i> Table of Contents
+      </button>
+      <aside class="sidebar" id="sidebar">
+        {{SIDEBAR}}
+      </aside>
+
+      <main class="docs-content" id="docs-content" tabindex="-1">
+        {{CONTENT}}
+      </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csv.min.js"></script>
+
+    <script>
+      // Reading progress indicator
+      const progressBar = document.getElementById("docs-progress-bar");
+      if (progressBar) {
+        const updateProgress = () => {
+          const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+          progressBar.style.transform = `scaleX(${Math.min(progress, 1)})`;
+        };
+        window.addEventListener("scroll", updateProgress, { passive: true });
+        window.addEventListener("resize", updateProgress);
+        updateProgress();
+      }
+
+      // Simple active state highlighting for sidebar
+      const sections = document.querySelectorAll("section");
+      const navLi = document.querySelectorAll(".sidebar ul li a");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (pageYOffset >= sectionTop - 150) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLi.forEach((a) => {
+          a.classList.remove("active");
+          if (a.getAttribute("href") === "#" + current) {
+            a.classList.add("active");
+          }
+        });
+      });
+
+      // CLI Section Toggle
+      document.querySelectorAll(".cli-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const section = btn.closest(".cli-section");
+          section.classList.toggle("expanded");
+          const text = section.classList.contains("expanded")
+            ? "Hide CLI Instructions"
+            : "Show CLI Instructions";
+          // Update text node but keep the icon
+          btn.childNodes[0].textContent = text + " ";
+        });
+      });
+
+      // Code Copy Button
+      document.querySelectorAll("pre").forEach((pre) => {
+        // Create wrapper
+        const wrapper = document.createElement("div");
+        wrapper.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+
+        // Create button
+        const btn = document.createElement("button");
+        btn.className = "copy-code-btn";
+        btn.textContent = "Copy";
+        wrapper.appendChild(btn);
+
+        // Add event listener
+        btn.addEventListener("click", () => {
+          const code = pre.querySelector("code").innerText;
+          navigator.clipboard
+            .writeText(code)
+            .then(() => {
+              btn.textContent = "Copied!";
+              setTimeout(() => {
+                btn.textContent = "Copy";
+              }, 2000);
+            })
+            .catch((err) => {
+              console.error("Failed to copy:", err);
+              btn.textContent = "Error";
+            });
+        });
+      });
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.querySelector(".mobile-menu-btn");
+      const navLinks = document.querySelector(".nav-links");
+
+      if (mobileBtn) {
+        mobileBtn.addEventListener("click", () => {
+          navLinks.classList.toggle("active");
+          const expanded = navLinks.classList.contains("active");
+          mobileBtn.setAttribute("aria-expanded", expanded);
+          const icon = mobileBtn.querySelector("i");
+          if (expanded) {
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-times");
+          } else {
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+          }
+        });
+      }
+
+      // Docs Sidebar Toggle
+      const docsToggle = document.querySelector(".docs-mobile-toggle");
+      const sidebar = document.querySelector(".sidebar");
+
+      if (docsToggle) {
+        // Check if we are on mobile to show the button
+        const checkMobile = () => {
+          if (window.innerWidth <= 768) {
+            docsToggle.style.display = "flex";
+          } else {
+            docsToggle.style.display = "none";
+            docsToggle.setAttribute("aria-expanded", "false");
+            sidebar.classList.remove("active");
+            sidebar.style.display = ""; // Reset to CSS default
+          }
+        };
+
+        window.addEventListener("resize", checkMobile);
+        checkMobile(); // Initial check
+
+        docsToggle.addEventListener("click", () => {
+          sidebar.classList.toggle("active");
+          docsToggle.setAttribute(
+            "aria-expanded",
+            sidebar.classList.contains("active")
+          );
+        });
+
+        // Close sidebar when clicking a link on mobile
+        const sidebarLinks = document.querySelectorAll(".sidebar a");
+        sidebarLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 768) {
+              sidebar.classList.remove("active");
+              docsToggle.setAttribute("aria-expanded", "false");
+            }
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -18,6 +18,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install documentation build dependencies
+        run: python -m pip install "beautifulsoup4>=4.12" "markdown>=3.6"
+      - name: Verify generated documentation is current
+        run: python scripts/build_docs.py --check
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact

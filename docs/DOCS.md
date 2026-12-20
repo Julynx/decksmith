@@ -5,27 +5,24 @@
 - [Getting Started](#getting-started)
   - [Installation](#installation)
   - [Creating a project](#creating-a-project)
-- [`deck.yaml` syntax](#deckyaml-syntax)
-  - [Common attributes](#common-attributes)
-  - [Colors](#colors)
+- [Syntax Guide: `deck.yaml`](#syntax-guide-deckyaml)
+  - [Structure](#structure)
+  - [Common element properties](#common-element-properties)
   - [Positioning](#positioning)
+  - [Colors and gradients](#colors-and-gradients)
   - [Text](#text)
   - [Images](#images)
   - [Shapes](#shapes)
-    - [Line](#line)
-    - [Circle](#circle)
-    - [Ellipse](#ellipse)
-    - [Polygon](#polygon)
-    - [Regular polygon](#regular-polygon)
-    - [Rectangle](#rectangle)
-- [Basic example](#basic-example)
+- [Basic example with `deck.csv`](#basic-example-with-deckcsv)
   - [Example with `deck.csv`](#example-with-deckcsv)
   - [Building the deck](#building-the-deck)
   - [Exporting to PDF](#exporting-to-pdf)
+- [Practical example: event badge](#practical-example-event-badge)
+- [Troubleshooting](#troubleshooting)
 
 ## Getting Started
 
-Welcome to the DeckSmith documentation. This guide will help you get started with creating your own card decks using simple configuration files.
+DeckSmith generates a deck of card images from two files: `deck.yaml` defines the layout of one card, and `deck.csv` supplies the data for each card.
 
 ### Installation
 
@@ -33,19 +30,19 @@ Welcome to the DeckSmith documentation. This guide will help you get started wit
 
 Download and run the installer.
 
-[Download for Windows](https://github.com/Julynx/decksmith/releases/latest)
+[Download for Windows](https://github.com/julynx/decksmith/releases/latest/download/DeckSmith_Setup.exe)
 
-Once installed, you can launch DeckSmith from the Start Menu.
+Once installed, launch DeckSmith from the Start Menu.
 
 #### PyPI (Linux/Universal)
 
-Install DeckSmith via pip:
+Install DeckSmith with pip (requires Python 3.11 or newer):
 
 ```bash
 pip install decksmith
 ```
 
-To launch the GUI, run:
+Launch the graphical interface with:
 
 ```bash
 decksmith --gui
@@ -53,89 +50,77 @@ decksmith --gui
 
 ### Creating a project
 
-To create a new project in the GUI, click the **New Project** button on the welcome screen or the **New** button in the top header. Select a destination folder and enter a name for your project.
+In the GUI, click **New Project** on the welcome screen or **New** in the top header. Choose a destination folder and enter a project name. DeckSmith creates `deck.yaml` and `deck.csv` there.
 
 <details>
 <summary>Show CLI Instructions</summary>
 
-Create a new folder and run `decksmith init` inside.
+Create a folder and run `decksmith init` inside it. This creates two files:
 
-This will create two different files:
-
-- `deck.yaml` defines the structure for the cards in the deck. The different elements that compose a card, such as text blocks, images, and shapes, are declared here, along with their sizes, positions, and other attributes. Edit this file with your favorite text editor to add and remove elements or modify their properties.
-- `deck.csv` is a data file that holds the contents for the cards of the deck, with each row representing one card. The columns of this file represent dynamic fields that can be referenced in the YAML by name as `%column_name%`. Adding a new card to the deck is as easy as creating a new row in this file.
+- `deck.yaml` defines the card layout: its canvas, elements, styles, and positions.
+- `deck.csv` holds the data for the deck. It is a semicolon-separated table with a header row and one row per card. Columns can be referenced in `deck.yaml` as `%column_name%`.
 
 </details>
 
-## `deck.yaml` syntax
+Image and font paths in `deck.yaml` are resolved relative to the folder that contains `deck.yaml`.
 
-The basic structure of a card is defined as:
+## Syntax Guide: `deck.yaml`
+
+A `deck.yaml` file describes one card. DeckSmith renders the same layout once per row of `deck.csv`, replacing macros with each row's values.
 
 ```yaml
 width: 250
 height: 350
-background_color: [255, 255, 255, 0]
+background_color: "#ffffff"
 elements:
-  # <- Card elements go here, like images, text, shapes, etc.
+  - type: text
+    text: "Hello, world!"
+    position: [125, 25]
+    anchor: top-center
 ```
 
-The `elements` array can contain objects of different types, such as `text`, `image`, `circle`, `rectangle`, etc.
+### Structure
 
-### Common attributes
+| Key | Required | Default | Description |
+| --- | --- | --- | --- |
+| `width`, `height` | Yes | - | Canvas size in pixels. |
+| `background_color` | No | transparent | Canvas background. Accepts any plain color. |
+| `id` | No | - | Name for the canvas, so elements can position relative to it, for example `relative_to: [canvas, top-center]`. Its bounding box is the whole card. |
+| `elements` | Yes | - | List of elements. Elements are drawn in list order, so later elements appear on top of earlier ones. |
 
-All elements, regardless of their type, share the following attributes:
+### Common element properties
 
-```yaml
-id: example-element
-type: text | image | ..
-position: [0, 0]
-relative_to: ["<id>", "<anchor>"]
-anchor: top-left | center | ..
-opacity: 100
-rotation: 0
-blur: 0
-shadow:
-  offset: [3, 3]
-  blur: 3
-  color: [0, 0, 0]
+Every element accepts these properties, whatever its type.
 
-# They can also have other attributes specific to their type
-# ...
-```
-
-The `opacity` attribute sets the element transparency as a percentage (`0` to `100`).
-
-The `rotation` attribute rotates the whole element around its center, in degrees, counter-clockwise.
-
-The `blur` attribute applies a Gaussian blur of the given radius to the whole element.
-
-The `shadow` attribute draws a drop shadow under the element, shifted by `offset` (in pixels), softened by `blur` and drawn in `color`.
-
-Effects decorate the element without changing its geometry: the element stays anchored to its position, and its bounding box (used by `relative_to`) is unaffected.
-
-### Colors
-
-Every color accepts a component list `[r, g, b]` or `[r, g, b, a]`, a hexadecimal string (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`) or a named color: `black`, `white`, `red`, `green`, `lime`, `blue`, `yellow`, `cyan`, `magenta`, `orange`, `purple`, `pink`, `brown`, `gray`/`grey`, `lightgray`/`lightgrey`, `darkgray`/`darkgrey`, `transparent`.
-
-The fill `color` of any element can also be a gradient object:
-
-```yaml
-color:
-  gradient: linear   # or radial
-  from: "#ff0000"    # color at the gradient start
-  to: "#0000ff"      # color at the gradient end
-  angle: 45          # optional, linear only, in degrees, 0 = top-to-bottom
-```
-
-Radial gradients radiate from the element center outwards. `stroke_color`, `outline_color` and `shadow.color` only accept plain colors.
+| Key | Required | Default | Description |
+| --- | --- | --- | --- |
+| `type` | Yes | - | One of `text`, `image`, `rectangle`, `circle`, `ellipse`, `line`, `polygon`, `regular-polygon`. |
+| `id` | No | - | Name that later elements can reference in `relative_to`. |
+| `position` | No | `[0, 0]` | `[x, y]` placement in pixels. Lines use `[x1, y1, x2, y2]`. See [Positioning](#positioning). |
+| `relative_to` | No | canvas top-left | `[id, anchor]`: reference element and the point on it that `position` is measured from. The referenced element must appear earlier in `elements`, or be the canvas `id`. |
+| `anchor` | No | top-left | Point of this element placed at the resolved position: `top-left`, `top-center`, `top-right`, `middle-left`, `center`, `middle-right`, `bottom-left`, `bottom-center`, `bottom-right`. |
+| `opacity` | No | `100` | Opacity percentage for the whole element, from `0` to `100`. |
+| `rotation` | No | `0` | Rotation around the element center, in degrees, counter-clockwise. Supported by every element type. |
+| `blur` | No | `0` | Gaussian blur radius applied to the whole element. |
+| `shadow` | No | - | Drop shadow object: `offset: [x, y]` (default `[0, 0]`), `blur` (default `0`), and `color` (default black, plain color only). Positive offsets move the shadow right and down. The shadow is visible when `offset` or `blur` is nonzero. |
 
 ### Positioning
 
-The `anchor` attribute defines the point or corner of the element that will be used to position it within the card.
+Positioning uses a triad of properties: `position`, `anchor`, and `relative_to`. By default, `anchor` is `top-left`, and `relative_to` is the top-left corner of the canvas. What this means: `position` is a vector from the top-left corner of the card to the top-left corner of the element (the x axis points right and the y axis points down). `anchor` specifies which part of the element this vector is attached to, while `relative_to` selects the reference element and its anchor point.
 
-For example, declaring an element with `position: [50, 50]` and `anchor: center` means the center of the element will be in the coordinates `[50, 50]`. Using an anchor of `bottom-left` will position the bottom-left corner of the element in that position instead.
+For example:
 
-The possible anchors are:
+```yaml
+- type: text
+  text: "Subtitle"
+  position: [0, 20]
+  relative_to: ["title", "bottom-center"]
+  anchor: "top-center"
+```
+
+This places the subtitle's top-center 20 pixels below the bottom-center of the element with `id: title`. With no `relative_to`, `position: [50, 50]` and `anchor: center` places the element's center at `[50, 50]`.
+
+The nine anchors are:
 
 ```text
  top-left      | top-center    | top-right
@@ -145,187 +130,215 @@ The possible anchors are:
  bottom-left   | bottom-center | bottom-right
 ```
 
-The `relative_to` attribute allows positioning elements relative to other elements by referencing their `id`, and an `anchor` point for the referenced element. The element will be positioned according to its own `anchor` and the `relative_to` anchor for the other element.
+Geometry values also accept percentage strings. Horizontal values resolve against the canvas width and vertical values against the canvas height. Percentages always refer to the canvas, not to the `relative_to` element. Quote them in YAML, for example `position: ["50%", 0]`. Percentages work for `position`, `size`, text `width`, polygon `points`, and `shadow.offset`. Fractional coordinates are rounded to the nearest whole pixel.
 
-Coordinates also accept percentages: `"50%"` resolves to half the canvas width for the horizontal axis and half the canvas height for the vertical axis.
+### Colors and gradients
+
+A plain color can be written in three ways:
+
+- A component list `[r, g, b]` or `[r, g, b, a]`, with values from `0` to `255`. Omitted alpha is `255` (opaque).
+- A hexadecimal string: `#rgb`, `#rgba`, `#rrggbb`, or `#rrggbbaa`.
+- A named color: `black`, `white`, `red`, `green`, `lime`, `blue`, `yellow`, `cyan`, `magenta`, `orange`, `purple`, `pink`, `brown`, `gray`/`grey`, `lightgray`/`lightgrey`, `darkgray`/`darkgrey`, `transparent`.
+
+The fill `color` of text, lines, and shapes can also be a gradient object:
+
+```yaml
+color:
+  gradient: linear   # or radial
+  from: "#ff0000"    # start color
+  to: "#0000ff"      # end color
+  angle: 45          # optional, linear only
+```
+
+- `gradient` must be `linear` or `radial`. `from` and `to` are required plain colors.
+- Linear gradients run from `from` to `to`. `angle` is in degrees and defaults to `0` (top to bottom). Positive angles rotate the direction counter-clockwise, so `90` runs left to right.
+- Radial gradients run from `from` at the element center outwards to `to` at the edges. They ignore `angle`.
+
+`stroke_color`, `outline_color`, `shadow.color`, and `background_color` accept plain colors only.
 
 ### Text
 
-An element of type `text` can have the following attributes:
+`type: text`
+
+| Key | Required | Default | Description |
+| --- | --- | --- | --- |
+| `text` | Yes | - | Text to draw. Numbers are converted to strings. |
+| `font_path` | No | built-in font | Path to a TTF or OTF font file, or a list of candidate paths tried in order. Relative paths resolve from the project folder. |
+| `font_size` | No | `10` | Font size in pixels. |
+| `font_variant` | No | - | Named variation of a variable font, such as `Bold`. |
+| `width` | No | - | Width limit in pixels for each line. Accepts percentages. |
+| `overflow` | No | `wrap` | What happens when text exceeds `width`: `wrap`, `fit`, `crop`, or `overflow`. |
+| `align` | No | `left` | Horizontal alignment of lines: `left`, `center`, `right`, or `justify`. `justify` stretches spaces between words on all but the last line and is ignored when `letter_spacing` is set. |
+| `line_spacing` | No | `4` | Extra vertical space between lines, in pixels. |
+| `letter_spacing` | No | `0` | Extra horizontal space between characters, in pixels. Line wrapping accounts for it. |
+| `color` | No | black | Text color. Plain color or gradient. |
+| `stroke_width` | No | `0` | Outline width around glyphs, in pixels. |
+| `stroke_color` | No | text color | Glyph outline color. Plain color only. |
+
+Set `font_path` for consistent typography across machines.
+
+`overflow` modes:
+
+- `wrap` breaks text into lines that fit within `width`. Without `width` it draws the text unchanged.
+- `fit` scales the font down until the text fits within `width`. Requires `width`.
+- `crop` cuts off text beyond `width`. Requires `width`.
+- `overflow` draws text past `width` unchanged.
+
+The aliases `true`, `1`, and `yes` mean `overflow`; `false`, `0`, and `no` mean `crop`.
 
 ```yaml
-# Attributes common to all elements:
-id: example-text
-type: text
-position: [0, 0]
-
-# "text" specific attributes:
-text: "Hello, world!"
-color: [0, 0, 0]
-font_path: arial.ttf       # or a list of candidates tried in order
-font_size: 10
-font_variant: Regular | Bold | ..
-line_spacing: 4
-letter_spacing: 0
-width: 300
-overflow: wrap | fit | crop | overflow
-align: left | center | right
-stroke_width: 1
-stroke_color: [255, 255, 255]
+- type: text
+  text: "A short paragraph that wraps."
+  font_size: 18
+  color: [40, 40, 40]
+  width: 200
+  overflow: wrap
+  align: center
+  position: [125, 40]
+  anchor: top-center
 ```
-
-The `line_spacing` attribute defines the vertical space in pixels between lines of text.
-
-The `letter_spacing` attribute defines the extra horizontal space in pixels between characters.
-
-The `width` attribute limits the width in pixels for each line. The `overflow` attribute defines what happens when the text exceeds it: `wrap` breaks the text into several lines, `fit` scales the font down so it fits, `crop` cuts the text off at the limit, and `overflow` lets the text extend beyond it. `true`/`1`/`yes` are aliases for `overflow` and `false`/`0`/`no` are aliases for `crop`.
 
 ### Images
 
-An element of type `image` can have the following attributes:
+An element of `type: image` requires `path`: the path to an image file, resolved from the project folder. Its optional `filters` object applies image filters in the order written.
+
+| Filter | Value | Description |
+| --- | --- | --- |
+| `crop_top`, `crop_bottom`, `crop_left`, `crop_right` | pixels | Trim that many pixels from that edge. Negative values pad that edge with transparent pixels instead. |
+| `crop_box` | `[x, y, w, h]` | Keeps that rectangle of the source image. Areas outside the source image are transparent. |
+| `resize` | `[w, h]` | Resizes the image. Use `null` for one axis to preserve the aspect ratio, for example `[null, 200]`. |
+| `rotate` | degrees (integer) | Rotates counter-clockwise and expands the image box to fit. |
+| `flip` | `horizontal` or `vertical` | Flips the image. |
+| `opacity` | `0` to `100` | Image opacity percentage. |
+| `saturate` | multiplier | Color saturation. `1` leaves it unchanged. |
+| `contrast` | multiplier | Contrast. `1` leaves it unchanged. |
+| `brightness` | multiplier | Brightness. `1` leaves it unchanged. |
+| `greyscale` | `true` or `false` | Converts the image to greyscale when `true`. |
+| `blur` | radius in pixels | Gaussian blur. |
+
+The image's size comes from the file after filters, so use `resize` or `crop_box` to control its dimensions. `anchor` and `relative_to` use the processed image's bounding box.
 
 ```yaml
-# Attributes common to all elements:
-id: example-image
-type: image
-position: [0, 10]
-relative_to: ["example-text", "bottom-left"]
-anchor: top-left
-
-# "image" specific attributes:
-path: image.png
-filters:
-  crop_top: 50
-  crop_bottom: 100
-  crop_left: -50
-  crop_right: 10
-  crop_box: [0, 10, 20, 10]
-  rotate: 90
-  flip: horizontal | vertical
-  resize: [400, 400]
-  opacity: 50
-  saturate: 1.5
-  contrast: 1.2
-  brightness: 0.8
-  greyscale: true
-  blur: 2
+- type: image
+  id: portrait
+  path: images/portrait.png
+  filters:
+    crop_box: [0, 0, 400, 400]
+    resize: [200, 200]
+  position: [125, 100]
+  anchor: top-center
+  shadow: {offset: [3, 3], blur: 4, color: "#00000080"}
 ```
-
-Positive values in a `crop_xxxx` filter will cut rows/columns of pixels from that side of the image moving inwards, while negative values will add rows/columns of transparent pixels to that side of the image moving outwards.
-
-The `crop_box` filter keeps the rectangle `[x, y, w, h]` of the source image, padding the outside with transparency.
-
-The `saturate`, `contrast` and `brightness` filters are multipliers (`1` leaves the image unchanged). The `greyscale` filter converts the image to greyscale, and `blur` applies a Gaussian blur of the given radius.
-
-Unknown filter names raise an error.
 
 ### Shapes
 
-The following attributes are common to all shapes:
+Jump to: [Line](#line), [Rectangle](#rectangle), [Circle](#circle), [Ellipse](#ellipse), [Polygon](#polygon), [Regular polygon](#regular-polygon)
 
-```yaml
-# Attributes common to all elements:
-id: example-shape
-type: circle | ellipse | ..
-position: [0, 0]
-relative_to: ["<id>", "<anchor>"]
-anchor: top-left | center | ..
+Filled shapes accept these properties, in addition to the common element properties:
 
-# Attributes common to all shapes:
-color: [255, 255, 255]
-outline_color: [0, 0, 0]
-outline_width: 2
+| Key | Required | Default | Description |
+| --- | --- | --- | --- |
+| `color` | No | no fill | Fill color. Plain color or gradient. |
+| `outline_color` | No | no outline | Outline color. Plain color only. |
+| `outline_width` | No | `1` | Outline width in pixels. |
 
-# Each type of shape has its own specific attributes
-# ...
-```
+Shapes are placed by their bounding box. By default `anchor` is `top-left`, so `position` is the top-left corner of that box. To place a circle or regular polygon by its center, set `anchor: center`.
 
-The fill `color` accepts a plain color or a gradient object (see Colors).
+| Type | Required keys | Bounding box and details |
+| --- | --- | --- |
+| `rectangle` | `size: [w, h]` | Box is `w` by `h`. Supports `corner_radius` and `corners`. |
+| `circle` | `radius` | Box is a square of side `2 * radius`. |
+| `ellipse` | `size: [w, h]` | Fills a `w` by `h` box, tangent to all four sides. |
+| `polygon` | `points: [[x, y], ...]` | Points are the vertices. |
+| `regular-polygon` | `radius`, `sides` | Regular polygon inscribed in a circle of `radius`, inside a `2 * radius` box. Rotate it with the common `rotation` property. |
+| `line` | `position: [x1, y1, x2, y2]` | Straight segment between two points. Supports `thickness` and `color`. |
 
 #### Line
 
-The `line` shape is drawn diagonally inside the rectangle given by `position`: `[x1, y1, x2, y2]` are the two opposite corners.
+A `line` is drawn diagonally inside the rectangle given by `position`: `[x1, y1, x2, y2]` are two opposite corners, and the line connects them. Its `position` therefore requires four values instead of two. Lines use `color` (plain or gradient) instead of `outline_color`; without a color the line is not visible.
 
 ```yaml
-# ... (common attributes) ...
-
-# Attributes specific to lines:
-position: [100, 100, 160, 140]
-thickness: 2
+- type: line
+  position: [50, 100, 200, 100]
+  thickness: 2
+  color: "#333333"
 ```
 
-With `relative_to`, the whole rectangle moves as a block: the coordinates become offsets from the resolved anchor point. The `anchor` attribute places the selected anchor point of the line's bounding box on `(position[0], position[1])`.
+`anchor` and `relative_to` use the line's bounding box. With `relative_to`, both endpoints are translated by the referenced anchor point. When `anchor` is set, the line is shifted so the chosen anchor point of its bounding box lands on its first endpoint.
+
+#### Rectangle
+
+A `rectangle` has `size: [w, h]`. Set `corner_radius` (pixels, default `0`) to round its corners. `corners` is four booleans in the order top-left, top-right, bottom-right, bottom-left: `true` rounds that corner and `false` leaves it square. When omitted, all four corners use `corner_radius`.
+
+```yaml
+- type: rectangle
+  size: [200, 300]
+  corner_radius: 40
+  corners: [false, false, true, true]
+  color: [255, 255, 255]
+  outline_color: [0, 0, 0]
+  outline_width: 2
+  position: [25, 25]
+```
 
 #### Circle
 
-The `circle` shape is defined by a center `position` and a `radius`.
+A `circle` has a `radius`. Its bounding box is a square of side `2 * radius`. Use `anchor: center` to place it by its center.
 
 ```yaml
-# ... (common attributes) ...
-
-# Attributes specific to circles:
-position: [1000, 650]
-radius: 200
+- type: circle
+  radius: 50
+  color: "#ff0000"
+  position: [125, 175]
+  anchor: center
 ```
 
 #### Ellipse
 
-The `ellipse` shape is defined by a bounding `size` box. The ellipse will be drawn inside the box, its curve being tangent to its sides.
+An `ellipse` has `size: [w, h]`. It is drawn inside that box, tangent to its four sides.
 
 ```yaml
-# ... (common attributes) ...
-
-# Attributes specific to ellipses:
-size: [1000, 500]
+- type: ellipse
+  size: [200, 100]
+  color: [0, 255, 0]
+  position: [25, 40]
 ```
 
 #### Polygon
 
-The `polygon` shape is defined by a list of `points` that will be used as vertices.
+A `polygon` has a list of `points: [[x, y], ...]` used as vertices. The points are relative to each other; `position` and `anchor` place the bounding box around them.
 
 ```yaml
-# ... (common attributes) ...
-
-# Attributes specific to polygons:
-points: [[0, -100], [30, -30], [100, -30], [40, 20],
-         [60, 100], [0, 50], [-60, 100], [-40, 20],
-         [-100, -30], [-30, -30]]
+- type: polygon
+  points: [[0, -100], [30, -30], [100, -30], [40, 20],
+           [60, 100], [0, 50], [-60, 100], [-40, 20],
+           [-100, -30], [-30, -30]]
+  color: [0, 0, 255]
+  position: [125, 150]
+  anchor: center
 ```
 
 #### Regular polygon
 
-The `regular-polygon` shape is constructed from a bounding circle (center `position`, `radius`) and a certain number of `sides`. Like every element, it can be rotated with the top-level `rotation` attribute (degrees, counter-clockwise around its center).
+A `regular-polygon` has a `radius` and a number of `sides`. Its bounding box is a square of side `2 * radius`. Rotate it with `rotation`. Use `anchor: center` to place it by its center.
 
 ```yaml
-# ... (common attributes) ...
-
-# Attributes specific to regular polygons:
-position: [-100, 100]
-radius: 50
-sides: 6
-rotation: 45
+- type: regular-polygon
+  radius: 50
+  sides: 6
+  rotation: 45
+  color: "#800080"
+  position: [100, 100]
+  anchor: center
 ```
 
-#### Rectangle
-
-The `rectangle` shape is described by a `size`, and can have its `corners` rounded by a given `corner_radius`.
-
-```yaml
-# ... (common attributes) ...
-
-# Attributes specific to rectangles:
-size: [200, 300]
-corners: [false, false, true, true]
-corner_radius: 40
-```
-
-The `corners` attribute defines which corners should be rounded (`true`) or straight (`false`).
-
-## Basic example
+## Basic example with `deck.csv`
 
 ### Example with `deck.csv`
 
-The `deck.csv` file is a semicolon-separated table with a title row and a data row for each card in the deck.
+`deck.csv` is a UTF-8 semicolon-separated file. The first row holds column names; each following row produces one card. Reference a column anywhere in `deck.yaml` as `%column_name%`. Quote macros in YAML so `%` is not parsed as a directive, for example `text: "%greeting%"`.
+
+An exact macro as a whole value keeps the CSV value's type; a macro inside a longer string is replaced as text. Macros are replaced in all strings, including lists and objects.
 
 ```csv
 name;greeting;r;g;b
@@ -333,7 +346,7 @@ John;Nice to see you again;0;255;0
 Alice;Have a great day;255;0;0
 ```
 
-You can reference columns from `deck.csv` in `deck.yaml` by their name enclosed in `%` signs.
+This `deck.yaml` uses the CSV columns for the text and color of each card:
 
 ```yaml
 width: 250
@@ -360,35 +373,115 @@ elements:
     anchor: top-center
 ```
 
+<p float="left">
+  <img src="assets/card_1.png" width="200" alt="Card 1 Example" />
+  <img src="assets/card_2.png" width="200" alt="Card 2 Example" />
+</p>
+
 ### Building the deck
 
-To build the deck in the GUI, simply click the **Build Deck** button in the right panel. This will generate the card images in the `output` folder.
-
-<p float="left">
-  <img src="assets/card_1.png" width="200" />
-  <img src="assets/card_2.png" width="200" />
-</p>
+In the GUI, click **Build Deck** in the right panel. DeckSmith creates the `output` folder with one PNG per CSV row, named `card_1.png`, `card_2.png`, and so on.
 
 <details>
 <summary>Show CLI Instructions</summary>
 
-Running `decksmith build` will create an `output` folder containing two card images, each with its own greeting in a different color.
+Run `decksmith build`. It reads:
+
+- `deck.yaml` (change with `--spec`)
+- `deck.csv` (change with `--data`)
+
+It writes card images to the `output` folder (change with `--output`). If `deck.csv` is missing, it renders a single card from `deck.yaml`.
 
 </details>
 
 ### Exporting to PDF
 
-To export to PDF in the GUI, click the **Export PDF** button. A dialog will appear where you can configure the page size, card dimensions, and margins before exporting.
+In the GUI, click **Export PDF**. The dialog lets you set the filename, card width and height in millimeters, gap, and margins. DeckSmith builds the deck and writes the PDF to the project folder.
 
 <details>
 <summary>Show CLI Instructions</summary>
 
-Finally, you can export the deck to PDF by running the command:
+Export a folder of card images to PDF with:
 
 ```bash
 decksmith export --width 63.5 --height 88.9 --gap 0.2 output
 ```
 
-The `--width` and `--height` flags define the real-world width and height in mm for each card, and the `--gap` flag adds a small line or gap between the cards, to facilitate the job of cutting them, which is especially useful for cards with no border and a similar background color.
+- `output` is the folder containing the card images.
+- `--width` and `--height` are each card's width and height in millimeters (default `63.5` and `88.9`).
+- `--gap` adds a gap in millimeters between cards (default `0`). A small gap makes cutting easier, especially for cards with similar background colors or no border.
+- `--margins` sets the horizontal and vertical page margins in millimeters (default `2 2`).
+- `--output` sets the PDF path (default `output.pdf`). Cards are laid out on A4 pages.
 
 </details>
+
+## Practical example: event badge
+
+Put the pieces together: a gradient header band, text placed absolutely on the band, a resized photo with a drop shadow, a divider line, and text anchored below the photo.
+
+```yaml
+width: 300
+height: 420
+background_color: "#f4efe6"
+elements:
+  - type: rectangle # gradient header band
+    size: [300, 64]
+    color:
+      gradient: linear
+      from: "#1c263a"
+      to: "#2f4468"
+    id: header
+  - type: text # card title, centered on the band
+    text: "PLAYER CARD"
+    font_size: 20
+    letter_spacing: 4
+    color: [255, 255, 255]
+    position: [150, 22]
+    anchor: top-center
+  - type: text # badge number, right-aligned on the band
+    text: "NO. 0017"
+    font_size: 12
+    color: "#9fb4d4"
+    position: [284, 42]
+    anchor: top-right
+  - type: image # portrait, centered, with a soft drop shadow
+    path: photo.jpg
+    filters: {resize: [200, 200]}
+    position: [50, 88]
+    shadow: {offset: [4, 4], blur: 6, color: "#000000"}
+    id: photo
+  - type: line # divider under the photo
+    position: [50, 300, 250, 300]
+    thickness: 2
+    color: "#2f4468"
+  - type: text # name, centered under the photo
+    text: "Ada Lovelace"
+    font_size: 24
+    color: "#101622"
+    relative_to: ["photo", "bottom-center"]
+    position: [0, 24]
+    anchor: top-center
+    id: name
+  - type: text # role line, centered under the name
+    text: "Analyst - London"
+    font_size: 14
+    color: "#5f7ba8"
+    relative_to: ["name", "bottom-center"]
+    position: [0, 10]
+    anchor: top-center
+```
+
+Save this as `deck.yaml` and replace `photo.jpg` with your own image path, relative to the project folder. With no `deck.csv` present, `decksmith build` renders it as a single card.
+
+![Event badge example rendered card](assets/event_badge.png)
+
+## Troubleshooting
+
+- **`Element with id '...' not found for relative positioning.`** The referenced `id` is missing or defined later. Define the referenced element earlier in `elements`, or use the canvas `id`.
+- **A shape or line is invisible.** Shapes need `color` or `outline_color`; lines need `color`.
+- **`overflow: fit requires width` or `overflow: crop requires width`.** Set `width` on the text element.
+- **`Could not load any font`.** Check `font_path` relative to the folder containing `deck.yaml`.
+- **`Unknown image filter`.** Check the filter name spelling.
+- **`Image not found`.** Check the image `path` relative to the folder containing `deck.yaml`.
+- **A CSV macro appears literally as `%name%`.** Column names are case-sensitive and must match the CSV header exactly.
+- **Wrong number of cards or stale data.** Rebuild the deck.
