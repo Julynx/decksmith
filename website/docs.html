@@ -436,6 +436,11 @@ elements:
 <td data-label="Value">radius in pixels</td>
 <td data-label="Description">Gaussian blur.</td>
 </tr>
+<tr>
+<th scope="row"><code>rounded_corners</code></th>
+<td data-label="Value">radius in pixels</td>
+<td data-label="Description">Rounds the image corners, clearing the area outside the rounded mask to transparency.</td>
+</tr>
 </tbody>
 </table></div><p>The image's size comes from the file after filters, so use <code>resize</code> or <code>crop_box</code> to control its dimensions. <code>anchor</code> and <code>relative_to</code> use the processed image's bounding box.</p><pre><code class="language-yaml">- type: image
   id: portrait

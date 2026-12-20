@@ -9,10 +9,10 @@ resolution-markers = [
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.11.5' and sys_platform == 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten'",
-    "python_full_version < '3.11.5' and sys_platform == 'emscripten'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.11.5' and sys_platform == 'win32'",
+    "python_full_version < '3.11.5' and sys_platform == 'emscripten'",
     "python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
@@ -50,7 +50,7 @@ wheels = [
 
 [[package]]
 name = "boceto"
-version = "0.2.1"
+version = "0.2.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -59,9 +59,9 @@ dependencies = [
     { name = "platformdirs" },
     { name = "ruamel-yaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/df/e6/b7acc008a6a271a1297a4efe2757e3e86f769c2e4a89ff339f3291367992/boceto-0.2.1.tar.gz", hash = "sha256:2f28e2d9afab1b1db65e34896fefee76bf92abe9fbe533de62fdb7ec777ab5fc", size = 23352854, upload-time = "2026-12-20T12:40:01.743Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/44/54/a1d6ad620e73c26a787f51b7a60f9faeeca61d076cb2ea2e9d452431623d/boceto-0.2.2.tar.gz", hash = "sha256:6509ea377e47f82af23ef62ec22a01aa5980733d2d4860abdd6213c1f8902f69", size = 23489448, upload-time = "2026-12-20T22:33:16.024Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4f/b7/c4226171a0a399f91e50621637c94dc0272f7925c288118094569db946bf/boceto-0.2.1-py3-none-any.whl", hash = "sha256:bf88f1b1a6d5bc9ba9f9ae4cfb8fe431f9b992db6b1faafd08a54cc9adf0ea39", size = 43826, upload-time = "2026-12-20T12:39:57.678Z" },
+    { url = "https://files.pythonhosted.org/packages/cf/88/656b96a26fc33a87efd3a869a9dae146a2e2b8ff4c2e5e961b3746248826/boceto-0.2.2-py3-none-any.whl", hash = "sha256:e61ee724a881ecaf8ed26d84b3089ad6a2444028cb84871e7a78842b445d2154", size = 44289, upload-time = "2026-12-20T22:33:12.329Z" },
 ]
 
 [[package]]
@@ -249,7 +249,7 @@ wheels = [
 
 [[package]]
 name = "decksmith"
-version = "0.9.13"
+version = "0.9.14"
 source = { editable = "." }
 dependencies = [
     { name = "boceto" },
@@ -284,7 +284,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "boceto", specifier = ">=0.2.1" },
+    { name = "boceto", specifier = ">=0.2.2" },
     { name = "click" },
     { name = "crossfiledialog", specifier = ">=1.1.0" },
     { name = "flask", specifier = ">=3.1.2" },
@@ -598,10 +598,10 @@ version = "2.4.6"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.11.5' and sys_platform == 'win32'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'emscripten'",
-    "python_full_version < '3.11.5' and sys_platform == 'emscripten'",
     "python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.11.5' and sys_platform == 'win32'",
+    "python_full_version < '3.11.5' and sys_platform == 'emscripten'",
     "python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d0/ad/fed0499ce6a338d2a03ebae59cd15093910c8875328855781952abf6c2fe/numpy-2.4.6.tar.gz", hash = "sha256:f3a3570c4a2a16746ac2c31a7c7c7b0c186b95ce902e33db6f28094ed7387dda", size = 20735807, upload-time = "2026-05-18T23:37:14.07Z" }

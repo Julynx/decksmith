@@ -292,6 +292,7 @@ An element of `type: image` requires `path`: the path to an image file, resolved
 | `brightness` | multiplier | Brightness. `1` leaves it unchanged. |
 | `greyscale` | `true` or `false` | Converts the image to greyscale when `true`. |
 | `blur` | radius in pixels | Gaussian blur. |
+| `rounded_corners` | radius in pixels | Rounds the image corners, clearing the area outside the rounded mask to transparency. |
 
 The image's size comes from the file after filters, so use `resize` or `crop_box` to control its dimensions. `anchor` and `relative_to` use the processed image's bounding box.
 
