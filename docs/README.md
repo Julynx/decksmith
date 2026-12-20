@@ -81,6 +81,8 @@ DeckSmith is ideal for automating the creation of all kinds of decks, including 
   decksmith --gui
   ```
 
+---
+
 ### Creating a project
 
 - Run the following command to start from sample `deck.yaml` and `deck.csv` files:
@@ -92,12 +94,16 @@ DeckSmith is ideal for automating the creation of all kinds of decks, including 
   - `deck.yaml` defines the layout for the cards in the deck.
   - `deck.csv` holds the data for each card, like the content of the text fields and the image paths.
 
+---
+
 ### Defining the layout
 
 - Edit `deck.yaml` to include all the elements you want on your cards.
   You can find a complete list of all the available elements and their properties in the [documentation](https://github.com/Julynx/decksmith/blob/main/docs/DOCS.md).
 
 - You can reference any column from `deck.csv` in the `deck.yaml` file as `%column_name%`.
+
+---
 
 ### Building the deck
 
