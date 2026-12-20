@@ -686,7 +686,9 @@ footer {
 .sidebar a:focus-visible,
 .cli-toggle:focus-visible,
 .copy-code-btn:focus-visible,
-.docs-mobile-toggle:focus-visible {
+.docs-mobile-toggle:focus-visible,
+.shape-tab:focus-visible,
+.carousel-btn:focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 2px;
     border-radius: var(--radius-sm);
@@ -1423,6 +1425,10 @@ body.docs-page {
     color: var(--docs-accent);
 }
 
+.docs-page .docs-content li code {
+    white-space: normal;
+}
+
 .docs-page .docs-content a:not(.btn) {
     color: #7cc4ff;
     text-decoration: underline;
@@ -1651,18 +1657,24 @@ body.docs-page {
 
 .docs-page .copy-code-btn {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    padding: 5px 10px;
+    top: 4px;
+    right: 4px;
+    padding: 2px 5px;
     border: 1px solid var(--docs-border);
-    border-radius: 6px;
+    border-radius: 4px;
     background: #1a212c;
     color: #b9c7db;
-    font-size: 0.72rem;
+    font-size: 0.62rem;
     font-weight: 600;
+    line-height: 1.2;
     cursor: pointer;
     opacity: 0.62;
     transition: opacity 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.docs-page .intro-panel .copy-code-btn {
+    top: -10px;
+    right: -10px;
 }
 
 .docs-page .code-wrapper:hover .copy-code-btn,
@@ -1852,5 +1864,611 @@ body.docs-page {
     .docs-page .copy-code-btn {
         opacity: 1;
         padding: 4px 8px;
+    }
+}
+
+/* Lesson deck layout */
+body.docs-page {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.docs-page .docs-layout {
+    height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
+    align-items: stretch;
+}
+
+.docs-page .sidebar {
+    position: relative;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex-basis: 272px;
+    padding: 20px 14px;
+}
+
+.docs-page .toc-inner {
+    width: 100%;
+    margin: auto 0;
+}
+
+.docs-page .toc-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 10px 12px;
+}
+
+.docs-page .toc-title {
+    margin: 0;
+    color: #7f8da3;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.docs-page .sidebar a.toc-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 6px;
+    border: 1px solid var(--docs-border);
+    border-radius: 4px;
+    color: #7f8da3;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.docs-page .sidebar a.toc-download:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--docs-border-strong);
+    color: var(--docs-heading);
+}
+
+.docs-page .sidebar a.toc-download i {
+    font-size: 0.62rem;
+}
+
+.docs-page .toc-group {
+    margin-bottom: 2px;
+}
+
+.docs-page .sidebar .toc-category,
+.docs-page .sidebar .toc-single-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--docs-heading);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.docs-page .sidebar .toc-category:hover,
+.docs-page .sidebar .toc-single-link:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+}
+
+.docs-page .sidebar .toc-category i {
+    color: var(--docs-muted);
+    font-size: 0.68rem;
+    transition: transform 0.16s ease;
+}
+
+.docs-page .sidebar .toc-category[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+.docs-page .sidebar .toc-single-link.active {
+    background: var(--docs-accent-soft);
+    color: #f3f8ff;
+}
+
+.docs-page .sidebar ul.toc-lessons,
+.docs-page .sidebar ul.toc-shapes {
+    margin: 2px 0 8px 12px;
+    padding: 0 0 0 10px;
+    border-left: 1px solid var(--docs-border);
+    list-style: none;
+}
+
+.docs-page .sidebar ul.toc-shapes {
+    margin: 2px 0 4px 12px;
+}
+
+.docs-page .sidebar ul.toc-lessons[hidden],
+.docs-page .sidebar ul.toc-shapes[hidden] {
+    display: none;
+}
+
+.docs-page .sidebar .toc-lessons li {
+    margin: 1px 0;
+}
+
+.docs-page .sidebar .toc-lessons a {
+    display: block;
+    padding: 7px 10px;
+    border-left: none;
+    border-radius: 6px;
+    color: #a7b4c8;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.docs-page .sidebar .toc-lessons a:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #eef4ff;
+}
+
+.docs-page .sidebar .toc-lessons a.active {
+    background: var(--docs-accent-soft);
+    color: #f3f8ff;
+    font-weight: 600;
+}
+
+.docs-page .sidebar .toc-shapes a {
+    padding: 5px 9px;
+    font-size: 0.82rem;
+}
+
+.docs-page .docs-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 1040px;
+    padding: 24px 40px 20px;
+    overflow: hidden;
+}
+
+.lesson-deck {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.lesson-slide {
+    height: 100%;
+}
+
+.lesson-slide[hidden] {
+    display: none;
+}
+
+.lesson-scroll {
+    height: 100%;
+    padding-right: 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+.lesson-scroll:focus-visible {
+    outline: 2px solid var(--docs-accent);
+    outline-offset: 2px;
+    border-radius: 10px;
+}
+
+.lesson-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background: transparent;
+}
+
+.lesson-scroll::-webkit-scrollbar-track,
+.lesson-scroll::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+.lesson-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+}
+
+.lesson {
+    padding: 34px 38px 38px;
+    border: 1px solid var(--docs-border);
+    border-radius: 12px;
+    background: var(--docs-surface);
+}
+
+.lesson-header {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--docs-border);
+}
+
+.lesson-category {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--docs-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.docs-page .docs-content .lesson-header h2 {
+    padding-left: 0;
+    margin: 0;
+    font-size: clamp(1.6rem, 2.6vw, 2.05rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--docs-heading);
+}
+
+.docs-page .docs-content .lesson-header h2::before {
+    display: none;
+}
+
+.docs-page .docs-content .lesson-jump {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    min-height: 48px;
+    padding: 14px 20px;
+    background: #17202c;
+    color: #b6c5d8;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+}
+
+.docs-page .docs-content .lesson-jump:hover {
+    background: #1d2836;
+    color: #ffffff;
+}
+
+.docs-page .docs-content .lesson-jump-prev {
+    margin: -34px -38px 24px;
+    border-bottom: 1px solid var(--docs-border);
+    border-radius: 12px 12px 0 0;
+}
+
+.docs-page .docs-content .lesson-jump-next {
+    margin: 30px -38px -38px;
+    border-top: 1px solid var(--docs-border);
+    border-radius: 0 0 12px 12px;
+}
+
+.shape-carousel {
+    margin-top: 24px;
+    border: 1px solid var(--docs-border);
+    border-radius: 8px;
+    background: #0e1219;
+}
+
+.shape-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px;
+    border-bottom: 1px solid var(--docs-border);
+}
+
+.shape-tab {
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--docs-muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.shape-tab:hover {
+    color: #eef4ff;
+}
+
+.shape-tab[aria-selected="true"] {
+    border-color: var(--docs-border-strong);
+    background: var(--docs-surface);
+    color: var(--docs-heading);
+}
+
+.shape-slide[hidden] {
+    display: none;
+}
+
+.shape-slides {
+    padding: 22px 24px 18px;
+}
+
+.docs-page .docs-content .shape-slide h3 {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+    color: var(--docs-heading);
+}
+
+.shape-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--docs-border);
+}
+
+.carousel-btn {
+    padding: 7px 11px;
+    border: 1px solid var(--docs-border);
+    border-radius: 6px;
+    background: transparent;
+    color: #cfe0f4;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.carousel-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(88, 166, 255, 0.45);
+    color: #ffffff;
+}
+
+.shape-counter {
+    color: var(--docs-muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.docs-page .sidebar-backdrop {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    body.docs-page {
+        overflow: hidden;
+    }
+
+    .docs-page .docs-layout {
+        flex-direction: column;
+        height: calc(100vh - var(--header-height));
+        height: calc(100dvh - var(--header-height));
+        max-width: 100%;
+    }
+
+    .docs-page .docs-mobile-toggle {
+        flex: 0 0 auto;
+    }
+
+    .docs-page .sidebar {
+        display: block;
+        position: fixed;
+        top: var(--header-height);
+        bottom: 0;
+        left: 0;
+        width: min(320px, 85vw);
+        height: auto;
+        flex: 0 0 auto;
+        z-index: 1200;
+        padding: 18px 14px 32px;
+        border-right: 1px solid var(--docs-border);
+        border-bottom: none;
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .docs-page .toc-inner {
+        margin: 0;
+    }
+
+    .docs-page .sidebar.active {
+        display: block;
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    .docs-page .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        top: var(--header-height);
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1100;
+        background: rgba(0, 0, 0, 0.55);
+    }
+
+    .docs-page .sidebar-backdrop[hidden] {
+        display: none;
+    }
+
+    .docs-page .docs-content {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        min-height: 0;
+        padding: 14px 12px 12px;
+    }
+
+    .lesson {
+        padding: 22px 18px 24px;
+        border-radius: 10px;
+    }
+
+    .lesson-scroll {
+        padding-right: 0;
+    }
+
+    .lesson-header {
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+    }
+
+    .docs-page .docs-content .lesson-jump-prev {
+        margin: -22px -18px 20px;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .docs-page .docs-content .lesson-jump-next {
+        margin: 24px -18px -24px;
+        border-radius: 0 0 10px 10px;
+    }
+
+    .shape-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .shape-slides {
+        padding: 18px 16px 14px;
+    }
+}
+
+.intro-demo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    height: 500px;
+    margin-top: 24px;
+}
+
+.intro-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--docs-border);
+    border-radius: 8px;
+    background: #0e1219;
+}
+
+.intro-panel-header {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--docs-border);
+    color: var(--docs-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.intro-panel-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 14px;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+.intro-panel-body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background: transparent;
+}
+
+.intro-panel-body::-webkit-scrollbar-track,
+.intro-panel-body::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+.intro-panel-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+}
+
+.docs-page .docs-content .intro-panel pre {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+    line-height: 1.55;
+}
+
+.docs-page .intro-panel pre code {
+    color: #d8e2f1;
+    font-size: 0.74rem;
+    line-height: 1.55;
+    white-space: pre;
+}
+
+.intro-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.intro-cards img {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    border: 1px solid var(--docs-border-strong);
+    border-radius: 6px;
+}
+
+.docs-page .docs-content .doc-figure {
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    margin: 22px 0 28px;
+    border: 1px solid var(--docs-border-strong);
+    border-radius: 8px;
+    background: #0e1219;
+}
+
+.docs-page .docs-content .doc-figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    object-fit: contain;
+}
+
+.docs-page .docs-content .shape-slide .doc-figure {
+    margin: 14px 0 20px;
+}
+
+@media (max-width: 900px) {
+    .intro-demo {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        height: auto;
+    }
+
+    .intro-panel {
+        height: 360px;
+    }
+
+    .intro-cards img {
+        max-width: 220px;
     }
 }

@@ -77,9 +77,6 @@
         </div>
       </div>
     </nav>
-    <div class="docs-progress" aria-hidden="true">
-      <span id="docs-progress-bar"></span>
-    </div>
 
     <div class="docs-layout">
       <button
@@ -91,8 +88,11 @@
         <i class="fas fa-list"></i> Table of Contents
       </button>
       <aside class="sidebar" id="sidebar">
-        {{SIDEBAR}}
+        <div class="toc-inner">
+          {{SIDEBAR}}
+        </div>
       </aside>
+      <div class="sidebar-backdrop" hidden></div>
 
       <main class="docs-content" id="docs-content" tabindex="-1">
         {{CONTENT}}
@@ -105,70 +105,33 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csv.min.js"></script>
 
     <script>
-      // Reading progress indicator
-      const progressBar = document.getElementById("docs-progress-bar");
-      if (progressBar) {
-        const updateProgress = () => {
-          const scrollable =
-            document.documentElement.scrollHeight - window.innerHeight;
-          const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
-          progressBar.style.transform = `scaleX(${Math.min(progress, 1)})`;
-        };
-        window.addEventListener("scroll", updateProgress, { passive: true });
-        window.addEventListener("resize", updateProgress);
-        updateProgress();
-      }
-
-      // Simple active state highlighting for sidebar
-      const sections = document.querySelectorAll("section");
-      const navLi = document.querySelectorAll(".sidebar ul li a");
-
-      window.addEventListener("scroll", () => {
-        let current = "";
-        sections.forEach((section) => {
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.clientHeight;
-          if (pageYOffset >= sectionTop - 150) {
-            current = section.getAttribute("id");
-          }
-        });
-
-        navLi.forEach((a) => {
-          a.classList.remove("active");
-          if (a.getAttribute("href") === "#" + current) {
-            a.classList.add("active");
-          }
-        });
-      });
-
       // CLI Section Toggle
       document.querySelectorAll(".cli-toggle").forEach((btn) => {
         btn.addEventListener("click", () => {
           const section = btn.closest(".cli-section");
           section.classList.toggle("expanded");
-          const text = section.classList.contains("expanded")
+          const expanded = section.classList.contains("expanded");
+          btn.setAttribute("aria-expanded", expanded);
+          const text = expanded
             ? "Hide CLI Instructions"
             : "Show CLI Instructions";
-          // Update text node but keep the icon
           btn.childNodes[0].textContent = text + " ";
         });
       });
 
       // Code Copy Button
       document.querySelectorAll("pre").forEach((pre) => {
-        // Create wrapper
         const wrapper = document.createElement("div");
         wrapper.className = "code-wrapper";
         pre.parentNode.insertBefore(wrapper, pre);
         wrapper.appendChild(pre);
 
-        // Create button
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "copy-code-btn";
         btn.textContent = "Copy";
         wrapper.appendChild(btn);
 
-        // Add event listener
         btn.addEventListener("click", () => {
           const code = pre.querySelector("code").innerText;
           navigator.clipboard
@@ -206,43 +169,303 @@
         });
       }
 
-      // Docs Sidebar Toggle
+      // Mobile Table of Contents drawer
       const docsToggle = document.querySelector(".docs-mobile-toggle");
-      const sidebar = document.querySelector(".sidebar");
+      const sidebar = document.getElementById("sidebar");
+      const sidebarBackdrop = document.querySelector(".sidebar-backdrop");
 
-      if (docsToggle) {
-        // Check if we are on mobile to show the button
+      const setSidebarOpen = (open) => {
+        if (!docsToggle || !sidebar) return;
+        sidebar.classList.toggle("active", open);
+        docsToggle.setAttribute("aria-expanded", String(open));
+        if (sidebarBackdrop) sidebarBackdrop.hidden = !open;
+        document.body.classList.toggle("toc-open", open);
+      };
+
+      const closeSidebarOnMobile = () => {
+        if (docsToggle && sidebar && window.innerWidth <= 768) {
+          setSidebarOpen(false);
+        }
+      };
+
+      if (docsToggle && sidebar) {
         const checkMobile = () => {
           if (window.innerWidth <= 768) {
             docsToggle.style.display = "flex";
           } else {
             docsToggle.style.display = "none";
-            docsToggle.setAttribute("aria-expanded", "false");
-            sidebar.classList.remove("active");
-            sidebar.style.display = ""; // Reset to CSS default
+            setSidebarOpen(false);
           }
         };
-
         window.addEventListener("resize", checkMobile);
-        checkMobile(); // Initial check
-
+        checkMobile();
         docsToggle.addEventListener("click", () => {
-          sidebar.classList.toggle("active");
-          docsToggle.setAttribute(
-            "aria-expanded",
-            sidebar.classList.contains("active")
-          );
+          setSidebarOpen(!sidebar.classList.contains("active"));
         });
+        if (sidebarBackdrop) {
+          sidebarBackdrop.addEventListener("click", () => setSidebarOpen(false));
+        }
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && sidebar.classList.contains("active")) {
+            setSidebarOpen(false);
+            docsToggle.focus();
+          }
+        });
+      }
 
-        // Close sidebar when clicking a link on mobile
-        const sidebarLinks = document.querySelectorAll(".sidebar a");
-        sidebarLinks.forEach((link) => {
-          link.addEventListener("click", () => {
-            if (window.innerWidth <= 768) {
-              sidebar.classList.remove("active");
-              docsToggle.setAttribute("aria-expanded", "false");
+      // Shape carousel
+      const shapeLinks = Array.from(document.querySelectorAll("[data-shape-link]"));
+      const shapeControllers = new Map();
+      const shapePanelIds = new Set();
+
+      document.querySelectorAll("[data-shape-carousel]").forEach((carousel) => {
+        const tabs = Array.from(carousel.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(
+          carousel.querySelectorAll("[data-shape-panel]")
+        );
+        const prev = carousel.querySelector(".shape-prev");
+        const next = carousel.querySelector(".shape-next");
+        const counter = carousel.querySelector(".shape-counter");
+        let current = 0;
+        panels.forEach((panel) => shapePanelIds.add(panel.id));
+
+        const selectShape = (index) => {
+          current = (index + panels.length) % panels.length;
+          tabs.forEach((tab, tabIndex) => {
+            const selected = tabIndex === current;
+            tab.setAttribute("aria-selected", String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+          });
+          panels.forEach((panel, panelIndex) => {
+            panel.hidden = panelIndex !== current;
+          });
+          if (counter) {
+            counter.textContent = `${current + 1} / ${panels.length}`;
+          }
+          shapeLinks.forEach((link) => {
+            link.classList.toggle(
+              "active",
+              link.dataset.shapeLink === panels[current].id
+            );
+          });
+        };
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => selectShape(index));
+          tab.addEventListener("keydown", (event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+              return;
+            }
+            event.preventDefault();
+            const direction = event.key === "ArrowRight" ? 1 : -1;
+            const targetIndex = (index + direction + tabs.length) % tabs.length;
+            tabs[targetIndex].focus();
+            selectShape(targetIndex);
+          });
+        });
+        if (prev) prev.addEventListener("click", () => selectShape(current - 1));
+        if (next) next.addEventListener("click", () => selectShape(current + 1));
+
+        shapeControllers.set(carousel, {
+          selectShapeById: (identifier) => {
+            const index = panels.findIndex((panel) => panel.id === identifier);
+            if (index < 0) return false;
+            selectShape(index);
+            return true;
+          },
+          getCurrentId: () => panels[current].id,
+        });
+        selectShape(0);
+      });
+
+      // Lesson cards
+      const lessons = Array.from(document.querySelectorAll(".lesson"));
+      const lessonSlides = Array.from(
+        document.querySelectorAll(".lesson-slide")
+      );
+      const tocGroups = Array.from(document.querySelectorAll(".toc-group"));
+      const lessonLinks = Array.from(
+        document.querySelectorAll("[data-lesson-link]")
+      );
+      const jumpLinks = Array.from(
+        document.querySelectorAll("[data-lesson-jump]")
+      );
+      const lessonIndexById = new Map(
+        lessons.map((lesson, index) => [lesson.id, index])
+      );
+      let currentLessonIndex = -1;
+
+      const setCategoryExpanded = (categoryId) => {
+        tocGroups.forEach((group) => {
+          const expanded = group.dataset.category === categoryId;
+          const button = group.querySelector(".toc-category");
+          const list = group.querySelector(".toc-lessons");
+          if (button) button.setAttribute("aria-expanded", String(expanded));
+          if (list) list.hidden = !expanded;
+        });
+      };
+
+      const updateHistory = (identifier) => {
+        if (window.location.hash !== "#" + identifier) {
+          history.pushState(null, "", "#" + identifier);
+        }
+      };
+
+      const showLesson = (identifier, options = {}) => {
+        const index = lessonIndexById.get(identifier);
+        if (index === undefined) return false;
+        const isSameLesson = index === currentLessonIndex;
+        currentLessonIndex = index;
+        lessonSlides.forEach((slide, slideIndex) => {
+          slide.hidden = slideIndex !== index;
+        });
+        const activeLesson = lessons[index];
+        const activeSlide = lessonSlides[index];
+        const scrollArea = activeSlide.querySelector(".lesson-scroll");
+        if (scrollArea && (!isSameLesson || !options.shapeId)) {
+          scrollArea.scrollTop = 0;
+        }
+        setCategoryExpanded(activeLesson.dataset.category);
+        lessonLinks.forEach((link) => {
+          const active = link.dataset.lessonLink === identifier;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        const shapeList = document.querySelector(".toc-shapes");
+        if (shapeList) shapeList.hidden = identifier !== "shapes";
+        if (identifier !== "shapes") {
+          shapeLinks.forEach((link) => link.classList.remove("active"));
+        }
+        if (identifier === "shapes") {
+          const controller = shapeControllers.values().next().value;
+          if (controller) {
+            controller.selectShapeById(
+              options.shapeId || controller.getCurrentId()
+            );
+          }
+          if (options.shapeId && scrollArea) {
+            const carousel = activeSlide.querySelector(
+              "[data-shape-carousel]"
+            );
+            if (carousel) {
+              const selectedTab = carousel.querySelector(
+                '[role="tab"][aria-selected="true"]'
+              );
+              if (selectedTab) selectedTab.focus({ preventScroll: true });
+              const areaTop = scrollArea.getBoundingClientRect().top;
+              const carouselTop = carousel.getBoundingClientRect().top;
+              const visibleOffset = carouselTop - areaTop;
+              const alreadyInPlace =
+                isSameLesson && visibleOffset >= -4 && visibleOffset <= 60;
+              if (!alreadyInPlace) {
+                const targetTop =
+                  scrollArea.scrollTop + visibleOffset - 12;
+                const reduceMotion = window.matchMedia(
+                  "(prefers-reduced-motion: reduce)"
+                ).matches;
+                if (!isSameLesson) {
+                  scrollArea.scrollTop = Math.max(0, targetTop);
+                } else {
+                  scrollArea.scrollTo({
+                    top: Math.max(0, targetTop),
+                    behavior: reduceMotion ? "instant" : "smooth",
+                  });
+                }
+              }
+            }
+          }
+        }
+        if (options.updateHash) {
+          updateHistory(options.hashId || identifier);
+        }
+        return true;
+      };
+
+      const navigateToHash = (hashValue) => {
+        const identifier = hashValue.replace(/^#/, "");
+        if (!identifier) return false;
+        if (lessonIndexById.has(identifier)) {
+          return showLesson(identifier, { updateHash: false });
+        }
+        if (shapePanelIds.has(identifier)) {
+          return showLesson("shapes", {
+            shapeId: identifier,
+            hashId: identifier,
+            updateHash: false,
+          });
+        }
+        return false;
+      };
+
+      if (lessons.length) {
+        if (!navigateToHash(window.location.hash)) {
+          showLesson(lessons[0].id, { updateHash: false });
+        }
+
+        lessonLinks.forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            showLesson(link.dataset.lessonLink, { updateHash: true });
+            closeSidebarOnMobile();
+          });
+        });
+        jumpLinks.forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            showLesson(link.dataset.lessonJump, { updateHash: true });
+          });
+        });
+        shapeLinks.forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            const shapeId = link.dataset.shapeLink;
+            showLesson("shapes", {
+              shapeId,
+              hashId: shapeId,
+              updateHash: true,
+            });
+            closeSidebarOnMobile();
+          });
+        });
+        document
+          .querySelectorAll(".docs-content a[href^='#']")
+          .forEach((link) => {
+            link.addEventListener("click", (event) => {
+              const identifier = link.getAttribute("href").slice(1);
+              if (lessonIndexById.has(identifier)) {
+                event.preventDefault();
+                showLesson(identifier, { updateHash: true });
+              } else if (shapePanelIds.has(identifier)) {
+                event.preventDefault();
+                showLesson("shapes", {
+                  shapeId: identifier,
+                  hashId: identifier,
+                  updateHash: true,
+                });
+              }
+            });
+          });
+        tocGroups.forEach((group) => {
+          const button = group.querySelector(".toc-category");
+          if (!button) return;
+          button.addEventListener("click", () => {
+            const expanded = button.getAttribute("aria-expanded") === "true";
+            if (expanded) {
+              button.setAttribute("aria-expanded", "false");
+              group.querySelector(".toc-lessons").hidden = true;
+            } else {
+              setCategoryExpanded(group.dataset.category);
             }
           });
+        });
+        window.addEventListener("popstate", () => {
+          if (!navigateToHash(window.location.hash)) {
+            showLesson(lessons[0].id, { updateHash: false });
+          }
+        });
+        window.addEventListener("hashchange", () => {
+          navigateToHash(window.location.hash);
         });
       }
     </script>

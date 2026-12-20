@@ -19,17 +19,6 @@ MARKDOWN_OUTPUT = PROJECT_ROOT / "website" / "docs.md"
 
 MARKDOWN_EXTENSIONS = ["tables", "fenced_code", "toc"]
 
-HEADING_ID_OVERRIDES = {
-    "syntax-guide-deckyaml": "deck-yaml-syntax",
-    "common-element-properties": "common-attributes",
-    "colors-and-gradients": "colors",
-    "basic-example-with-deckcsv": "basic-example",
-    "practical-example-event-badge": "practical-example",
-}
-
-OMITTED_HEADING_SLUGS = {"structure"}
-SUB_SECTION_HEADING_SLUGS = {"example-with-deckcsv"}
-
 WINDOWS_DOWNLOAD_SUFFIX = "DeckSmith_Setup.exe"
 CLI_TOKEN_PATTERN = re.compile(r"^@@CLI_BLOCK_(\d+)@@$")
 DETAILS_PATTERN = re.compile(
@@ -38,71 +27,44 @@ DETAILS_PATTERN = re.compile(
 )
 
 TABLE_CAPTIONS = {
-    "deck-yaml-syntax": ["Canvas keys"],
-    "common-attributes": ["Common element properties"],
+    "writing-a-deckyaml-spec": ["Canvas keys", "Common element properties"],
     "text": ["Text properties"],
     "images": ["Image filters"],
-    "shapes": ["Filled shape properties", "Shape types"],
+    "shapes": ["Filled shape properties"],
 }
-
-SIDEBAR_GROUPS = [
-    (
-        "Getting Started",
-        [
-            ("getting-started", "Introduction"),
-            ("installation", None),
-            ("creating-a-project", None),
-        ],
-    ),
-    (
-        "Syntax Guide",
-        [
-            ("deck-yaml-syntax", "Structure"),
-            ("common-attributes", None),
-            ("positioning", None),
-            ("colors", "Colors and gradients"),
-            ("text", None),
-            ("images", None),
-            ("shapes", None),
-        ],
-    ),
-    (
-        "Examples",
-        [
-            ("basic-example", "Basic example with CSV"),
-        ],
-    ),
-    (
-        "Building a Deck",
-        [
-            ("building-the-deck", None),
-            ("exporting-to-pdf", None),
-        ],
-    ),
-    (
-        "Going Further",
-        [
-            ("practical-example", "Event badge example"),
-        ],
-    ),
-    (
-        "Troubleshooting",
-        [
-            ("troubleshooting", "Common errors"),
-        ],
-    ),
-]
 
 
 @dataclass
-class Section:
-    """A documentation section rendered as an HTML section element."""
+class ShapeSlide:
+    """One slide in the Shapes carousel."""
 
     identifier: str
     title_text: str
     heading: Tag
     nodes: list[Tag] = field(default_factory=list)
-    is_page_start: bool = False
+
+
+@dataclass
+class Lesson:
+    """One lesson card in the documentation deck."""
+
+    identifier: str
+    title_text: str
+    heading: Tag
+    category_identifier: str
+    category_title: str
+    nodes: list[Tag] = field(default_factory=list)
+    shape_slides: list[ShapeSlide] = field(default_factory=list)
+
+
+@dataclass
+class Category:
+    """A sidebar group containing one or more lessons."""
+
+    identifier: str
+    title_text: str
+    lessons: list[Lesson] = field(default_factory=list)
+    direct_content: list[Tag] = field(default_factory=list)
 
 
 def convert_markdown(source: str) -> str:
@@ -138,8 +100,9 @@ def build_cli_block(summary: str, body_source: str) -> Tag:
     body_html = convert_markdown(body_source)
     return make_element(
         '<div class="cli-section">'
-        f'<button class="cli-toggle">{html.escape(summary)} '
-        '<i class="fas fa-chevron-down"></i></button>'
+        f'<button type="button" class="cli-toggle" aria-expanded="false">'
+        f"{html.escape(summary)} "
+        '<i class="fas fa-chevron-down" aria-hidden="true"></i></button>'
         f'<div class="cli-content">{body_html}</div>'
         "</div>"
     )
@@ -157,7 +120,7 @@ def transform_download_link(link: Tag) -> None:
     """Style the Windows installer Markdown link as the download button."""
     link["class"] = ["btn", "btn-primary", "btn-windows"]
     link.clear()
-    icon = make_element('<i class="fab fa-windows"></i>')
+    icon = make_element('<i class="fab fa-windows" aria-hidden="true"></i>')
     link.append(icon)
     link.append(NavigableString(" Download for Windows"))
 
@@ -190,22 +153,12 @@ def transform_note(node: Tag) -> Tag:
 
 
 def transform_card_preview(node: Tag) -> Tag:
-    """Convert the Markdown image paragraph into the responsive card preview."""
-    preview = make_element('<div class="card-preview"></div>')
+    """Convert the Markdown image paragraph into a consistent 16:9 figure."""
+    container = make_element('<figure class="doc-figure"></figure>')
     for image in node.find_all("img"):
         image.attrs.pop("width", None)
-        preview.append(image.extract())
-    return preview
-
-
-def transform_anchor_chips(node: Tag) -> Tag:
-    """Convert a 'Jump to:' link paragraph into compact anchor chips."""
-    navigation = make_element(
-        '<nav class="anchor-chips" aria-label="Jump to section"></nav>'
-    )
-    for link in node.find_all("a"):
-        navigation.append(link.extract())
-    return navigation
+        container.append(image.extract())
+    return container
 
 
 def transform_table(table: Tag, caption: str) -> Tag:
@@ -239,7 +192,7 @@ def transform_table(table: Tag, caption: str) -> Tag:
 
 def process_content_node(
     node: Tag,
-    section: Section,
+    context_identifier: str,
     cli_blocks: list[tuple[str, str]],
     table_counts: dict[str, int],
 ) -> Tag:
@@ -251,32 +204,32 @@ def process_content_node(
             return build_cli_block(summary, body_source)
         if node.find("img") is not None and not node.get_text(strip=True):
             return transform_card_preview(node)
-        if node.get_text(strip=True).startswith("Jump to:"):
-            return transform_anchor_chips(node)
     if node.name == "blockquote":
         return transform_note(node)
     if node.name == "table":
-        table_index = table_counts.get(section.identifier, 0)
-        captions = TABLE_CAPTIONS.get(section.identifier, [])
+        table_index = table_counts.get(context_identifier, 0)
+        captions = TABLE_CAPTIONS.get(context_identifier, [])
         caption = (
             captions[table_index]
             if table_index < len(captions)
-            else f"{section.title_text} table {table_index + 1}"
+            else f"{context_identifier} table {table_index + 1}"
         )
-        table_counts[section.identifier] = table_index + 1
+        table_counts[context_identifier] = table_index + 1
         node = transform_table(node, caption)
     transform_anchor_links(node)
     return node
 
 
-def build_page_content(source: str) -> tuple[list[list[Section]], list[tuple[str, str]]]:
-    """Parse Markdown source into cards and sections."""
+def build_document(source: str) -> list[Category]:
+    """Parse Markdown source into sidebar categories and lesson cards."""
     source_without_cli, cli_blocks = extract_cli_blocks(source)
     body_html = convert_markdown(source_without_cli)
     body = BeautifulSoup(body_html, "html.parser")
 
-    cards: list[list[Section]] = []
-    current_section: Section | None = None
+    categories: list[Category] = []
+    current_category: Category | None = None
+    current_lesson: Lesson | None = None
+    current_slide: ShapeSlide | None = None
     current_subsection: Tag | None = None
     table_counts: dict[str, int] = {}
     skip_contents = False
@@ -299,167 +252,337 @@ def build_page_content(source: str) -> tuple[list[list[Section]], list[tuple[str
                 skip_contents = True
                 continue
             started = True
-            identifier = HEADING_ID_OVERRIDES.get(slug, slug)
             title_text = node.get_text(" ", strip=True)
             if level == 2:
-                is_first_card = len(cards) == 0
-                heading_level = 1 if is_first_card else 2
-                heading = strip_heading_identifier(node, heading_level)
-                section = Section(
-                    identifier=identifier,
-                    title_text=title_text,
-                    heading=heading,
-                    is_page_start=is_first_card,
-                )
-                cards.append([section])
-                current_section = section
+                current_category = Category(identifier=slug, title_text=title_text)
+                categories.append(current_category)
+                current_lesson = None
+                current_slide = None
                 current_subsection = None
                 continue
-            if level == 3 and slug in OMITTED_HEADING_SLUGS:
-                continue
-            if current_section is None or not cards:
-                continue
-            is_first_card = len(cards) == 1
-            heading_shift = 1 if is_first_card else 0
-            if level == 3 and slug in SUB_SECTION_HEADING_SLUGS:
-                subsection = make_element(
-                    f'<div class="sub-section" id="{identifier}"></div>'
-                )
-                heading = strip_heading_identifier(node, 3)
-                subsection.append(heading)
-                current_section.nodes.append(subsection)
-                current_subsection = subsection
+            if current_category is None:
                 continue
             if level == 3:
-                section = Section(
-                    identifier=identifier,
+                heading = strip_heading_identifier(node, 2)
+                current_lesson = Lesson(
+                    identifier=slug,
                     title_text=title_text,
-                    heading=strip_heading_identifier(node, 3 - heading_shift),
+                    heading=heading,
+                    category_identifier=current_category.identifier,
+                    category_title=current_category.title_text,
                 )
-                cards[-1].append(section)
-                current_section = section
+                current_category.lessons.append(current_lesson)
+                current_slide = None
+                current_subsection = None
+                continue
+            if current_lesson is None:
+                continue
+            if level == 4 and current_lesson.identifier == "shapes":
+                current_lesson.shape_slides.append(
+                    ShapeSlide(
+                        identifier=slug,
+                        title_text=title_text,
+                        heading=strip_heading_identifier(node, 3),
+                    )
+                )
+                current_slide = current_lesson.shape_slides[-1]
                 current_subsection = None
                 continue
             if level == 4:
                 subsection = make_element(
-                    f'<div class="sub-section" id="{identifier}"></div>'
+                    f'<div class="sub-section" id="{slug}"></div>'
                 )
-                heading = strip_heading_identifier(node, 4 - heading_shift)
+                heading = strip_heading_identifier(node, 3)
                 subsection.append(heading)
-                current_section.nodes.append(subsection)
+                current_lesson.nodes.append(subsection)
                 current_subsection = subsection
+                current_slide = None
                 continue
             continue
 
-        if current_section is None:
+        if current_category is None:
             continue
-        processed = process_content_node(node, current_section, cli_blocks, table_counts)
-        if processed.get("class") and "card-preview" in processed["class"]:
-            current_section.nodes.append(processed)
+        if current_lesson is None:
+            processed = process_content_node(
+                node, current_category.identifier, cli_blocks, table_counts
+            )
+            current_category.direct_content.append(processed)
+            continue
+        processed = process_content_node(
+            node, current_lesson.identifier, cli_blocks, table_counts
+        )
+        if current_slide is not None:
+            current_slide.nodes.append(processed)
         elif current_subsection is not None:
             current_subsection.append(processed)
         else:
-            current_section.nodes.append(processed)
+            current_lesson.nodes.append(processed)
 
-    return cards, cli_blocks
-
-
-def build_sidebar(cards: list[list[Section]]) -> list[tuple[str, list[tuple[str, str]]]]:
-    """Build sidebar groups from parsed sections and navigation configuration."""
-    sections_by_id = {section.identifier: section for card in cards for section in card}
-    configured_ids = [
-        identifier
-        for _, entries in SIDEBAR_GROUPS
-        for identifier, _ in entries
-    ]
-    parsed_ids = list(sections_by_id)
-    if len(configured_ids) != len(set(configured_ids)):
-        raise ValueError("Sidebar configuration contains duplicate section ids.")
-    missing_in_config = [identifier for identifier in parsed_ids if identifier not in configured_ids]
-    missing_in_page = [identifier for identifier in configured_ids if identifier not in sections_by_id]
-    if missing_in_config or missing_in_page:
-        raise ValueError(
-            "Sidebar configuration does not match parsed sections. "
-            f"Missing in config: {missing_in_config}. "
-            f"Missing in page: {missing_in_page}."
-        )
-    rendered_groups: list[tuple[str, list[tuple[str, str]]]] = []
-    for group_title, entries in SIDEBAR_GROUPS:
-        links = []
-        for identifier, label in entries:
-            section = sections_by_id[identifier]
-            links.append((identifier, label or section.title_text))
-        rendered_groups.append((group_title, links))
-    return rendered_groups
-
-
-def render_sidebar(groups: list[tuple[str, list[tuple[str, str]]]]) -> str:
-    """Render sidebar navigation HTML."""
-    parts: list[str] = []
-    is_first_link = True
-    for group_title, links in groups:
-        parts.append(f"        <h3>{html.escape(group_title)}</h3>")
-        parts.append("        <ul>")
-        for identifier, label in links:
-            anchor_class = ' class="active"' if is_first_link else ""
-            is_first_link = False
-            parts.append(
-                f'          <li><a href="#{html.escape(identifier)}"{anchor_class}>'
-                f"{html.escape(label)}</a></li>"
+    for category in categories:
+        if not category.lessons and category.direct_content:
+            heading = make_element(
+                f"<h2>{html.escape(category.title_text)}</h2>"
             )
-        parts.append("        </ul>")
-    return "\n".join(parts)
+            category.lessons.append(
+                Lesson(
+                    identifier=category.identifier,
+                    title_text=category.title_text,
+                    heading=heading,
+                    category_identifier=category.identifier,
+                    category_title=category.title_text,
+                    nodes=category.direct_content,
+                )
+            )
+        elif category.lessons and category.direct_content:
+            first_lesson = category.lessons[0]
+            first_lesson.nodes = category.direct_content + first_lesson.nodes
+        if not category.lessons:
+            raise ValueError(f"Category {category.identifier} has no lessons.")
+    return categories
 
 
-def render_download_button() -> str:
-    """Render the Markdown download button shown beside the page title."""
+def render_shape_carousel(lesson: Lesson) -> str:
+    """Render the Shapes carousel with tabs, slides, and prev/next controls."""
+    slides = lesson.shape_slides
+    parts = [
+        '<div class="shape-carousel" data-shape-carousel>',
+        '<div class="shape-tabs" role="tablist" aria-label="Shape types">',
+    ]
+    for index, slide in enumerate(slides):
+        selected = "true" if index == 0 else "false"
+        tab_index = "0" if index == 0 else "-1"
+        parts.append(
+            f'<button type="button" class="shape-tab" role="tab" '
+            f'id="shape-tab-{slide.identifier}" '
+            f'aria-controls="shape-panel-{slide.identifier}" '
+            f'aria-selected="{selected}" tabindex="{tab_index}" '
+            f'data-shape-target="{slide.identifier}">'
+            f"{html.escape(slide.title_text)}</button>"
+        )
+    parts.append("</div>")
+    parts.append('<div class="shape-slides">')
+    for index, slide in enumerate(slides):
+        hidden = "" if index == 0 else " hidden"
+        parts.append(
+            f'<section class="shape-slide" id="{slide.identifier}" '
+            f'role="tabpanel" aria-labelledby="shape-tab-{slide.identifier}" '
+            f'data-shape-panel="{slide.identifier}"{hidden}>'
+        )
+        parts.append(str(slide.heading))
+        for node in slide.nodes:
+            parts.append(str(node))
+        parts.append("</section>")
+    parts.append("</div>")
+    parts.append(
+        '<div class="shape-carousel-controls">'
+        '<button type="button" class="carousel-btn shape-prev" '
+        'aria-label="Previous shape">Previous</button>'
+        f'<span class="shape-counter" aria-live="polite">1 / {len(slides)}</span>'
+        '<button type="button" class="carousel-btn shape-next" '
+        'aria-label="Next shape">Next</button>'
+        "</div>"
+    )
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def render_introduction_content(lesson: Lesson) -> str:
+    """Render the Introduction lesson with its three-column quick demo."""
+    intro_html: list[str] = []
+    yaml_pre: Tag | None = None
+    csv_pre: Tag | None = None
+    card_images: list[Tag] = []
+    for node in lesson.nodes:
+        if node.name == "pre":
+            code = node.find("code")
+            classes = code.get("class", []) if code is not None else []
+            if "language-yaml" in classes and yaml_pre is None:
+                yaml_pre = node
+                continue
+            if "language-csv" in classes and csv_pre is None:
+                csv_pre = node
+                continue
+        if node.name == "figure" and "doc-figure" in (node.get("class") or []):
+            card_images = node.find_all("img")
+            continue
+        intro_html.append(str(node))
+    if yaml_pre is None or csv_pre is None or not card_images:
+        raise ValueError(
+            "Introduction must contain yaml, csv, and image blocks for the demo."
+        )
+    cards_html = "".join(str(image) for image in card_images)
     return (
-        '<a class="btn btn-secondary docs-download" href="docs.md" '
-        'download="decksmith-docs.md" aria-label="Download Markdown">'
-        '<i class="fas fa-download"></i> Markdown'
-        "</a>"
+        "".join(intro_html)
+        + '<div class="intro-demo">'
+        '<section class="intro-panel">'
+        '<div class="intro-panel-header">deck.yaml</div>'
+        f'<div class="intro-panel-body">{yaml_pre}</div>'
+        "</section>"
+        '<section class="intro-panel">'
+        '<div class="intro-panel-header">deck.csv</div>'
+        f'<div class="intro-panel-body">{csv_pre}</div>'
+        "</section>"
+        '<section class="intro-panel">'
+        '<div class="intro-panel-header">cards</div>'
+        f'<div class="intro-panel-body"><div class="intro-cards">{cards_html}'
+        "</div></div>"
+        "</section>"
+        "</div>"
     )
 
 
-def render_section(section: Section) -> str:
-    """Render one section element and its content."""
-    parts = [f'          <section id="{html.escape(section.identifier)}">']
-    heading_html = str(section.heading)
-    if section.is_page_start:
-        parts.append('            <div class="docs-header">')
-        parts.append(f"              {heading_html}")
-        parts.append(f"              {render_download_button()}")
-        parts.append("            </div>")
+def lesson_link_label(lesson: Lesson) -> str:
+    """Build the category-qualified label for lesson jump links."""
+    if lesson.category_title == lesson.title_text:
+        return lesson.title_text
+    return f"{lesson.category_title} - {lesson.title_text}"
+
+
+def render_lesson(
+    lesson: Lesson,
+    previous_lesson: Lesson | None,
+    next_lesson: Lesson | None,
+) -> str:
+    """Render one lesson card article with centered previous and next links."""
+    parts = [
+        f'<article class="lesson" id="{lesson.identifier}" '
+        f'data-lesson="{lesson.identifier}" '
+        f'data-category="{lesson.category_identifier}">'
+    ]
+    if previous_lesson is not None:
+        parts.append(
+            f'<a class="lesson-jump lesson-jump-prev" '
+            f'href="#{previous_lesson.identifier}" '
+            f'data-lesson-jump="{previous_lesson.identifier}">'
+            f'<i class="fas fa-arrow-up" aria-hidden="true"></i> '
+            f"Previous: {html.escape(lesson_link_label(previous_lesson))}</a>"
+        )
+    parts.append('<header class="lesson-header">')
+    if lesson.category_title != lesson.title_text:
+        parts.append(
+            f'<span class="lesson-category">'
+            f"{html.escape(lesson.category_title)}</span>"
+        )
+    parts.append(str(lesson.heading))
+    parts.append("</header>")
+    if lesson.identifier == "introduction":
+        parts.append(render_introduction_content(lesson))
     else:
-        parts.append(f"            {heading_html}")
-    for node in section.nodes:
-        parts.append(f"            {str(node).strip()}")
-    parts.append("          </section>")
-    return "\n".join(parts)
+        for node in lesson.nodes:
+            parts.append(str(node))
+    if lesson.shape_slides:
+        parts.append(render_shape_carousel(lesson))
+    if next_lesson is not None:
+        parts.append(
+            f'<a class="lesson-jump lesson-jump-next" '
+            f'href="#{next_lesson.identifier}" '
+            f'data-lesson-jump="{next_lesson.identifier}">'
+            '<i class="fas fa-arrow-down" aria-hidden="true"></i> '
+            f"Next: {html.escape(lesson_link_label(next_lesson))}</a>"
+        )
+    parts.append("</article>")
+    return "".join(parts)
 
 
-def render_content(cards: list[list[Section]]) -> str:
-    """Render all documentation cards into HTML."""
-    cards_html: list[str] = []
-    for card in cards:
-        parts = ['        <div class="docs-card">']
-        for index, section in enumerate(card):
-            if index > 0:
-                parts.append("")
-            parts.append(render_section(section))
-        parts.append("        </div>")
-        cards_html.append("\n".join(parts))
-    return "\n\n".join(cards_html)
+def render_sidebar(categories: list[Category]) -> str:
+    """Render the compact accordion table of contents."""
+    parts = [
+        '<div class="toc-header">',
+        '<p class="toc-title">Contents</p>',
+        '<a class="toc-download" href="docs.md" '
+        'download="decksmith-docs.md" aria-label="Download Markdown">'
+        '<i class="fas fa-download" aria-hidden="true"></i> Markdown</a>',
+        "</div>",
+    ]
+    first_lesson = categories[0].lessons[0].identifier
+    for category_index, category in enumerate(categories):
+        is_single = len(category.lessons) == 1 and (
+            category.lessons[0].identifier == category.identifier
+        )
+        if is_single:
+            lesson = category.lessons[0]
+            active_class = ' class="active"' if lesson.identifier == first_lesson else ""
+            current = ' aria-current="page"' if lesson.identifier == first_lesson else ""
+            parts.append(
+                f'<a class="toc-single-link" href="#{lesson.identifier}" '
+                f'data-lesson-link="{lesson.identifier}"{active_class}{current}>'
+                f"{html.escape(category.title_text)}</a>"
+            )
+            continue
+        expanded = category_index == 0
+        list_id = f"toc-list-{category.identifier}"
+        parts.append(
+            f'<div class="toc-group" data-category="{category.identifier}">'
+        )
+        parts.append(
+            f'<button type="button" class="toc-category" '
+            f'aria-expanded="{str(expanded).lower()}" aria-controls="{list_id}" '
+            f'data-category-toggle="{category.identifier}">'
+            f'<span>{html.escape(category.title_text)}</span>'
+            f'<i class="fas fa-chevron-down" aria-hidden="true"></i></button>'
+        )
+        hidden = "" if expanded else " hidden"
+        parts.append(f'<ul class="toc-lessons" id="{list_id}"{hidden}>')
+        for lesson in category.lessons:
+            active_class = (
+                ' class="active"' if lesson.identifier == first_lesson else ""
+            )
+            current = (
+                ' aria-current="page"' if lesson.identifier == first_lesson else ""
+            )
+            parts.append("<li>")
+            parts.append(
+                f'<a href="#{lesson.identifier}" '
+                f'data-lesson-link="{lesson.identifier}"'
+                f"{active_class}{current}>{html.escape(lesson.title_text)}</a>"
+            )
+            if lesson.shape_slides:
+                parts.append(
+                    '<ul class="toc-shapes" data-shape-links hidden>'
+                )
+                for slide in lesson.shape_slides:
+                    parts.append(
+                        f'<li><a href="#{slide.identifier}" '
+                        f'data-shape-link="{slide.identifier}">'
+                        f"{html.escape(slide.title_text)}</a></li>"
+                    )
+                parts.append("</ul>")
+            parts.append("</li>")
+        parts.append("</ul></div>")
+    return "".join(parts)
+
+
+def render_content(categories: list[Category]) -> str:
+    """Render the scroll-snap lesson deck with one full-height slide per lesson."""
+    lessons = [lesson for category in categories for lesson in category.lessons]
+    slides: list[str] = []
+    for index, lesson in enumerate(lessons):
+        article = render_lesson(
+            lesson,
+            lessons[index - 1] if index > 0 else None,
+            lessons[index + 1] if index < len(lessons) - 1 else None,
+        )
+        hidden = "" if index == 0 else " hidden"
+        slides.append(
+            f'<div class="lesson-slide" '
+            f'data-lesson-slide="{lesson.identifier}"{hidden}>'
+            f'<div class="lesson-scroll" tabindex="0">{article}</div>'
+            "</div>"
+        )
+    return (
+        '<div class="lesson-deck" id="lesson-deck">'
+        + "".join(slides)
+        + "</div>"
+    )
 
 
 def create_outputs() -> tuple[str, str]:
     """Build the generated HTML and Markdown contents from the source."""
     source = MARKDOWN_SOURCE.read_text(encoding="utf-8")
-    cards, _ = build_page_content(source)
-    groups = build_sidebar(cards)
+    categories = build_document(source)
     template = PAGE_TEMPLATE.read_text(encoding="utf-8")
-    output = template.replace("{{SIDEBAR}}", render_sidebar(groups)).replace(
-        "{{CONTENT}}", render_content(cards)
+    output = template.replace("{{SIDEBAR}}", render_sidebar(categories)).replace(
+        "{{CONTENT}}", render_content(categories)
     )
     return output, source
 

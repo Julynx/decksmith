@@ -77,9 +77,6 @@
         </div>
       </div>
     </nav>
-    <div class="docs-progress" aria-hidden="true">
-      <span id="docs-progress-bar"></span>
-    </div>
 
     <div class="docs-layout">
       <button
@@ -91,76 +88,61 @@
         <i class="fas fa-list"></i> Table of Contents
       </button>
       <aside class="sidebar" id="sidebar">
-                <h3>Getting Started</h3>
-        <ul>
-          <li><a href="#getting-started" class="active">Introduction</a></li>
-          <li><a href="#installation">Installation</a></li>
-          <li><a href="#creating-a-project">Creating a project</a></li>
-        </ul>
-        <h3>Syntax Guide</h3>
-        <ul>
-          <li><a href="#deck-yaml-syntax">Structure</a></li>
-          <li><a href="#common-attributes">Common element properties</a></li>
-          <li><a href="#positioning">Positioning</a></li>
-          <li><a href="#colors">Colors and gradients</a></li>
-          <li><a href="#text">Text</a></li>
-          <li><a href="#images">Images</a></li>
-          <li><a href="#shapes">Shapes</a></li>
-        </ul>
-        <h3>Examples</h3>
-        <ul>
-          <li><a href="#basic-example">Basic example with CSV</a></li>
-        </ul>
-        <h3>Building a Deck</h3>
-        <ul>
-          <li><a href="#building-the-deck">Building the deck</a></li>
-          <li><a href="#exporting-to-pdf">Exporting to PDF</a></li>
-        </ul>
-        <h3>Going Further</h3>
-        <ul>
-          <li><a href="#practical-example">Event badge example</a></li>
-        </ul>
-        <h3>Troubleshooting</h3>
-        <ul>
-          <li><a href="#troubleshooting">Common errors</a></li>
-        </ul>
+        <div class="toc-inner">
+          <div class="toc-header"><p class="toc-title">Contents</p><a class="toc-download" href="docs.md" download="decksmith-docs.md" aria-label="Download Markdown"><i class="fas fa-download" aria-hidden="true"></i> Markdown</a></div><div class="toc-group" data-category="getting-started"><button type="button" class="toc-category" aria-expanded="true" aria-controls="toc-list-getting-started" data-category-toggle="getting-started"><span>Getting started</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><ul class="toc-lessons" id="toc-list-getting-started"><li><a href="#introduction" data-lesson-link="introduction" class="active" aria-current="page">Introduction</a></li><li><a href="#installation" data-lesson-link="installation">Installation</a></li><li><a href="#creating-a-project" data-lesson-link="creating-a-project">Creating a project</a></li></ul></div><div class="toc-group" data-category="basic-syntax"><button type="button" class="toc-category" aria-expanded="false" aria-controls="toc-list-basic-syntax" data-category-toggle="basic-syntax"><span>Basic syntax</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><ul class="toc-lessons" id="toc-list-basic-syntax" hidden><li><a href="#writing-a-deckyaml-spec" data-lesson-link="writing-a-deckyaml-spec">Writing a deck.yaml spec</a></li><li><a href="#positioning-elements" data-lesson-link="positioning-elements">Positioning elements</a></li><li><a href="#colors-and-gradients" data-lesson-link="colors-and-gradients">Colors and gradients</a></li></ul></div><div class="toc-group" data-category="elements"><button type="button" class="toc-category" aria-expanded="false" aria-controls="toc-list-elements" data-category-toggle="elements"><span>Elements</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><ul class="toc-lessons" id="toc-list-elements" hidden><li><a href="#text" data-lesson-link="text">Text</a></li><li><a href="#images" data-lesson-link="images">Images</a></li><li><a href="#shapes" data-lesson-link="shapes">Shapes</a><ul class="toc-shapes" data-shape-links hidden><li><a href="#line" data-shape-link="line">Line</a></li><li><a href="#rectangle" data-shape-link="rectangle">Rectangle</a></li><li><a href="#circle" data-shape-link="circle">Circle</a></li><li><a href="#ellipse" data-shape-link="ellipse">Ellipse</a></li><li><a href="#polygon" data-shape-link="polygon">Polygon</a></li><li><a href="#regular-polygon" data-shape-link="regular-polygon">Regular polygon</a></li></ul></li></ul></div><div class="toc-group" data-category="building-and-exporting"><button type="button" class="toc-category" aria-expanded="false" aria-controls="toc-list-building-and-exporting" data-category-toggle="building-and-exporting"><span>Building and exporting</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><ul class="toc-lessons" id="toc-list-building-and-exporting" hidden><li><a href="#build-card-images" data-lesson-link="build-card-images">Build card images</a></li><li><a href="#export-as-pdf" data-lesson-link="export-as-pdf">Export as PDF</a></li></ul></div><div class="toc-group" data-category="examples"><button type="button" class="toc-category" aria-expanded="false" aria-controls="toc-list-examples" data-category-toggle="examples"><span>Examples</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><ul class="toc-lessons" id="toc-list-examples" hidden><li><a href="#basic-example" data-lesson-link="basic-example">Basic example</a></li><li><a href="#advanced-example" data-lesson-link="advanced-example">Advanced example</a></li></ul></div><a class="toc-single-link" href="#troubleshooting" data-lesson-link="troubleshooting">Troubleshooting</a>
+        </div>
       </aside>
+      <div class="sidebar-backdrop" hidden></div>
 
       <main class="docs-content" id="docs-content" tabindex="-1">
-                <div class="docs-card">
-          <section id="getting-started">
-            <div class="docs-header">
-              <h1>Getting Started</h1>
-              <a class="btn btn-secondary docs-download" href="docs.md" download="decksmith-docs.md" aria-label="Download Markdown"><i class="fas fa-download"></i> Markdown</a>
-            </div>
-            <p>DeckSmith generates a deck of card images from two files: <code>deck.yaml</code> defines the layout of one card, and <code>deck.csv</code> supplies the data for each card.</p>
-          </section>
-
-          <section id="installation">
-            <h2>Installation</h2>
-            <div class="sub-section" id="windows"><h3>Windows</h3><p>Download and run the installer.</p><p><a class="btn btn-primary btn-windows" href="https://github.com/julynx/decksmith/releases/latest/download/DeckSmith_Setup.exe"><i class="fab fa-windows"></i> Download for Windows</a></p><p>Once installed, launch DeckSmith from the Start Menu.</p></div>
-            <div class="sub-section" id="pypi-linuxuniversal"><h3>PyPI (Linux/Universal)</h3><p>Install DeckSmith with pip (requires Python 3.11 or newer):</p><pre><code class="language-bash">pip install decksmith
+        <div class="lesson-deck" id="lesson-deck"><div class="lesson-slide" data-lesson-slide="introduction"><div class="lesson-scroll" tabindex="0"><article class="lesson" id="introduction" data-lesson="introduction" data-category="getting-started"><header class="lesson-header"><span class="lesson-category">Getting started</span><h2>Introduction</h2></header><p>DeckSmith generates a deck of card images from two files: <code>deck.yaml</code> defines the layout of one card, and <code>deck.csv</code> supplies the data for each card.</p><div class="intro-demo"><section class="intro-panel"><div class="intro-panel-header">deck.yaml</div><div class="intro-panel-body"><pre><code class="language-yaml">width: 352
+height: 198
+background_color: "#f6f1e8"
+elements:
+  - type: rectangle
+    size: [8, 198]
+    color: "%accent%"
+  - type: text
+    text: "%name%"
+    font_size: 22
+    color: "#16233a"
+    position: [34, 30]
+  - type: text
+    text: "%role%"
+    font_size: 11
+    letter_spacing: 1
+    color: "#64758e"
+    position: [34, 62]
+  - type: rectangle
+    size: [282, 1]
+    color: "#d8cfc0"
+    position: [34, 88]
+  - type: text
+    text: "%email%"
+    font_size: 12
+    color: "#2f435c"
+    position: [34, 112]
+  - type: text
+    text: "%phone%"
+    font_size: 12
+    color: "#60738a"
+    position: [34, 136]
+  - type: circle
+    radius: 9
+    color: "%accent%"
+    position: [316, 38]
+    anchor: center
+</code></pre></div></section><section class="intro-panel"><div class="intro-panel-header">deck.csv</div><div class="intro-panel-body"><pre><code class="language-csv">name;role;email;phone;accent
+Bob;Designer;bob@example.com;+1 555 0100;#4f7a62
+Alice;Developer;alice@example.com;+1 555 0101;#3f5f86
+Eve;Manager;eve@example.com;+1 555 0102;#9a5549
+</code></pre></div></section><section class="intro-panel"><div class="intro-panel-header">cards</div><div class="intro-panel-body"><div class="intro-cards"><img alt="Bob business card" src="assets/business_card_bob.png"/><img alt="Alice business card" src="assets/business_card_alice.png"/><img alt="Eve business card" src="assets/business_card_eve.png"/></div></div></section></div><a class="lesson-jump lesson-jump-next" href="#installation" data-lesson-jump="installation"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Getting started - Installation</a></article></div></div><div class="lesson-slide" data-lesson-slide="installation" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="installation" data-lesson="installation" data-category="getting-started"><a class="lesson-jump lesson-jump-prev" href="#introduction" data-lesson-jump="introduction"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Getting started - Introduction</a><header class="lesson-header"><span class="lesson-category">Getting started</span><h2>Installation</h2></header><div class="sub-section" id="windows"><h3>Windows</h3><p>Download and run the installer.</p><p><a class="btn btn-primary btn-windows" href="https://github.com/julynx/decksmith/releases/latest/download/DeckSmith_Setup.exe"><i aria-hidden="true" class="fab fa-windows"></i> Download for Windows</a></p><p>Once installed, launch DeckSmith from the Start Menu.</p></div><div class="sub-section" id="pypi-linuxuniversal"><h3>PyPI (Linux/Universal)</h3><p>Install DeckSmith with pip (requires Python 3.11 or newer):</p><pre><code class="language-bash">pip install decksmith
 </code></pre><p>Launch the graphical interface with:</p><pre><code class="language-bash">decksmith --gui
-</code></pre></div>
-          </section>
-
-          <section id="creating-a-project">
-            <h2>Creating a project</h2>
-            <p>In the GUI, click <strong>New Project</strong> on the welcome screen or <strong>New</strong> in the top header. Choose a destination folder and enter a project name. DeckSmith creates <code>deck.yaml</code> and <code>deck.csv</code> there.</p>
-            <div class="cli-section"><button class="cli-toggle">Show CLI Instructions <i class="fas fa-chevron-down"></i></button><div class="cli-content"><p>Create a folder and run <code>decksmith init</code> inside it. This creates two files:</p>
+</code></pre></div><a class="lesson-jump lesson-jump-next" href="#creating-a-project" data-lesson-jump="creating-a-project"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Getting started - Creating a project</a></article></div></div><div class="lesson-slide" data-lesson-slide="creating-a-project" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="creating-a-project" data-lesson="creating-a-project" data-category="getting-started"><a class="lesson-jump lesson-jump-prev" href="#installation" data-lesson-jump="installation"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Getting started - Installation</a><header class="lesson-header"><span class="lesson-category">Getting started</span><h2>Creating a project</h2></header><figure class="doc-figure"><img alt="New project dialog" src="assets/ui_welcome.png"/></figure><p>In the GUI, click <strong>New Project</strong> on the welcome screen or <strong>New</strong> in the top header. Choose a destination folder and enter a project name. DeckSmith creates <code>deck.yaml</code> and <code>deck.csv</code> there.</p><div class="cli-section"><button aria-expanded="false" class="cli-toggle" type="button">Show CLI Instructions <i aria-hidden="true" class="fas fa-chevron-down"></i></button><div class="cli-content"><p>Create a folder and run <code>decksmith init</code> inside it. This creates two files:</p>
 <ul>
 <li><code>deck.yaml</code> defines the card layout: its canvas, elements, styles, and positions.</li>
 <li><code>deck.csv</code> holds the data for the deck. It is a semicolon-separated table with a header row and one row per card. Columns can be referenced in <code>deck.yaml</code> as <code>%column_name%</code>.</li>
-</ul></div></div>
-            <p>Image and font paths in <code>deck.yaml</code> are resolved relative to the folder that contains <code>deck.yaml</code>.</p>
-          </section>
-        </div>
-
-        <div class="docs-card">
-          <section id="deck-yaml-syntax">
-            <h2>Syntax Guide: <code>deck.yaml</code></h2>
-            <p>A <code>deck.yaml</code> file describes one card. DeckSmith renders the same layout once per row of <code>deck.csv</code>, replacing macros with each row's values.</p>
-            <pre><code class="language-yaml">width: 250
+</ul></div></div><p>Image and font paths in <code>deck.yaml</code> are resolved relative to the folder that contains <code>deck.yaml</code>.</p><a class="lesson-jump lesson-jump-next" href="#writing-a-deckyaml-spec" data-lesson-jump="writing-a-deckyaml-spec"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Basic syntax - Writing a deck.yaml spec</a></article></div></div><div class="lesson-slide" data-lesson-slide="writing-a-deckyaml-spec" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="writing-a-deckyaml-spec" data-lesson="writing-a-deckyaml-spec" data-category="basic-syntax"><a class="lesson-jump lesson-jump-prev" href="#creating-a-project" data-lesson-jump="creating-a-project"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Getting started - Creating a project</a><header class="lesson-header"><span class="lesson-category">Basic syntax</span><h2>Writing a deck.yaml spec</h2></header><p>A <code>deck.yaml</code> file describes one card. DeckSmith renders the same layout once per row of <code>deck.csv</code>, replacing macros with each row's values.</p><pre><code class="language-yaml">width: 250
 height: 350
 background_color: "#ffffff"
 elements:
@@ -168,8 +150,7 @@ elements:
     text: "Hello, world!"
     position: [125, 25]
     anchor: top-center
-</code></pre>
-            <div class="table-wrapper"><table><caption class="sr-only">Canvas keys</caption>
+</code></pre><div class="sub-section" id="canvas"><h3>Canvas</h3><div class="table-wrapper"><table><caption class="sr-only">Canvas keys</caption>
 <thead>
 <tr>
 <th>Key</th>
@@ -204,13 +185,7 @@ elements:
 <td data-label="Description">List of elements. Elements are drawn in list order, so later elements appear on top of earlier ones.</td>
 </tr>
 </tbody>
-</table></div>
-          </section>
-
-          <section id="common-attributes">
-            <h3>Common element properties</h3>
-            <p>Every element accepts these properties, whatever its type.</p>
-            <div class="table-wrapper"><table><caption class="sr-only">Common element properties</caption>
+</table></div></div><div class="sub-section" id="common-element-properties"><h3>Common element properties</h3><p>Every element accepts these properties, whatever its type.</p><div class="table-wrapper"><table><caption class="sr-only">Common element properties</caption>
 <thead>
 <tr>
 <th>Key</th>
@@ -236,7 +211,7 @@ elements:
 <th scope="row"><code>position</code></th>
 <td data-label="Required">No</td>
 <td data-label="Default"><code>[0, 0]</code></td>
-<td data-label="Description"><code>[x, y]</code> placement in pixels. Lines use <code>[x1, y1, x2, y2]</code>. See <a href="#positioning">Positioning</a>.</td>
+<td data-label="Description"><code>[x, y]</code> placement in pixels. Lines use <code>[x1, y1, x2, y2]</code>. See <a href="#positioning-elements">Positioning</a>.</td>
 </tr>
 <tr>
 <th scope="row"><code>relative_to</code></th>
@@ -275,57 +250,32 @@ elements:
 <td data-label="Description">Drop shadow object: <code>offset: [x, y]</code> (default <code>[0, 0]</code>), <code>blur</code> (default <code>0</code>), and <code>color</code> (default black, plain color only). Positive offsets move the shadow right and down. The shadow is visible when <code>offset</code> or <code>blur</code> is nonzero.</td>
 </tr>
 </tbody>
-</table></div>
-          </section>
-
-          <section id="positioning">
-            <h3>Positioning</h3>
-            <p>Positioning uses a triad of properties: <code>position</code>, <code>anchor</code>, and <code>relative_to</code>. By default, <code>anchor</code> is <code>top-left</code>, and <code>relative_to</code> is the top-left corner of the canvas. What this means: <code>position</code> is a vector from the top-left corner of the card to the top-left corner of the element (the x axis points right and the y axis points down). <code>anchor</code> specifies which part of the element this vector is attached to, while <code>relative_to</code> selects the reference element and its anchor point.</p>
-            <p>For example:</p>
-            <pre><code class="language-yaml">- type: text
+</table></div></div><a class="lesson-jump lesson-jump-next" href="#positioning-elements" data-lesson-jump="positioning-elements"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Basic syntax - Positioning elements</a></article></div></div><div class="lesson-slide" data-lesson-slide="positioning-elements" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="positioning-elements" data-lesson="positioning-elements" data-category="basic-syntax"><a class="lesson-jump lesson-jump-prev" href="#writing-a-deckyaml-spec" data-lesson-jump="writing-a-deckyaml-spec"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Basic syntax - Writing a deck.yaml spec</a><header class="lesson-header"><span class="lesson-category">Basic syntax</span><h2>Positioning elements</h2></header><figure class="doc-figure"><img alt="Positioning debug view" src="assets/positioning_debug.png"/></figure><p>Positioning uses a triad of properties: <code>position</code>, <code>anchor</code>, and <code>relative_to</code>. By default, <code>anchor</code> is <code>top-left</code>, and <code>relative_to</code> is the top-left corner of the canvas. What this means: <code>position</code> is a vector from the top-left corner of the card to the top-left corner of the element (the x axis points right and the y axis points down). <code>anchor</code> specifies which part of the element this vector is attached to, while <code>relative_to</code> selects the reference element and its anchor point.</p><p>For example:</p><pre><code class="language-yaml">- type: text
   text: "Subtitle"
   position: [0, 20]
   relative_to: ["title", "bottom-center"]
   anchor: "top-center"
-</code></pre>
-            <p>This places the subtitle's top-center 20 pixels below the bottom-center of the element with <code>id: title</code>. With no <code>relative_to</code>, <code>position: [50, 50]</code> and <code>anchor: center</code> places the element's center at <code>[50, 50]</code>.</p>
-            <p>The nine anchors are:</p>
-            <pre><code class="language-text"> top-left      | top-center    | top-right
----------------+---------------+---------------
- middle-left   | center        | middle-right
----------------+---------------+---------------
- bottom-left   | bottom-center | bottom-right
-</code></pre>
-            <p>Geometry values also accept percentage strings. Horizontal values resolve against the canvas width and vertical values against the canvas height. Percentages always refer to the canvas, not to the <code>relative_to</code> element. Quote them in YAML, for example <code>position: ["50%", 0]</code>. Percentages work for <code>position</code>, <code>size</code>, text <code>width</code>, polygon <code>points</code>, and <code>shadow.offset</code>. Fractional coordinates are rounded to the nearest whole pixel.</p>
-          </section>
-
-          <section id="colors">
-            <h3>Colors and gradients</h3>
-            <p>A plain color can be written in three ways:</p>
-            <ul>
+</code></pre><p>This places the subtitle's top-center 20 pixels below the bottom-center of the element with <code>id: title</code>. With no <code>relative_to</code>, <code>position: [50, 50]</code> and <code>anchor: center</code> places the element's center at <code>[50, 50]</code>.</p><p>The nine anchors are:</p><pre><code class="language-text">-------------+---------------+-------------
+ top-left    | top-center    | top-right
+-------------+---------------+-------------
+ middle-left | center        | middle-right
+-------------+---------------+-------------
+ bottom-left | bottom-center | bottom-right
+-------------+---------------+-------------
+</code></pre><p>Geometry values also accept percentage strings. Horizontal values resolve against the canvas width and vertical values against the canvas height. Percentages always refer to the canvas, not to the <code>relative_to</code> element. Quote them in YAML, for example <code>position: ["50%", 0]</code>. Percentages work for <code>position</code>, <code>size</code>, text <code>width</code>, polygon <code>points</code>, and <code>shadow.offset</code>. Fractional coordinates are rounded to the nearest whole pixel.</p><a class="lesson-jump lesson-jump-next" href="#colors-and-gradients" data-lesson-jump="colors-and-gradients"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Basic syntax - Colors and gradients</a></article></div></div><div class="lesson-slide" data-lesson-slide="colors-and-gradients" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="colors-and-gradients" data-lesson="colors-and-gradients" data-category="basic-syntax"><a class="lesson-jump lesson-jump-prev" href="#positioning-elements" data-lesson-jump="positioning-elements"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Basic syntax - Positioning elements</a><header class="lesson-header"><span class="lesson-category">Basic syntax</span><h2>Colors and gradients</h2></header><figure class="doc-figure"><img alt="Colors and gradients" src="assets/colors_gradients.png"/></figure><p>A plain color can be written in three ways:</p><ul>
 <li>A component list <code>[r, g, b]</code> or <code>[r, g, b, a]</code>, with values from <code>0</code> to <code>255</code>. Omitted alpha is <code>255</code> (opaque).</li>
 <li>A hexadecimal string: <code>#rgb</code>, <code>#rgba</code>, <code>#rrggbb</code>, or <code>#rrggbbaa</code>.</li>
 <li>A named color: <code>black</code>, <code>white</code>, <code>red</code>, <code>green</code>, <code>lime</code>, <code>blue</code>, <code>yellow</code>, <code>cyan</code>, <code>magenta</code>, <code>orange</code>, <code>purple</code>, <code>pink</code>, <code>brown</code>, <code>gray</code>/<code>grey</code>, <code>lightgray</code>/<code>lightgrey</code>, <code>darkgray</code>/<code>darkgrey</code>, <code>transparent</code>.</li>
-</ul>
-            <p>The fill <code>color</code> of text, lines, and shapes can also be a gradient object:</p>
-            <pre><code class="language-yaml">color:
+</ul><p>The fill <code>color</code> of text, lines, and shapes can also be a gradient object:</p><pre><code class="language-yaml">color:
   gradient: linear   # or radial
   from: "#ff0000"    # start color
   to: "#0000ff"      # end color
   angle: 45          # optional, linear only
-</code></pre>
-            <ul>
+</code></pre><ul>
 <li><code>gradient</code> must be <code>linear</code> or <code>radial</code>. <code>from</code> and <code>to</code> are required plain colors.</li>
 <li>Linear gradients run from <code>from</code> to <code>to</code>. <code>angle</code> is in degrees and defaults to <code>0</code> (top to bottom). Positive angles rotate the direction counter-clockwise, so <code>90</code> runs left to right.</li>
 <li>Radial gradients run from <code>from</code> at the element center outwards to <code>to</code> at the edges. They ignore <code>angle</code>.</li>
-</ul>
-            <p><code>stroke_color</code>, <code>outline_color</code>, <code>shadow.color</code>, and <code>background_color</code> accept plain colors only.</p>
-          </section>
-
-          <section id="text">
-            <h3>Text</h3>
-            <p><code>type: text</code></p>
-            <div class="table-wrapper"><table><caption class="sr-only">Text properties</caption>
+</ul><p><code>stroke_color</code>, <code>outline_color</code>, <code>shadow.color</code>, and <code>background_color</code> accept plain colors only.</p><a class="lesson-jump lesson-jump-next" href="#text" data-lesson-jump="text"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Elements - Text</a></article></div></div><div class="lesson-slide" data-lesson-slide="text" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="text" data-lesson="text" data-category="elements"><a class="lesson-jump lesson-jump-prev" href="#colors-and-gradients" data-lesson-jump="colors-and-gradients"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Basic syntax - Colors and gradients</a><header class="lesson-header"><span class="lesson-category">Elements</span><h2>Text</h2></header><figure class="doc-figure"><img alt="Text styling" src="assets/text_preview.png"/></figure><p><code>type: text</code></p><div class="table-wrapper"><table><caption class="sr-only">Text properties</caption>
 <thead>
 <tr>
 <th>Key</th>
@@ -408,17 +358,12 @@ elements:
 <td data-label="Description">Glyph outline color. Plain color only.</td>
 </tr>
 </tbody>
-</table></div>
-            <p>Set <code>font_path</code> for consistent typography across machines.</p>
-            <p><code>overflow</code> modes:</p>
-            <ul>
+</table></div><p>Set <code>font_path</code> for consistent typography across machines.</p><p><code>overflow</code> modes:</p><ul>
 <li><code>wrap</code> breaks text into lines that fit within <code>width</code>. Without <code>width</code> it draws the text unchanged.</li>
 <li><code>fit</code> scales the font down until the text fits within <code>width</code>. Requires <code>width</code>.</li>
 <li><code>crop</code> cuts off text beyond <code>width</code>. Requires <code>width</code>.</li>
 <li><code>overflow</code> draws text past <code>width</code> unchanged.</li>
-</ul>
-            <p>The aliases <code>true</code>, <code>1</code>, and <code>yes</code> mean <code>overflow</code>; <code>false</code>, <code>0</code>, and <code>no</code> mean <code>crop</code>.</p>
-            <pre><code class="language-yaml">- type: text
+</ul><p>The aliases <code>true</code>, <code>1</code>, and <code>yes</code> mean <code>overflow</code>; <code>false</code>, <code>0</code>, and <code>no</code> mean <code>crop</code>.</p><pre><code class="language-yaml">- type: text
   text: "A short paragraph that wraps."
   font_size: 18
   color: [40, 40, 40]
@@ -427,13 +372,7 @@ elements:
   align: center
   position: [125, 40]
   anchor: top-center
-</code></pre>
-          </section>
-
-          <section id="images">
-            <h3>Images</h3>
-            <p>An element of <code>type: image</code> requires <code>path</code>: the path to an image file, resolved from the project folder. Its optional <code>filters</code> object applies image filters in the order written.</p>
-            <div class="table-wrapper"><table class="three-column"><caption class="sr-only">Image filters</caption>
+</code></pre><a class="lesson-jump lesson-jump-next" href="#images" data-lesson-jump="images"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Elements - Images</a></article></div></div><div class="lesson-slide" data-lesson-slide="images" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="images" data-lesson="images" data-category="elements"><a class="lesson-jump lesson-jump-prev" href="#text" data-lesson-jump="text"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Elements - Text</a><header class="lesson-header"><span class="lesson-category">Elements</span><h2>Images</h2></header><figure class="doc-figure"><img alt="Image filters" src="assets/images_preview.png"/></figure><p>An element of <code>type: image</code> requires <code>path</code>: the path to an image file, resolved from the project folder. Its optional <code>filters</code> object applies image filters in the order written.</p><div class="table-wrapper"><table class="three-column"><caption class="sr-only">Image filters</caption>
 <thead>
 <tr>
 <th>Filter</th>
@@ -498,9 +437,7 @@ elements:
 <td data-label="Description">Gaussian blur.</td>
 </tr>
 </tbody>
-</table></div>
-            <p>The image's size comes from the file after filters, so use <code>resize</code> or <code>crop_box</code> to control its dimensions. <code>anchor</code> and <code>relative_to</code> use the processed image's bounding box.</p>
-            <pre><code class="language-yaml">- type: image
+</table></div><p>The image's size comes from the file after filters, so use <code>resize</code> or <code>crop_box</code> to control its dimensions. <code>anchor</code> and <code>relative_to</code> use the processed image's bounding box.</p><pre><code class="language-yaml">- type: image
   id: portrait
   path: images/portrait.png
   filters:
@@ -509,14 +446,7 @@ elements:
   position: [125, 100]
   anchor: top-center
   shadow: {offset: [3, 3], blur: 4, color: "#00000080"}
-</code></pre>
-          </section>
-
-          <section id="shapes">
-            <h3>Shapes</h3>
-            <nav aria-label="Jump to section" class="anchor-chips"><a href="#line">Line</a><a href="#rectangle">Rectangle</a><a href="#circle">Circle</a><a href="#ellipse">Ellipse</a><a href="#polygon">Polygon</a><a href="#regular-polygon">Regular polygon</a></nav>
-            <p>Filled shapes accept these properties, in addition to the common element properties:</p>
-            <div class="table-wrapper"><table><caption class="sr-only">Filled shape properties</caption>
+</code></pre><a class="lesson-jump lesson-jump-next" href="#shapes" data-lesson-jump="shapes"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Elements - Shapes</a></article></div></div><div class="lesson-slide" data-lesson-slide="shapes" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="shapes" data-lesson="shapes" data-category="elements"><a class="lesson-jump lesson-jump-prev" href="#images" data-lesson-jump="images"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Elements - Images</a><header class="lesson-header"><span class="lesson-category">Elements</span><h2>Shapes</h2></header><figure class="doc-figure"><img alt="All shapes" src="assets/shapes_all.png"/></figure><p>Filled shapes accept these properties, in addition to the common element properties:</p><div class="table-wrapper"><table><caption class="sr-only">Filled shape properties</caption>
 <thead>
 <tr>
 <th>Key</th>
@@ -545,97 +475,62 @@ elements:
 <td data-label="Description">Outline width in pixels.</td>
 </tr>
 </tbody>
-</table></div>
-            <p>Shapes are placed by their bounding box. By default <code>anchor</code> is <code>top-left</code>, so <code>position</code> is the top-left corner of that box. To place a circle or regular polygon by its center, set <code>anchor: center</code>.</p>
-            <div class="table-wrapper"><table class="three-column"><caption class="sr-only">Shape types</caption>
-<thead>
-<tr>
-<th>Type</th>
-<th>Required keys</th>
-<th>Bounding box and details</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row"><code>rectangle</code></th>
-<td data-label="Required keys"><code>size: [w, h]</code></td>
-<td data-label="Bounding box and details">Box is <code>w</code> by <code>h</code>. Supports <code>corner_radius</code> and <code>corners</code>.</td>
-</tr>
-<tr>
-<th scope="row"><code>circle</code></th>
-<td data-label="Required keys"><code>radius</code></td>
-<td data-label="Bounding box and details">Box is a square of side <code>2 * radius</code>.</td>
-</tr>
-<tr>
-<th scope="row"><code>ellipse</code></th>
-<td data-label="Required keys"><code>size: [w, h]</code></td>
-<td data-label="Bounding box and details">Fills a <code>w</code> by <code>h</code> box, tangent to all four sides.</td>
-</tr>
-<tr>
-<th scope="row"><code>polygon</code></th>
-<td data-label="Required keys"><code>points: [[x, y], ...]</code></td>
-<td data-label="Bounding box and details">Points are the vertices.</td>
-</tr>
-<tr>
-<th scope="row"><code>regular-polygon</code></th>
-<td data-label="Required keys"><code>radius</code>, <code>sides</code></td>
-<td data-label="Bounding box and details">Regular polygon inscribed in a circle of <code>radius</code>, inside a <code>2 * radius</code> box. Rotate it with the common <code>rotation</code> property.</td>
-</tr>
-<tr>
-<th scope="row"><code>line</code></th>
-<td data-label="Required keys"><code>position: [x1, y1, x2, y2]</code></td>
-<td data-label="Bounding box and details">Straight segment between two points. Supports <code>thickness</code> and <code>color</code>.</td>
-</tr>
-</tbody>
-</table></div>
-            <div class="sub-section" id="line"><h4>Line</h4><p>A <code>line</code> is drawn diagonally inside the rectangle given by <code>position</code>: <code>[x1, y1, x2, y2]</code> are two opposite corners, and the line connects them. Its <code>position</code> therefore requires four values instead of two. Lines use <code>color</code> (plain or gradient) instead of <code>outline_color</code>; without a color the line is not visible.</p><pre><code class="language-yaml">- type: line
+</table></div><p>Shapes are placed by their bounding box. By default <code>anchor</code> is <code>top-left</code>, so <code>position</code> is the top-left corner of that box. To place a circle or regular polygon by its center, set <code>anchor: center</code>.</p><div class="shape-carousel" data-shape-carousel><div class="shape-tabs" role="tablist" aria-label="Shape types"><button type="button" class="shape-tab" role="tab" id="shape-tab-line" aria-controls="shape-panel-line" aria-selected="true" tabindex="0" data-shape-target="line">Line</button><button type="button" class="shape-tab" role="tab" id="shape-tab-rectangle" aria-controls="shape-panel-rectangle" aria-selected="false" tabindex="-1" data-shape-target="rectangle">Rectangle</button><button type="button" class="shape-tab" role="tab" id="shape-tab-circle" aria-controls="shape-panel-circle" aria-selected="false" tabindex="-1" data-shape-target="circle">Circle</button><button type="button" class="shape-tab" role="tab" id="shape-tab-ellipse" aria-controls="shape-panel-ellipse" aria-selected="false" tabindex="-1" data-shape-target="ellipse">Ellipse</button><button type="button" class="shape-tab" role="tab" id="shape-tab-polygon" aria-controls="shape-panel-polygon" aria-selected="false" tabindex="-1" data-shape-target="polygon">Polygon</button><button type="button" class="shape-tab" role="tab" id="shape-tab-regular-polygon" aria-controls="shape-panel-regular-polygon" aria-selected="false" tabindex="-1" data-shape-target="regular-polygon">Regular polygon</button></div><div class="shape-slides"><section class="shape-slide" id="line" role="tabpanel" aria-labelledby="shape-tab-line" data-shape-panel="line"><h3>Line</h3><figure class="doc-figure"><img alt="Line shape" src="assets/shape_line.png"/></figure><p>A <code>line</code> is drawn diagonally inside the rectangle given by <code>position</code>: <code>[x1, y1, x2, y2]</code> are two opposite corners, and the line connects them. <code>position</code> therefore requires four values instead of two. <code>thickness</code> defaults to <code>1</code>. Lines use <code>color</code> (plain or gradient) instead of <code>outline_color</code>; without a color the line is not visible.</p><pre><code class="language-yaml">- type: line
   position: [50, 100, 200, 100]
-  thickness: 2
-  color: "#333333"
-</code></pre><p><code>anchor</code> and <code>relative_to</code> use the line's bounding box. With <code>relative_to</code>, both endpoints are translated by the referenced anchor point. When <code>anchor</code> is set, the line is shifted so the chosen anchor point of its bounding box lands on its first endpoint.</p></div>
-            <div class="sub-section" id="rectangle"><h4>Rectangle</h4><p>A <code>rectangle</code> has <code>size: [w, h]</code>. Set <code>corner_radius</code> (pixels, default <code>0</code>) to round its corners. <code>corners</code> is four booleans in the order top-left, top-right, bottom-right, bottom-left: <code>true</code> rounds that corner and <code>false</code> leaves it square. When omitted, all four corners use <code>corner_radius</code>.</p><pre><code class="language-yaml">- type: rectangle
+  thickness: 3
+  color: "#1c3554"
+</code></pre><p><code>anchor</code> and <code>relative_to</code> use the line's bounding box. With <code>relative_to</code>, both endpoints are translated by the referenced anchor point. When <code>anchor</code> is set, the line is shifted so the chosen anchor point of its bounding box lands on its first endpoint.</p></section><section class="shape-slide" id="rectangle" role="tabpanel" aria-labelledby="shape-tab-rectangle" data-shape-panel="rectangle" hidden><h3>Rectangle</h3><figure class="doc-figure"><img alt="Rectangle shape" src="assets/shape_rectangle.png"/></figure><p>A <code>rectangle</code> has <code>size: [w, h]</code>. Set <code>corner_radius</code> (pixels, default <code>0</code>) to round its corners. <code>corners</code> is four booleans in the order top-left, top-right, bottom-right, bottom-left: <code>true</code> rounds that corner and <code>false</code> leaves it square. When omitted, all four corners use <code>corner_radius</code>.</p><pre><code class="language-yaml">- type: rectangle
   size: [200, 300]
-  corner_radius: 40
-  corners: [false, false, true, true]
-  color: [255, 255, 255]
-  outline_color: [0, 0, 0]
-  outline_width: 2
+  color: "#d9c7a7"
+  outline_color: "#1c3554"
+  outline_width: 3
   position: [25, 25]
-</code></pre></div>
-            <div class="sub-section" id="circle"><h4>Circle</h4><p>A <code>circle</code> has a <code>radius</code>. Its bounding box is a square of side <code>2 * radius</code>. Use <code>anchor: center</code> to place it by its center.</p><pre><code class="language-yaml">- type: circle
+</code></pre></section><section class="shape-slide" id="circle" role="tabpanel" aria-labelledby="shape-tab-circle" data-shape-panel="circle" hidden><h3>Circle</h3><figure class="doc-figure"><img alt="Circle shape" src="assets/shape_circle.png"/></figure><p>A <code>circle</code> has a <code>radius</code>. Its bounding box is a square of side <code>2 * radius</code>. Use <code>anchor: center</code> to place it by its center.</p><pre><code class="language-yaml">- type: circle
   radius: 50
-  color: "#ff0000"
+  color: "#6f8f7b"
+  outline_color: "#1c3554"
+  outline_width: 3
   position: [125, 175]
   anchor: center
-</code></pre></div>
-            <div class="sub-section" id="ellipse"><h4>Ellipse</h4><p>An <code>ellipse</code> has <code>size: [w, h]</code>. It is drawn inside that box, tangent to its four sides.</p><pre><code class="language-yaml">- type: ellipse
+</code></pre></section><section class="shape-slide" id="ellipse" role="tabpanel" aria-labelledby="shape-tab-ellipse" data-shape-panel="ellipse" hidden><h3>Ellipse</h3><figure class="doc-figure"><img alt="Ellipse shape" src="assets/shape_ellipse.png"/></figure><p>An <code>ellipse</code> has <code>size: [w, h]</code>. It is drawn inside that box, tangent to its four sides.</p><pre><code class="language-yaml">- type: ellipse
   size: [200, 100]
-  color: [0, 255, 0]
+  color: "#c58f72"
+  outline_color: "#1c3554"
+  outline_width: 3
   position: [25, 40]
-</code></pre></div>
-            <div class="sub-section" id="polygon"><h4>Polygon</h4><p>A <code>polygon</code> has a list of <code>points: [[x, y], ...]</code> used as vertices. The points are relative to each other; <code>position</code> and <code>anchor</code> place the bounding box around them.</p><pre><code class="language-yaml">- type: polygon
+</code></pre></section><section class="shape-slide" id="polygon" role="tabpanel" aria-labelledby="shape-tab-polygon" data-shape-panel="polygon" hidden><h3>Polygon</h3><figure class="doc-figure"><img alt="Polygon shape" src="assets/shape_polygon.png"/></figure><p>A <code>polygon</code> has a list of <code>points: [[x, y], ...]</code> used as vertices. The points are relative to each other; <code>position</code> and <code>anchor</code> place the bounding box around them.</p><pre><code class="language-yaml">- type: polygon
   points: [[0, -100], [30, -30], [100, -30], [40, 20],
            [60, 100], [0, 50], [-60, 100], [-40, 20],
            [-100, -30], [-30, -30]]
-  color: [0, 0, 255]
+  color: "#c2aa6b"
+  outline_color: "#1c3554"
+  outline_width: 3
   position: [125, 150]
   anchor: center
-</code></pre></div>
-            <div class="sub-section" id="regular-polygon"><h4>Regular polygon</h4><p>A <code>regular-polygon</code> has a <code>radius</code> and a number of <code>sides</code>. Its bounding box is a square of side <code>2 * radius</code>. Rotate it with <code>rotation</code>. Use <code>anchor: center</code> to place it by its center.</p><pre><code class="language-yaml">- type: regular-polygon
+</code></pre></section><section class="shape-slide" id="regular-polygon" role="tabpanel" aria-labelledby="shape-tab-regular-polygon" data-shape-panel="regular-polygon" hidden><h3>Regular polygon</h3><figure class="doc-figure"><img alt="Regular polygon shape" src="assets/shape_regular_polygon.png"/></figure><p>A <code>regular-polygon</code> has a <code>radius</code> and a number of <code>sides</code>. Its bounding box is a square of side <code>2 * radius</code>. Rotate it with <code>rotation</code>. Use <code>anchor: center</code> to place it by its center.</p><pre><code class="language-yaml">- type: regular-polygon
   radius: 50
   sides: 6
   rotation: 45
-  color: "#800080"
+  color: "#8a7598"
+  outline_color: "#1c3554"
+  outline_width: 3
   position: [100, 100]
   anchor: center
-</code></pre></div>
-          </section>
-        </div>
-
-        <div class="docs-card">
-          <section id="basic-example">
-            <h2>Basic example with <code>deck.csv</code></h2>
-            <div class="sub-section" id="example-with-deckcsv"><h3>Example with <code>deck.csv</code></h3><p><code>deck.csv</code> is a UTF-8 semicolon-separated file. The first row holds column names; each following row produces one card. Reference a column anywhere in <code>deck.yaml</code> as <code>%column_name%</code>. Quote macros in YAML so <code>%</code> is not parsed as a directive, for example <code>text: "%greeting%"</code>.</p><p>An exact macro as a whole value keeps the CSV value's type; a macro inside a longer string is replaced as text. Macros are replaced in all strings, including lists and objects.</p><pre><code class="language-csv">name;greeting;r;g;b
+</code></pre></section></div><div class="shape-carousel-controls"><button type="button" class="carousel-btn shape-prev" aria-label="Previous shape">Previous</button><span class="shape-counter" aria-live="polite">1 / 6</span><button type="button" class="carousel-btn shape-next" aria-label="Next shape">Next</button></div></div><a class="lesson-jump lesson-jump-next" href="#build-card-images" data-lesson-jump="build-card-images"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Building and exporting - Build card images</a></article></div></div><div class="lesson-slide" data-lesson-slide="build-card-images" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="build-card-images" data-lesson="build-card-images" data-category="building-and-exporting"><a class="lesson-jump lesson-jump-prev" href="#shapes" data-lesson-jump="shapes"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Elements - Shapes</a><header class="lesson-header"><span class="lesson-category">Building and exporting</span><h2>Build card images</h2></header><figure class="doc-figure"><img alt="Build Deck and Export PDF buttons" src="assets/ui_workbench.png"/><img alt="Rendered card output" src="assets/build_card_output.png"/></figure><p>In the GUI, click <strong>Build Deck</strong> in the right panel. DeckSmith creates the <code>output</code> folder with one PNG per CSV row, named <code>card_1.png</code>, <code>card_2.png</code>, and so on.</p><div class="cli-section"><button aria-expanded="false" class="cli-toggle" type="button">Show CLI Instructions <i aria-hidden="true" class="fas fa-chevron-down"></i></button><div class="cli-content"><p>Run <code>decksmith build</code>. It reads:</p>
+<ul>
+<li><code>deck.yaml</code> (change with <code>--spec</code>)</li>
+<li><code>deck.csv</code> (change with <code>--data</code>)</li>
+</ul>
+<p>It writes card images to the <code>output</code> folder (change with <code>--output</code>). If <code>deck.csv</code> is missing, it renders a single card from <code>deck.yaml</code>.</p></div></div><a class="lesson-jump lesson-jump-next" href="#export-as-pdf" data-lesson-jump="export-as-pdf"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Building and exporting - Export as PDF</a></article></div></div><div class="lesson-slide" data-lesson-slide="export-as-pdf" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="export-as-pdf" data-lesson="export-as-pdf" data-category="building-and-exporting"><a class="lesson-jump lesson-jump-prev" href="#build-card-images" data-lesson-jump="build-card-images"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Building and exporting - Build card images</a><header class="lesson-header"><span class="lesson-category">Building and exporting</span><h2>Export as PDF</h2></header><figure class="doc-figure"><img alt="Export PDF dialog" src="assets/ui_export_pdf.png"/></figure><p>In the GUI, click <strong>Export PDF</strong>. The dialog lets you set the filename, card width and height in millimeters, gap, and margins. DeckSmith builds the deck and writes the PDF to the project folder.</p><div class="cli-section"><button aria-expanded="false" class="cli-toggle" type="button">Show CLI Instructions <i aria-hidden="true" class="fas fa-chevron-down"></i></button><div class="cli-content"><p>Export a folder of card images to PDF with:</p>
+<pre><code class="language-bash">decksmith export --width 63.5 --height 88.9 --gap 0.2 output
+</code></pre>
+<ul>
+<li><code>output</code> is the folder containing the card images.</li>
+<li><code>--width</code> and <code>--height</code> are each card's width and height in millimeters (default <code>63.5</code> and <code>88.9</code>).</li>
+<li><code>--gap</code> adds a gap in millimeters between cards (default <code>0</code>). A small gap makes cutting easier, especially for cards with similar background colors or no border.</li>
+<li><code>--margins</code> sets the horizontal and vertical page margins in millimeters (default <code>2 2</code>).</li>
+<li><code>--output</code> sets the PDF path (default <code>output.pdf</code>). Cards are laid out on A4 pages.</li>
+</ul></div></div><a class="lesson-jump lesson-jump-next" href="#basic-example" data-lesson-jump="basic-example"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Examples - Basic example</a></article></div></div><div class="lesson-slide" data-lesson-slide="basic-example" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="basic-example" data-lesson="basic-example" data-category="examples"><a class="lesson-jump lesson-jump-prev" href="#export-as-pdf" data-lesson-jump="export-as-pdf"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Building and exporting - Export as PDF</a><header class="lesson-header"><span class="lesson-category">Examples</span><h2>Basic example</h2></header><figure class="doc-figure"><img alt="Basic example cards" src="assets/basic_example_cards.png"/></figure><p><code>deck.csv</code> is a UTF-8 semicolon-separated file. The first row holds column names; each following row produces one card. Reference a column anywhere in <code>deck.yaml</code> as <code>%column_name%</code>. Quote macros in YAML so <code>%</code> is not parsed as a directive, for example <code>text: "%greeting%"</code>.</p><p>An exact macro as a whole value keeps the CSV value's type; a macro inside a longer string is replaced as text. Macros are replaced in all strings, including lists and objects.</p><pre><code class="language-csv">name;greeting;r;g;b
 John;Nice to see you again;0;255;0
 Alice;Have a great day;255;0;0
 </code></pre><p>This <code>deck.yaml</code> uses the CSV columns for the text and color of each card:</p><pre><code class="language-yaml">width: 250
@@ -660,42 +555,7 @@ elements:
     position: [0, 25]
     relative_to: ["name", "bottom-center"]
     anchor: top-center
-</code></pre></div>
-            <div class="card-preview"><img alt="Card 1 Example" src="assets/card_1.png"/><img alt="Card 2 Example" src="assets/card_2.png"/></div>
-          </section>
-
-          <section id="building-the-deck">
-            <h3>Building the deck</h3>
-            <p>In the GUI, click <strong>Build Deck</strong> in the right panel. DeckSmith creates the <code>output</code> folder with one PNG per CSV row, named <code>card_1.png</code>, <code>card_2.png</code>, and so on.</p>
-            <div class="cli-section"><button class="cli-toggle">Show CLI Instructions <i class="fas fa-chevron-down"></i></button><div class="cli-content"><p>Run <code>decksmith build</code>. It reads:</p>
-<ul>
-<li><code>deck.yaml</code> (change with <code>--spec</code>)</li>
-<li><code>deck.csv</code> (change with <code>--data</code>)</li>
-</ul>
-<p>It writes card images to the <code>output</code> folder (change with <code>--output</code>). If <code>deck.csv</code> is missing, it renders a single card from <code>deck.yaml</code>.</p></div></div>
-          </section>
-
-          <section id="exporting-to-pdf">
-            <h3>Exporting to PDF</h3>
-            <p>In the GUI, click <strong>Export PDF</strong>. The dialog lets you set the filename, card width and height in millimeters, gap, and margins. DeckSmith builds the deck and writes the PDF to the project folder.</p>
-            <div class="cli-section"><button class="cli-toggle">Show CLI Instructions <i class="fas fa-chevron-down"></i></button><div class="cli-content"><p>Export a folder of card images to PDF with:</p>
-<pre><code class="language-bash">decksmith export --width 63.5 --height 88.9 --gap 0.2 output
-</code></pre>
-<ul>
-<li><code>output</code> is the folder containing the card images.</li>
-<li><code>--width</code> and <code>--height</code> are each card's width and height in millimeters (default <code>63.5</code> and <code>88.9</code>).</li>
-<li><code>--gap</code> adds a gap in millimeters between cards (default <code>0</code>). A small gap makes cutting easier, especially for cards with similar background colors or no border.</li>
-<li><code>--margins</code> sets the horizontal and vertical page margins in millimeters (default <code>2 2</code>).</li>
-<li><code>--output</code> sets the PDF path (default <code>output.pdf</code>). Cards are laid out on A4 pages.</li>
-</ul></div></div>
-          </section>
-        </div>
-
-        <div class="docs-card">
-          <section id="practical-example">
-            <h2>Practical example: event badge</h2>
-            <p>Put the pieces together: a gradient header band, text placed absolutely on the band, a resized photo with a drop shadow, a divider line, and text anchored below the photo.</p>
-            <pre><code class="language-yaml">width: 300
+</code></pre><a class="lesson-jump lesson-jump-next" href="#advanced-example" data-lesson-jump="advanced-example"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Examples - Advanced example</a></article></div></div><div class="lesson-slide" data-lesson-slide="advanced-example" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="advanced-example" data-lesson="advanced-example" data-category="examples"><a class="lesson-jump lesson-jump-prev" href="#basic-example" data-lesson-jump="basic-example"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Examples - Basic example</a><header class="lesson-header"><span class="lesson-category">Examples</span><h2>Advanced example</h2></header><figure class="doc-figure"><img alt="Event badge example rendered card" src="assets/event_badge.png"/></figure><p>An event badge with a gradient header band, text placed absolutely on the band, a resized photo with a drop shadow, a divider line, and text anchored below the photo.</p><pre><code class="language-yaml">width: 300
 height: 420
 background_color: "#f4efe6"
 elements:
@@ -744,16 +604,7 @@ elements:
     relative_to: ["name", "bottom-center"]
     position: [0, 10]
     anchor: top-center
-</code></pre>
-            <p>Save this as <code>deck.yaml</code> and replace <code>photo.jpg</code> with your own image path, relative to the project folder. With no <code>deck.csv</code> present, <code>decksmith build</code> renders it as a single card.</p>
-            <div class="card-preview"><img alt="Event badge example rendered card" src="assets/event_badge.png"/></div>
-          </section>
-        </div>
-
-        <div class="docs-card">
-          <section id="troubleshooting">
-            <h2>Troubleshooting</h2>
-            <ul>
+</code></pre><p>Save this as <code>deck.yaml</code> and replace <code>photo.jpg</code> with your own image path, relative to the project folder. With no <code>deck.csv</code> present, <code>decksmith build</code> renders it as a single card.</p><a class="lesson-jump lesson-jump-next" href="#troubleshooting" data-lesson-jump="troubleshooting"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Troubleshooting</a></article></div></div><div class="lesson-slide" data-lesson-slide="troubleshooting" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="troubleshooting" data-lesson="troubleshooting" data-category="troubleshooting"><a class="lesson-jump lesson-jump-prev" href="#advanced-example" data-lesson-jump="advanced-example"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Examples - Advanced example</a><header class="lesson-header"><h2>Troubleshooting</h2></header><ul>
 <li><strong><code>Element with id '...' not found for relative positioning.</code></strong> The referenced <code>id</code> is missing or defined later. Define the referenced element earlier in <code>elements</code>, or use the canvas <code>id</code>.</li>
 <li><strong>A shape or line is invisible.</strong> Shapes need <code>color</code> or <code>outline_color</code>; lines need <code>color</code>.</li>
 <li><strong><code>overflow: fit requires width</code> or <code>overflow: crop requires width</code>.</strong> Set <code>width</code> on the text element.</li>
@@ -762,9 +613,7 @@ elements:
 <li><strong><code>Image not found</code>.</strong> Check the image <code>path</code> relative to the folder containing <code>deck.yaml</code>.</li>
 <li><strong>A CSV macro appears literally as <code>%name%</code>.</strong> Column names are case-sensitive and must match the CSV header exactly.</li>
 <li><strong>Wrong number of cards or stale data.</strong> Rebuild the deck.</li>
-</ul>
-          </section>
-        </div>
+</ul></article></div></div></div>
       </main>
     </div>
 
@@ -774,70 +623,33 @@ elements:
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csv.min.js"></script>
 
     <script>
-      // Reading progress indicator
-      const progressBar = document.getElementById("docs-progress-bar");
-      if (progressBar) {
-        const updateProgress = () => {
-          const scrollable =
-            document.documentElement.scrollHeight - window.innerHeight;
-          const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
-          progressBar.style.transform = `scaleX(${Math.min(progress, 1)})`;
-        };
-        window.addEventListener("scroll", updateProgress, { passive: true });
-        window.addEventListener("resize", updateProgress);
-        updateProgress();
-      }
-
-      // Simple active state highlighting for sidebar
-      const sections = document.querySelectorAll("section");
-      const navLi = document.querySelectorAll(".sidebar ul li a");
-
-      window.addEventListener("scroll", () => {
-        let current = "";
-        sections.forEach((section) => {
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.clientHeight;
-          if (pageYOffset >= sectionTop - 150) {
-            current = section.getAttribute("id");
-          }
-        });
-
-        navLi.forEach((a) => {
-          a.classList.remove("active");
-          if (a.getAttribute("href") === "#" + current) {
-            a.classList.add("active");
-          }
-        });
-      });
-
       // CLI Section Toggle
       document.querySelectorAll(".cli-toggle").forEach((btn) => {
         btn.addEventListener("click", () => {
           const section = btn.closest(".cli-section");
           section.classList.toggle("expanded");
-          const text = section.classList.contains("expanded")
+          const expanded = section.classList.contains("expanded");
+          btn.setAttribute("aria-expanded", expanded);
+          const text = expanded
             ? "Hide CLI Instructions"
             : "Show CLI Instructions";
-          // Update text node but keep the icon
           btn.childNodes[0].textContent = text + " ";
         });
       });
 
       // Code Copy Button
       document.querySelectorAll("pre").forEach((pre) => {
-        // Create wrapper
         const wrapper = document.createElement("div");
         wrapper.className = "code-wrapper";
         pre.parentNode.insertBefore(wrapper, pre);
         wrapper.appendChild(pre);
 
-        // Create button
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "copy-code-btn";
         btn.textContent = "Copy";
         wrapper.appendChild(btn);
 
-        // Add event listener
         btn.addEventListener("click", () => {
           const code = pre.querySelector("code").innerText;
           navigator.clipboard
@@ -875,43 +687,303 @@ elements:
         });
       }
 
-      // Docs Sidebar Toggle
+      // Mobile Table of Contents drawer
       const docsToggle = document.querySelector(".docs-mobile-toggle");
-      const sidebar = document.querySelector(".sidebar");
+      const sidebar = document.getElementById("sidebar");
+      const sidebarBackdrop = document.querySelector(".sidebar-backdrop");
 
-      if (docsToggle) {
-        // Check if we are on mobile to show the button
+      const setSidebarOpen = (open) => {
+        if (!docsToggle || !sidebar) return;
+        sidebar.classList.toggle("active", open);
+        docsToggle.setAttribute("aria-expanded", String(open));
+        if (sidebarBackdrop) sidebarBackdrop.hidden = !open;
+        document.body.classList.toggle("toc-open", open);
+      };
+
+      const closeSidebarOnMobile = () => {
+        if (docsToggle && sidebar && window.innerWidth <= 768) {
+          setSidebarOpen(false);
+        }
+      };
+
+      if (docsToggle && sidebar) {
         const checkMobile = () => {
           if (window.innerWidth <= 768) {
             docsToggle.style.display = "flex";
           } else {
             docsToggle.style.display = "none";
-            docsToggle.setAttribute("aria-expanded", "false");
-            sidebar.classList.remove("active");
-            sidebar.style.display = ""; // Reset to CSS default
+            setSidebarOpen(false);
           }
         };
-
         window.addEventListener("resize", checkMobile);
-        checkMobile(); // Initial check
-
+        checkMobile();
         docsToggle.addEventListener("click", () => {
-          sidebar.classList.toggle("active");
-          docsToggle.setAttribute(
-            "aria-expanded",
-            sidebar.classList.contains("active")
-          );
+          setSidebarOpen(!sidebar.classList.contains("active"));
         });
+        if (sidebarBackdrop) {
+          sidebarBackdrop.addEventListener("click", () => setSidebarOpen(false));
+        }
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && sidebar.classList.contains("active")) {
+            setSidebarOpen(false);
+            docsToggle.focus();
+          }
+        });
+      }
 
-        // Close sidebar when clicking a link on mobile
-        const sidebarLinks = document.querySelectorAll(".sidebar a");
-        sidebarLinks.forEach((link) => {
-          link.addEventListener("click", () => {
-            if (window.innerWidth <= 768) {
-              sidebar.classList.remove("active");
-              docsToggle.setAttribute("aria-expanded", "false");
+      // Shape carousel
+      const shapeLinks = Array.from(document.querySelectorAll("[data-shape-link]"));
+      const shapeControllers = new Map();
+      const shapePanelIds = new Set();
+
+      document.querySelectorAll("[data-shape-carousel]").forEach((carousel) => {
+        const tabs = Array.from(carousel.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(
+          carousel.querySelectorAll("[data-shape-panel]")
+        );
+        const prev = carousel.querySelector(".shape-prev");
+        const next = carousel.querySelector(".shape-next");
+        const counter = carousel.querySelector(".shape-counter");
+        let current = 0;
+        panels.forEach((panel) => shapePanelIds.add(panel.id));
+
+        const selectShape = (index) => {
+          current = (index + panels.length) % panels.length;
+          tabs.forEach((tab, tabIndex) => {
+            const selected = tabIndex === current;
+            tab.setAttribute("aria-selected", String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+          });
+          panels.forEach((panel, panelIndex) => {
+            panel.hidden = panelIndex !== current;
+          });
+          if (counter) {
+            counter.textContent = `${current + 1} / ${panels.length}`;
+          }
+          shapeLinks.forEach((link) => {
+            link.classList.toggle(
+              "active",
+              link.dataset.shapeLink === panels[current].id
+            );
+          });
+        };
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => selectShape(index));
+          tab.addEventListener("keydown", (event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+              return;
+            }
+            event.preventDefault();
+            const direction = event.key === "ArrowRight" ? 1 : -1;
+            const targetIndex = (index + direction + tabs.length) % tabs.length;
+            tabs[targetIndex].focus();
+            selectShape(targetIndex);
+          });
+        });
+        if (prev) prev.addEventListener("click", () => selectShape(current - 1));
+        if (next) next.addEventListener("click", () => selectShape(current + 1));
+
+        shapeControllers.set(carousel, {
+          selectShapeById: (identifier) => {
+            const index = panels.findIndex((panel) => panel.id === identifier);
+            if (index < 0) return false;
+            selectShape(index);
+            return true;
+          },
+          getCurrentId: () => panels[current].id,
+        });
+        selectShape(0);
+      });
+
+      // Lesson cards
+      const lessons = Array.from(document.querySelectorAll(".lesson"));
+      const lessonSlides = Array.from(
+        document.querySelectorAll(".lesson-slide")
+      );
+      const tocGroups = Array.from(document.querySelectorAll(".toc-group"));
+      const lessonLinks = Array.from(
+        document.querySelectorAll("[data-lesson-link]")
+      );
+      const jumpLinks = Array.from(
+        document.querySelectorAll("[data-lesson-jump]")
+      );
+      const lessonIndexById = new Map(
+        lessons.map((lesson, index) => [lesson.id, index])
+      );
+      let currentLessonIndex = -1;
+
+      const setCategoryExpanded = (categoryId) => {
+        tocGroups.forEach((group) => {
+          const expanded = group.dataset.category === categoryId;
+          const button = group.querySelector(".toc-category");
+          const list = group.querySelector(".toc-lessons");
+          if (button) button.setAttribute("aria-expanded", String(expanded));
+          if (list) list.hidden = !expanded;
+        });
+      };
+
+      const updateHistory = (identifier) => {
+        if (window.location.hash !== "#" + identifier) {
+          history.pushState(null, "", "#" + identifier);
+        }
+      };
+
+      const showLesson = (identifier, options = {}) => {
+        const index = lessonIndexById.get(identifier);
+        if (index === undefined) return false;
+        const isSameLesson = index === currentLessonIndex;
+        currentLessonIndex = index;
+        lessonSlides.forEach((slide, slideIndex) => {
+          slide.hidden = slideIndex !== index;
+        });
+        const activeLesson = lessons[index];
+        const activeSlide = lessonSlides[index];
+        const scrollArea = activeSlide.querySelector(".lesson-scroll");
+        if (scrollArea && (!isSameLesson || !options.shapeId)) {
+          scrollArea.scrollTop = 0;
+        }
+        setCategoryExpanded(activeLesson.dataset.category);
+        lessonLinks.forEach((link) => {
+          const active = link.dataset.lessonLink === identifier;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        const shapeList = document.querySelector(".toc-shapes");
+        if (shapeList) shapeList.hidden = identifier !== "shapes";
+        if (identifier !== "shapes") {
+          shapeLinks.forEach((link) => link.classList.remove("active"));
+        }
+        if (identifier === "shapes") {
+          const controller = shapeControllers.values().next().value;
+          if (controller) {
+            controller.selectShapeById(
+              options.shapeId || controller.getCurrentId()
+            );
+          }
+          if (options.shapeId && scrollArea) {
+            const carousel = activeSlide.querySelector(
+              "[data-shape-carousel]"
+            );
+            if (carousel) {
+              const selectedTab = carousel.querySelector(
+                '[role="tab"][aria-selected="true"]'
+              );
+              if (selectedTab) selectedTab.focus({ preventScroll: true });
+              const areaTop = scrollArea.getBoundingClientRect().top;
+              const carouselTop = carousel.getBoundingClientRect().top;
+              const visibleOffset = carouselTop - areaTop;
+              const alreadyInPlace =
+                isSameLesson && visibleOffset >= -4 && visibleOffset <= 60;
+              if (!alreadyInPlace) {
+                const targetTop =
+                  scrollArea.scrollTop + visibleOffset - 12;
+                const reduceMotion = window.matchMedia(
+                  "(prefers-reduced-motion: reduce)"
+                ).matches;
+                if (!isSameLesson) {
+                  scrollArea.scrollTop = Math.max(0, targetTop);
+                } else {
+                  scrollArea.scrollTo({
+                    top: Math.max(0, targetTop),
+                    behavior: reduceMotion ? "instant" : "smooth",
+                  });
+                }
+              }
+            }
+          }
+        }
+        if (options.updateHash) {
+          updateHistory(options.hashId || identifier);
+        }
+        return true;
+      };
+
+      const navigateToHash = (hashValue) => {
+        const identifier = hashValue.replace(/^#/, "");
+        if (!identifier) return false;
+        if (lessonIndexById.has(identifier)) {
+          return showLesson(identifier, { updateHash: false });
+        }
+        if (shapePanelIds.has(identifier)) {
+          return showLesson("shapes", {
+            shapeId: identifier,
+            hashId: identifier,
+            updateHash: false,
+          });
+        }
+        return false;
+      };
+
+      if (lessons.length) {
+        if (!navigateToHash(window.location.hash)) {
+          showLesson(lessons[0].id, { updateHash: false });
+        }
+
+        lessonLinks.forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            showLesson(link.dataset.lessonLink, { updateHash: true });
+            closeSidebarOnMobile();
+          });
+        });
+        jumpLinks.forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            showLesson(link.dataset.lessonJump, { updateHash: true });
+          });
+        });
+        shapeLinks.forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            const shapeId = link.dataset.shapeLink;
+            showLesson("shapes", {
+              shapeId,
+              hashId: shapeId,
+              updateHash: true,
+            });
+            closeSidebarOnMobile();
+          });
+        });
+        document
+          .querySelectorAll(".docs-content a[href^='#']")
+          .forEach((link) => {
+            link.addEventListener("click", (event) => {
+              const identifier = link.getAttribute("href").slice(1);
+              if (lessonIndexById.has(identifier)) {
+                event.preventDefault();
+                showLesson(identifier, { updateHash: true });
+              } else if (shapePanelIds.has(identifier)) {
+                event.preventDefault();
+                showLesson("shapes", {
+                  shapeId: identifier,
+                  hashId: identifier,
+                  updateHash: true,
+                });
+              }
+            });
+          });
+        tocGroups.forEach((group) => {
+          const button = group.querySelector(".toc-category");
+          if (!button) return;
+          button.addEventListener("click", () => {
+            const expanded = button.getAttribute("aria-expanded") === "true";
+            if (expanded) {
+              button.setAttribute("aria-expanded", "false");
+              group.querySelector(".toc-lessons").hidden = true;
+            } else {
+              setCategoryExpanded(group.dataset.category);
             }
           });
+        });
+        window.addEventListener("popstate", () => {
+          if (!navigateToHash(window.location.hash)) {
+            showLesson(lessons[0].id, { updateHash: false });
+          }
+        });
+        window.addEventListener("hashchange", () => {
+          navigateToHash(window.location.hash);
         });
       }
     </script>
