@@ -1,6 +1,6 @@
 [project]
 name = "decksmith"
-version = "0.9.12"
+version = "0.9.13"
 description = "A command-line application to dynamically generate decks of cards from a YAML specification and a CSV data file, inspired by nandeck."
 authors = [
     {name = "Julio Cabria", email = "juliocabria@tutanota.com"},
@@ -9,7 +9,7 @@ license = "GPL-2.0-only"
 readme = "docs/README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "boceto>=0.2.0",
+    "boceto>=0.2.1",
     "click",
     "crossfiledialog>=1.1.0",
     "flask>=3.1.2",
@@ -43,6 +43,7 @@ build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
+    "packaging>=26.4",
     "pylint>=4.0.4",
     "pynsist>=2.8",
     "pytest>=8.4.1",

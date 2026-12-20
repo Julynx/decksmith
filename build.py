@@ -1,91 +1,83 @@
+"""Build the DeckSmith Windows installer executable using Pynsist and NSIS."""
+
 import shutil
 import subprocess
 from pathlib import Path
 
 import toml
+from packaging.markers import Marker, default_environment
+
+TARGET_PYTHON_VERSION = "3.11.0"
+TARGET_PYTHON_SHORT_VERSION = ".".join(TARGET_PYTHON_VERSION.split(".")[:2])
+
+
+def build_target_marker_environment():
+    """Return a PEP 508 marker environment describing the bundled Windows Python."""
+    environment = default_environment()
+    environment.update(
+        {
+            "implementation_name": "cpython",
+            "implementation_version": TARGET_PYTHON_VERSION,
+            "os_name": "nt",
+            "platform_machine": "AMD64",
+            "platform_python_implementation": "CPython",
+            "platform_system": "Windows",
+            "python_full_version": TARGET_PYTHON_VERSION,
+            "python_version": TARGET_PYTHON_SHORT_VERSION,
+            "sys_platform": "win32",
+        }
+    )
+    return environment
+
+
+def marker_applies(marker_text, marker_environment):
+    """Return whether a PEP 508 marker applies to the target build environment."""
+    if not marker_text:
+        return True
+    return Marker(marker_text).evaluate(marker_environment)
 
 
 def get_dependencies():
-    """Extract dependencies from uv export."""
+    """Export locked runtime dependencies applicable to the bundled Python and Windows."""
     print("Extracting dependencies from uv...")
-    try:
-        # Run uv export to get requirements.txt content
-        result = subprocess.run(
-            ["uv", "export", "--no-dev", "--format", "requirements-txt"],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        output = result.stdout
+    result = subprocess.run(
+        [
+            "uv",
+            "export",
+            "--no-dev",
+            "--format",
+            "requirements-txt",
+            "--no-hashes",
+            "--no-annotate",
+            "--no-emit-project",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
 
-        dependencies = []
-        for output_line in output.splitlines():
-            line = output_line.strip()
-            if not line or line.startswith("#") or line.startswith("-e"):
+    marker_environment = build_target_marker_environment()
+    dependencies = []
+    for output_line in result.stdout.splitlines():
+        requirement = output_line.strip()
+        if not requirement or requirement.startswith("#") or requirement.startswith("-e"):
+            continue
+        if ";" in requirement:
+            requirement, marker_text = requirement.split(";", 1)
+            if not marker_applies(marker_text.strip(), marker_environment):
                 continue
+            requirement = requirement.strip()
+        if requirement:
+            dependencies.append(requirement)
 
-            # Handle lines with hashes or comments
-            if " ;" in line:
-                line = line.split(" ;")[0]
-            if " #" in line:
-                line = line.split(" #")[0]
-
-            # Remove backslashes used for line continuation
-            line = line.replace("\\", "").strip()
-
-            # Skip hash lines
-            if line.startswith("--hash"):
-                continue
-
-            if line:
-                dependencies.append(line)
-
-        return dependencies
-
-    except subprocess.CalledProcessError as e:
-        print(f"Error running uv export: {e}")
-        print("Falling back to hardcoded dependencies (WARNING: might be outdated)")
-        return [
-            "click==8.2.1",
-            "flask==3.1.2",
-            "werkzeug==3.1.5",
-            "jinja2==3.1.6",
-            "markupsafe==3.0.3",
-            "itsdangerous==2.2.0",
-            "blinker==1.9.0",
-            "colorama==0.4.6",
-            "jval==1.0.6",
-            "pandas==2.3.1",
-            "numpy==2.3.2",
-            "python-dateutil==2.9.0.post0",
-            "pytz==2025.2",
-            "tzdata==2025.2",
-            "six==1.17.0",
-            "pillow==11.3.0",
-            "reportlab==4.4.3",
-            "ruamel.yaml==0.19.1",
-            "crossfiledialog==1.1.0",
-            "pywin32==311",
-            "waitress==3.0.2",
-        ]
+    return dependencies
 
 
-def main():
-    """
-    Builds the DeckSmith installer executable.
-    """
-    # 0. Clean up previous build
-    if Path("build_nsis").exists():
-        shutil.rmtree("build_nsis")
-
-    # 1. Generate installer.cfg
-    python_version = "3.11.0"
-
-    dependencies = get_dependencies()
-    pypi_wheels_str = "\n    ".join(dependencies)
-
+def write_installer_config(dependencies):
+    """Generate installer.cfg for Pynsist from the project metadata and dependencies."""
     version = toml.load("pyproject.toml")["project"]["version"]
     print(f"Using version from pyproject.toml: {version}")
+    pypi_wheels = "\n    ".join(dependencies)
 
     cfg_content = f"""[Application]
 name=DeckSmith
@@ -95,11 +87,11 @@ icon=docs/assets/decksmith.ico
 console=false
 
 [Python]
-version={python_version}
+version={TARGET_PYTHON_VERSION}
 bitness=64
 
 [Include]
-pypi_wheels = {pypi_wheels_str}
+pypi_wheels = {pypi_wheels}
 
 packages = decksmith
 
@@ -107,38 +99,43 @@ packages = decksmith
 directory=build_nsis
 installer_name=DeckSmith_Setup.exe
 """
-
-    with open("installer.cfg", "w") as installer_file:
-        installer_file.write(cfg_content)
-
+    Path("installer.cfg").write_text(cfg_content, encoding="utf-8")
     print("Generated installer.cfg")
 
-    # 2. Run Pynsist (prepare only)
-    print("Running Pynsist (prepare)...")
-    subprocess.check_call(["pynsist", "--no-makensis", "installer.cfg"])
 
-    # 3. Run Makensis
-    print("Running Makensis...")
+def find_makensis():
+    """Locate the NSIS makensis executable, returning None when it is not installed."""
     makensis_paths = [
         r"C:\Program Files (x86)\NSIS\makensis.exe",
         r"C:\Program Files\NSIS\makensis.exe",
         "makensis",
     ]
-
-    makensis_exe = None
     for makensis_path in makensis_paths:
         if shutil.which(makensis_path) or Path(makensis_path).exists():
-            makensis_exe = makensis_path
-            break
+            return makensis_path
+    return None
 
-    if makensis_exe:
-        subprocess.check_call([makensis_exe, str(Path("build_nsis") / "installer.nsi")])
-        print("Build complete!")
-    else:
-        print(
-            "WARNING: makensis.exe not found. "
-            "Please install NSIS and run makensis manually on build_nsis/installer.nsi"
+
+def main():
+    """Build the DeckSmith installer executable."""
+    if Path("build_nsis").exists():
+        shutil.rmtree("build_nsis")
+
+    dependencies = get_dependencies()
+    write_installer_config(dependencies)
+
+    print("Running Pynsist (prepare)...")
+    subprocess.check_call(["pynsist", "--no-makensis", "installer.cfg"])
+
+    print("Running Makensis...")
+    makensis_exe = find_makensis()
+    if not makensis_exe:
+        raise FileNotFoundError(
+            "makensis.exe not found. Install NSIS and run makensis manually on "
+            "build_nsis/installer.nsi"
         )
+    subprocess.check_call([makensis_exe, str(Path("build_nsis") / "installer.nsi")])
+    print("Build complete!")
 
 
 if __name__ == "__main__":
