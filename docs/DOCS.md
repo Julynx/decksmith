@@ -343,8 +343,9 @@ Shapes are placed by their bounding box. By default `anchor` is `top-left`, so `
 | Key | Required | Default | Description |
 | --- | --- | --- | --- |
 | `thickness` | No | `1` | Line width in pixels. |
+| `color` | Yes | - | Line color. Plain color or gradient. |
 
-A line connects the two opposite corners given by `position`: `[x1, y1, x2, y2]`. Lines use `color` (plain or gradient) instead of `outline_color`; without a color the line is not visible.
+A line connects the two opposite corners given by `position`: `[x1, y1, x2, y2]`. Lines use `color` instead of `outline_color`.
 
 ```yaml
 - type: line
@@ -657,7 +658,8 @@ Theater photo: Rennes Opéra salle by Pymouss, CC BY-SA 3.0, via Wikimedia Commo
 ## Troubleshooting
 
 - **`Element with id '...' not found for relative positioning.`** The referenced `id` is missing or defined later. Define the referenced element earlier in `elements`, or use the canvas `id`.
-- **A shape or line is invisible.** Shapes need `color` or `outline_color`; lines need `color`.
+- **A shape is invisible.** Shapes need `color` or `outline_color`.
+- **`Validation error at 'color': missing value for key 'color'` on a line.** Add `color` to the line element.
 - **`overflow: fit requires width` or `overflow: crop requires width`.** Set `width` on the text element.
 - **`Could not load any font`.** Check `font_path` relative to the folder containing `deck.yaml`.
 - **`Unknown image filter`.** Check the filter name spelling.

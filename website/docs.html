@@ -528,8 +528,14 @@ elements:
 <td data-label="Default"><code>1</code></td>
 <td data-label="Description">Line width in pixels.</td>
 </tr>
+<tr>
+<th scope="row"><code>color</code></th>
+<td data-label="Required">Yes</td>
+<td data-label="Default">-</td>
+<td data-label="Description">Line color. Plain color or gradient.</td>
+</tr>
 </tbody>
-</table></div><p>A line connects the two opposite corners given by <code>position</code>: <code>[x1, y1, x2, y2]</code>. Lines use <code>color</code> (plain or gradient) instead of <code>outline_color</code>; without a color the line is not visible.</p><pre><code class="language-yaml">- type: line
+</table></div><p>A line connects the two opposite corners given by <code>position</code>: <code>[x1, y1, x2, y2]</code>. Lines use <code>color</code> instead of <code>outline_color</code>.</p><pre><code class="language-yaml">- type: line
   position: [50, 100, 200, 100]
   thickness: 3
   color: "#1c3554"
@@ -811,7 +817,8 @@ SOUL;REVUE;SATURDAY / 20:30 / MAIN HALL;House band · Doors 20:00;#ef7b5b;#ef7b5
 LATIN;LOUNGE;SUNDAY / 19:00 / STUDIO B;Trio · Doors 18:30;#4fc3b5;#4fc3b599
 </code></pre><p>Save this as <code>deck.yaml</code> and replace <code>theater.jpg</code> and <code>noto_sans_jp.ttf</code> with your own image and font paths, relative to the project folder. Run <code>decksmith build</code> to render the three tickets.</p><p>Theater photo: Rennes Opéra salle by Pymouss, CC BY-SA 3.0, via Wikimedia Commons.</p><a class="lesson-jump lesson-jump-next" href="#troubleshooting" data-lesson-jump="troubleshooting"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Troubleshooting</a></article></div></div><div class="lesson-slide" data-lesson-slide="troubleshooting" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="troubleshooting" data-lesson="troubleshooting" data-category="troubleshooting"><a class="lesson-jump lesson-jump-prev" href="#advanced-example" data-lesson-jump="advanced-example"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Examples - Advanced example</a><header class="lesson-header"><h2>Troubleshooting</h2></header><ul>
 <li><strong><code>Element with id '...' not found for relative positioning.</code></strong> The referenced <code>id</code> is missing or defined later. Define the referenced element earlier in <code>elements</code>, or use the canvas <code>id</code>.</li>
-<li><strong>A shape or line is invisible.</strong> Shapes need <code>color</code> or <code>outline_color</code>; lines need <code>color</code>.</li>
+<li><strong>A shape is invisible.</strong> Shapes need <code>color</code> or <code>outline_color</code>.</li>
+<li><strong><code>Validation error at 'color': missing value for key 'color'</code> on a line.</strong> Add <code>color</code> to the line element.</li>
 <li><strong><code>overflow: fit requires width</code> or <code>overflow: crop requires width</code>.</strong> Set <code>width</code> on the text element.</li>
 <li><strong><code>Could not load any font</code>.</strong> Check <code>font_path</code> relative to the folder containing <code>deck.yaml</code>.</li>
 <li><strong><code>Unknown image filter</code>.</strong> Check the filter name spelling.</li>
