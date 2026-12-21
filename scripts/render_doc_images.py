@@ -29,8 +29,19 @@ INTRODUCTION_PATTERN = re.compile(
 BASIC_EXAMPLE_PATTERN = re.compile(
     r"### Basic example\n.*?(?=\n### Advanced example)", re.DOTALL
 )
-PRACTICAL_EXAMPLE_PATTERN = re.compile(
+ADVANCED_EXAMPLE_PATTERN = re.compile(
     r"### Advanced example\n.*?(?=\n## Troubleshooting)", re.DOTALL
+)
+ADVANCED_EXAMPLE_THEATER_PHOTO = (
+    PROJECT_ROOT / "docs" / "assets" / "advanced_example_theater.jpg"
+)
+ADVANCED_EXAMPLE_FONT = (
+    PROJECT_ROOT / "tests" / "resources" / "noto_sans_jp.ttf"
+)
+ADVANCED_TICKET_FILENAMES = (
+    "ticket_jazz_night.png",
+    "ticket_soul_revue.png",
+    "ticket_latin_lounge.png",
 )
 SHAPES_SECTION_PATTERN = re.compile(
     r"### Shapes\n.*?(?=\n## Building and exporting)", re.DOTALL
@@ -445,7 +456,10 @@ def render_cards_canvas(
     return canvas
 
 
-def build_csv_cards(section: str) -> list[Image.Image]:
+def build_csv_cards(
+    section: str,
+    resources: dict[str, Path] | None = None,
+) -> list[Image.Image]:
     """Render one card image per CSV row from a documented CSV and YAML block."""
     csv_source = extract_code_block(section, "csv")
     yaml_source = extract_code_block(section, "yaml")
@@ -456,6 +470,10 @@ def build_csv_cards(section: str) -> list[Image.Image]:
         output_directory = work_directory / "output"
         csv_path.write_text(csv_source + "\n", encoding="utf-8")
         yaml_path.write_text(yaml_source + "\n", encoding="utf-8")
+        for destination_name, source_path in (resources or {}).items():
+            if not source_path.exists():
+                raise FileNotFoundError(f"Missing example resource: {source_path}")
+            shutil.copyfile(source_path, work_directory / destination_name)
         output_directory.mkdir()
         DeckBuilder(yaml_path, csv_path).build_deck(output_directory)
         card_paths = sorted(output_directory.glob("card_*.png"))
@@ -580,24 +598,20 @@ def render_shape_previews(source: str) -> None:
     publish_image(overview, "shapes_all.png")
 
 
-def render_practical_example(source: str) -> None:
-    """Render the event badge example card on a 16:9 canvas."""
-    section = extract_section(source, PRACTICAL_EXAMPLE_PATTERN)
-    yaml_source = extract_code_block(section, "yaml")
-    placeholder_photo = PROJECT_ROOT / "docs" / "assets" / "event_badge_photo.jpg"
-    if not placeholder_photo.exists():
-        raise FileNotFoundError(f"Missing placeholder portrait: {placeholder_photo}")
-    with tempfile.TemporaryDirectory() as temporary_directory:
-        work_directory = Path(temporary_directory)
-        yaml_path = work_directory / "card.yaml"
-        yaml_path.write_text(yaml_source + "\n", encoding="utf-8")
-        shutil.copyfile(placeholder_photo, work_directory / "photo.jpg")
-        spec, base_path = load_spec(yaml_path)
-        image = render_card(spec, base_path=base_path, scale=2)
-        publish_image(
-            render_to_canvas(image, DARK_BACKGROUND, padding=30),
-            "event_badge.png",
-        )
+def render_advanced_example(source: str) -> None:
+    """Render the show tickets from the Advanced example section."""
+    section = extract_section(source, ADVANCED_EXAMPLE_PATTERN)
+    cards = build_csv_cards(
+        section,
+        resources={
+            "theater.jpg": ADVANCED_EXAMPLE_THEATER_PHOTO,
+            "noto_sans_jp.ttf": ADVANCED_EXAMPLE_FONT,
+        },
+    )
+    if len(cards) != len(ADVANCED_TICKET_FILENAMES):
+        raise ValueError("Advanced example did not render three tickets.")
+    for card, filename in zip(cards, ADVANCED_TICKET_FILENAMES, strict=True):
+        publish_image(card, filename)
 
 
 def render_positioning_debug() -> None:
@@ -638,7 +652,7 @@ def main() -> None:
     render_introduction_cards(source)
     render_shape_previews(source)
     render_basic_example(source)
-    render_practical_example(source)
+    render_advanced_example(source)
     render_positioning_debug()
     render_spec_image(COLORS_GRADIENTS_SPEC, "colors_gradients.png")
     render_spec_image(TEXT_PREVIEW_SPEC, "text_preview.png")

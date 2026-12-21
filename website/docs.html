@@ -688,8 +688,8 @@ elements:
 <li><code>--margins</code> sets the horizontal and vertical page margins in millimeters (default <code>2 2</code>).</li>
 <li><code>--output</code> sets the PDF path (default <code>output.pdf</code>). Cards are laid out on A4 pages.</li>
 </ul></div></div><a class="lesson-jump lesson-jump-next" href="#basic-example" data-lesson-jump="basic-example"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Examples - Basic example</a></article></div></div><div class="lesson-slide" data-lesson-slide="basic-example" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="basic-example" data-lesson="basic-example" data-category="examples"><a class="lesson-jump lesson-jump-prev" href="#export-as-pdf" data-lesson-jump="export-as-pdf"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Building and exporting - Export as PDF</a><header class="lesson-header"><span class="lesson-category">Examples</span><h2>Basic example</h2></header><figure class="doc-figure"><img alt="Basic example cards" src="assets/basic_example_cards.png"/></figure><p><code>deck.csv</code> is a UTF-8 semicolon-separated file. The first row holds column names; each following row produces one card. Reference a column anywhere in <code>deck.yaml</code> as <code>%column_name%</code>. Quote macros in YAML so <code>%</code> is not parsed as a directive, for example <code>text: "%greeting%"</code>.</p><p>An exact macro as a whole value keeps the CSV value's type; a macro inside a longer string is replaced as text. Macros are replaced in all strings, including lists and objects.</p><pre><code class="language-csv">name;greeting;r;g;b
-John;Nice to see you again;0;255;0
-Alice;Have a great day;255;0;0
+John;Nice to see you again;120;255;140
+Alice;Have a great day;255;150;150
 </code></pre><p>This <code>deck.yaml</code> uses the CSV columns for the text and color of each card:</p><pre><code class="language-yaml">width: 250
 height: 350
 background_color: [100, 100, 100]
@@ -712,56 +712,104 @@ elements:
     position: [0, 25]
     relative_to: ["name", "bottom-center"]
     anchor: top-center
-</code></pre><a class="lesson-jump lesson-jump-next" href="#advanced-example" data-lesson-jump="advanced-example"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Examples - Advanced example</a></article></div></div><div class="lesson-slide" data-lesson-slide="advanced-example" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="advanced-example" data-lesson="advanced-example" data-category="examples"><a class="lesson-jump lesson-jump-prev" href="#basic-example" data-lesson-jump="basic-example"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Examples - Basic example</a><header class="lesson-header"><span class="lesson-category">Examples</span><h2>Advanced example</h2></header><figure class="doc-figure"><img alt="Event badge example rendered card" src="assets/event_badge.png"/></figure><p>An event badge with a gradient header band, text placed absolutely on the band, a resized photo with a drop shadow, a divider line, and text anchored below the photo.</p><pre><code class="language-yaml">width: 300
-height: 420
-background_color: "#f4efe6"
+</code></pre><a class="lesson-jump lesson-jump-next" href="#advanced-example" data-lesson-jump="advanced-example"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Examples - Advanced example</a></article></div></div><div class="lesson-slide" data-lesson-slide="advanced-example" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="advanced-example" data-lesson="advanced-example" data-category="examples"><a class="lesson-jump lesson-jump-prev" href="#basic-example" data-lesson-jump="basic-example"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Examples - Basic example</a><header class="lesson-header"><span class="lesson-category">Examples</span><h2>Advanced example</h2></header><figure class="doc-figure"><img alt="Jazz Night ticket" src="assets/ticket_jazz_night.png"/></figure><figure class="doc-figure"><img alt="Soul Revue ticket" src="assets/ticket_soul_revue.png"/></figure><figure class="doc-figure"><img alt="Latin Lounge ticket" src="assets/ticket_latin_lounge.png"/></figure><p>A theater ticket with a cropped photo, a colored overlay, perforation notches, rotated text, and a variable font. One CSV row per show sets the text and the ticket color.</p><pre><code class="language-yaml"># Canvas
+width: 640
+height: 360
+background_color: "#151222"
+
 elements:
-  - type: rectangle # gradient header band
-    size: [300, 64]
+  # Theater photo
+  - id: photo
+    type: image
+    path: theater.jpg
+    position: [40, 50]
+    filters:
+      crop_box: [0, 120, 960, 446]
+      resize: [560, 260]
+      rounded_corners: 22
+
+  # Ticket body with a colored gradient overlay
+  - id: ticket
+    type: rectangle
+    size: [560, 260]
+    position: [0, 0]
+    relative_to: [photo, top-left]
+    corner_radius: 22
     color:
       gradient: linear
-      from: "#1c263a"
-      to: "#2f4468"
-    id: header
-  - type: text # card title, centered on the band
-    text: "PLAYER CARD"
-    font_size: 20
-    letter_spacing: 4
-    color: [255, 255, 255]
-    position: [150, 22]
-    anchor: top-center
-  - type: text # badge number, right-aligned on the band
-    text: "NO. 0017"
-    font_size: 12
-    color: "#9fb4d4"
-    position: [284, 42]
-    anchor: top-right
-  - type: image # portrait, centered, with a soft drop shadow
-    path: photo.jpg
-    filters: {resize: [200, 200]}
-    position: [50, 88]
-    shadow: {offset: [4, 4], blur: 6, color: "#000000"}
-    id: photo
-  - type: line # divider under the photo
-    position: [50, 300, 250, 300]
+      from: "%ticket_from%"
+      to: "%ticket_to%"
+      angle: 90
+
+  # Perforation line and notches
+  - type: line
+    position: [175, 28, 175, 232]
+    relative_to: [ticket, top-left]
     thickness: 2
-    color: "#2f4468"
-  - type: text # name, centered under the photo
-    text: "Ada Lovelace"
-    font_size: 24
-    color: "#101622"
-    relative_to: ["photo", "bottom-center"]
-    position: [0, 24]
-    anchor: top-center
-    id: name
-  - type: text # role line, centered under the name
-    text: "Analyst - London"
-    font_size: 14
-    color: "#5f7ba8"
-    relative_to: ["name", "bottom-center"]
-    position: [0, 10]
-    anchor: top-center
-</code></pre><p>Save this as <code>deck.yaml</code> and replace <code>photo.jpg</code> with your own image path, relative to the project folder. With no <code>deck.csv</code> present, <code>decksmith build</code> renders it as a single card.</p><a class="lesson-jump lesson-jump-next" href="#troubleshooting" data-lesson-jump="troubleshooting"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Troubleshooting</a></article></div></div><div class="lesson-slide" data-lesson-slide="troubleshooting" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="troubleshooting" data-lesson="troubleshooting" data-category="troubleshooting"><a class="lesson-jump lesson-jump-prev" href="#advanced-example" data-lesson-jump="advanced-example"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Examples - Advanced example</a><header class="lesson-header"><h2>Troubleshooting</h2></header><ul>
+    color: "#15122266"
+
+  - type: circle
+    radius: 16
+    position: [175, 0]
+    relative_to: [ticket, top-left]
+    anchor: center
+    color: "#151222"
+
+  - type: circle
+    radius: 16
+    position: [175, 260]
+    relative_to: [ticket, top-left]
+    anchor: center
+    color: "#151222"
+
+  # Schedule
+  - type: text
+    text: "%schedule%"
+    font_path: noto_sans_jp.ttf
+    font_size: 11
+    font_variant: Bold
+    letter_spacing: 2
+    color: "#151222"
+    position: [202, 26]
+    relative_to: [ticket, top-left]
+
+  # Show title
+  - type: text
+    text: "%headline%\n%subheadline%"
+    font_path: noto_sans_jp.ttf
+    font_size: 54
+    font_variant: Black
+    color: "#151222"
+    position: [198, 44]
+    relative_to: [ticket, top-left]
+
+  # Show details
+  - type: text
+    text: "%details%"
+    font_path: noto_sans_jp.ttf
+    font_size: 13
+    font_variant: Medium
+    color: "#151222"
+    position: [204, 192]
+    relative_to: [ticket, top-left]
+
+  # Rotated stub label
+  - type: text
+    text: "ADMIT ONE"
+    font_path: noto_sans_jp.ttf
+    font_size: 13
+    font_variant: Bold
+    letter_spacing: 3
+    color: "#151222"
+    position: [88, 130]
+    relative_to: [ticket, top-left]
+    anchor: center
+    rotation: 90
+</code></pre><pre><code class="language-csv">headline;subheadline;schedule;details;ticket_from;ticket_to
+JAZZ;NIGHT;FRIDAY / 21:00 / ROOM 4;Live quartet · Doors 20:30;#f6c344;#f6c34499
+SOUL;REVUE;SATURDAY / 20:30 / MAIN HALL;House band · Doors 20:00;#ef7b5b;#ef7b5b99
+LATIN;LOUNGE;SUNDAY / 19:00 / STUDIO B;Trio · Doors 18:30;#4fc3b5;#4fc3b599
+</code></pre><p>Save this as <code>deck.yaml</code> and replace <code>theater.jpg</code> and <code>noto_sans_jp.ttf</code> with your own image and font paths, relative to the project folder. Run <code>decksmith build</code> to render the three tickets.</p><p>Theater photo: Rennes Opéra salle by Pymouss, CC BY-SA 3.0, via Wikimedia Commons.</p><a class="lesson-jump lesson-jump-next" href="#troubleshooting" data-lesson-jump="troubleshooting"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next: Troubleshooting</a></article></div></div><div class="lesson-slide" data-lesson-slide="troubleshooting" hidden><div class="lesson-scroll" tabindex="0"><article class="lesson" id="troubleshooting" data-lesson="troubleshooting" data-category="troubleshooting"><a class="lesson-jump lesson-jump-prev" href="#advanced-example" data-lesson-jump="advanced-example"><i class="fas fa-arrow-up" aria-hidden="true"></i> Previous: Examples - Advanced example</a><header class="lesson-header"><h2>Troubleshooting</h2></header><ul>
 <li><strong><code>Element with id '...' not found for relative positioning.</code></strong> The referenced <code>id</code> is missing or defined later. Define the referenced element earlier in <code>elements</code>, or use the canvas <code>id</code>.</li>
 <li><strong>A shape or line is invisible.</strong> Shapes need <code>color</code> or <code>outline_color</code>; lines need <code>color</code>.</li>
 <li><strong><code>overflow: fit requires width</code> or <code>overflow: crop requires width</code>.</strong> Set <code>width</code> on the text element.</li>

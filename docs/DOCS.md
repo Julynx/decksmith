@@ -506,8 +506,8 @@ An exact macro as a whole value keeps the CSV value's type; a macro inside a lon
 
 ```csv
 name;greeting;r;g;b
-John;Nice to see you again;0;255;0
-Alice;Have a great day;255;0;0
+John;Nice to see you again;120;255;140
+Alice;Have a great day;255;150;150
 ```
 
 This `deck.yaml` uses the CSV columns for the text and color of each card:
@@ -539,63 +539,120 @@ elements:
 
 ### Advanced example
 
-![Event badge example rendered card](assets/event_badge.png)
+![Jazz Night ticket](assets/ticket_jazz_night.png)
 
-An event badge with a gradient header band, text placed absolutely on the band, a resized photo with a drop shadow, a divider line, and text anchored below the photo.
+![Soul Revue ticket](assets/ticket_soul_revue.png)
+
+![Latin Lounge ticket](assets/ticket_latin_lounge.png)
+
+A theater ticket with a cropped photo, a colored overlay, perforation notches, rotated text, and a variable font. One CSV row per show sets the text and the ticket color.
 
 ```yaml
-width: 300
-height: 420
-background_color: "#f4efe6"
+# Canvas
+width: 640
+height: 360
+background_color: "#151222"
+
 elements:
-  - type: rectangle # gradient header band
-    size: [300, 64]
+  # Theater photo
+  - id: photo
+    type: image
+    path: theater.jpg
+    position: [40, 50]
+    filters:
+      crop_box: [0, 120, 960, 446]
+      resize: [560, 260]
+      rounded_corners: 22
+
+  # Ticket body with a colored gradient overlay
+  - id: ticket
+    type: rectangle
+    size: [560, 260]
+    position: [0, 0]
+    relative_to: [photo, top-left]
+    corner_radius: 22
     color:
       gradient: linear
-      from: "#1c263a"
-      to: "#2f4468"
-    id: header
-  - type: text # card title, centered on the band
-    text: "PLAYER CARD"
-    font_size: 20
-    letter_spacing: 4
-    color: [255, 255, 255]
-    position: [150, 22]
-    anchor: top-center
-  - type: text # badge number, right-aligned on the band
-    text: "NO. 0017"
-    font_size: 12
-    color: "#9fb4d4"
-    position: [284, 42]
-    anchor: top-right
-  - type: image # portrait, centered, with a soft drop shadow
-    path: photo.jpg
-    filters: {resize: [200, 200]}
-    position: [50, 88]
-    shadow: {offset: [4, 4], blur: 6, color: "#000000"}
-    id: photo
-  - type: line # divider under the photo
-    position: [50, 300, 250, 300]
+      from: "%ticket_from%"
+      to: "%ticket_to%"
+      angle: 90
+
+  # Perforation line and notches
+  - type: line
+    position: [175, 28, 175, 232]
+    relative_to: [ticket, top-left]
     thickness: 2
-    color: "#2f4468"
-  - type: text # name, centered under the photo
-    text: "Ada Lovelace"
-    font_size: 24
-    color: "#101622"
-    relative_to: ["photo", "bottom-center"]
-    position: [0, 24]
-    anchor: top-center
-    id: name
-  - type: text # role line, centered under the name
-    text: "Analyst - London"
-    font_size: 14
-    color: "#5f7ba8"
-    relative_to: ["name", "bottom-center"]
-    position: [0, 10]
-    anchor: top-center
+    color: "#15122266"
+
+  - type: circle
+    radius: 16
+    position: [175, 0]
+    relative_to: [ticket, top-left]
+    anchor: center
+    color: "#151222"
+
+  - type: circle
+    radius: 16
+    position: [175, 260]
+    relative_to: [ticket, top-left]
+    anchor: center
+    color: "#151222"
+
+  # Schedule
+  - type: text
+    text: "%schedule%"
+    font_path: noto_sans_jp.ttf
+    font_size: 11
+    font_variant: Bold
+    letter_spacing: 2
+    color: "#151222"
+    position: [202, 26]
+    relative_to: [ticket, top-left]
+
+  # Show title
+  - type: text
+    text: "%headline%\n%subheadline%"
+    font_path: noto_sans_jp.ttf
+    font_size: 54
+    font_variant: Black
+    color: "#151222"
+    position: [198, 44]
+    relative_to: [ticket, top-left]
+
+  # Show details
+  - type: text
+    text: "%details%"
+    font_path: noto_sans_jp.ttf
+    font_size: 13
+    font_variant: Medium
+    color: "#151222"
+    position: [204, 192]
+    relative_to: [ticket, top-left]
+
+  # Rotated stub label
+  - type: text
+    text: "ADMIT ONE"
+    font_path: noto_sans_jp.ttf
+    font_size: 13
+    font_variant: Bold
+    letter_spacing: 3
+    color: "#151222"
+    position: [88, 130]
+    relative_to: [ticket, top-left]
+    anchor: center
+    rotation: 90
 ```
 
-Save this as `deck.yaml` and replace `photo.jpg` with your own image path, relative to the project folder. With no `deck.csv` present, `decksmith build` renders it as a single card.
+```csv
+headline;subheadline;schedule;details;ticket_from;ticket_to
+JAZZ;NIGHT;FRIDAY / 21:00 / ROOM 4;Live quartet · Doors 20:30;#f6c344;#f6c34499
+SOUL;REVUE;SATURDAY / 20:30 / MAIN HALL;House band · Doors 20:00;#ef7b5b;#ef7b5b99
+LATIN;LOUNGE;SUNDAY / 19:00 / STUDIO B;Trio · Doors 18:30;#4fc3b5;#4fc3b599
+```
+
+Save this as `deck.yaml` and replace `theater.jpg` and `noto_sans_jp.ttf` with your own image and font paths, relative to the project folder. Run `decksmith build` to render the three tickets.
+
+Theater photo: Rennes Opéra salle by Pymouss, CC BY-SA 3.0, via Wikimedia Commons.
 
 ## Troubleshooting
 
