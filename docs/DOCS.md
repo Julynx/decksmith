@@ -42,31 +42,40 @@ elements:
   - type: rectangle
     size: [8, 198]
     color: "%accent%"
-  - type: text
+  - id: name
+    type: text
     text: "%name%"
     font_size: 22
     color: "#16233a"
     position: [34, 30]
-  - type: text
+  - id: role
+    type: text
     text: "%role%"
     font_size: 11
     letter_spacing: 1
     color: "#64758e"
-    position: [34, 62]
-  - type: rectangle
+    position: [0, 10]
+    relative_to: ["name", "bottom-left"]
+  - id: divider
+    type: rectangle
     size: [282, 1]
     color: "#d8cfc0"
-    position: [34, 88]
-  - type: text
+    position: [0, 13]
+    relative_to: ["role", "bottom-left"]
+  - id: email
+    type: text
     text: "%email%"
     font_size: 12
     color: "#2f435c"
-    position: [34, 112]
-  - type: text
+    position: [0, 23]
+    relative_to: ["divider", "bottom-left"]
+  - id: phone
+    type: text
     text: "%phone%"
     font_size: 12
     color: "#60738a"
-    position: [34, 136]
+    position: [0, 9]
+    relative_to: ["email", "bottom-left"]
   - type: circle
     radius: 9
     color: "%accent%"
@@ -277,7 +286,12 @@ The aliases `true`, `1`, and `yes` mean `overflow`; `false`, `0`, and `no` mean 
 
 ![Image filters](assets/images_preview.png)
 
-An element of `type: image` requires `path`: the path to an image file, resolved from the project folder. Its optional `filters` object applies image filters in the order written.
+| Key | Required | Default | Description |
+| --- | --- | --- | --- |
+| `path` | Yes | - | Path to an image file, resolved from the project folder. |
+| `filters` | No | - | Image filters applied in the order written. |
+
+The `filters` object accepts these filters:
 
 | Filter | Value | Description |
 | --- | --- | --- |
@@ -326,7 +340,11 @@ Shapes are placed by their bounding box. By default `anchor` is `top-left`, so `
 
 ![Line shape](assets/shape_line.png)
 
-A `line` is drawn diagonally inside the rectangle given by `position`: `[x1, y1, x2, y2]` are two opposite corners, and the line connects them. `position` therefore requires four values instead of two. `thickness` defaults to `1`. Lines use `color` (plain or gradient) instead of `outline_color`; without a color the line is not visible.
+| Key | Required | Default | Description |
+| --- | --- | --- | --- |
+| `thickness` | No | `1` | Line width in pixels. |
+
+A line connects the two opposite corners given by `position`: `[x1, y1, x2, y2]`. Lines use `color` (plain or gradient) instead of `outline_color`; without a color the line is not visible.
 
 ```yaml
 - type: line
@@ -341,7 +359,11 @@ A `line` is drawn diagonally inside the rectangle given by `position`: `[x1, y1,
 
 ![Rectangle shape](assets/shape_rectangle.png)
 
-A `rectangle` has `size: [w, h]`. Set `corner_radius` (pixels, default `0`) to round its corners. `corners` is four booleans in the order top-left, top-right, bottom-right, bottom-left: `true` rounds that corner and `false` leaves it square. When omitted, all four corners use `corner_radius`.
+| Key | Required | Default | Description |
+| --- | --- | --- | --- |
+| `size` | Yes | - | Width and height, `[w, h]`. |
+| `corner_radius` | No | `0` | Corner radius in pixels. |
+| `corners` | No | - | Four booleans in the order top-left, top-right, bottom-right, bottom-left. `true` rounds that corner and `false` leaves it square. When omitted, all four corners use `corner_radius`. |
 
 ```yaml
 - type: rectangle
@@ -356,7 +378,9 @@ A `rectangle` has `size: [w, h]`. Set `corner_radius` (pixels, default `0`) to r
 
 ![Circle shape](assets/shape_circle.png)
 
-A `circle` has a `radius`. Its bounding box is a square of side `2 * radius`. Use `anchor: center` to place it by its center.
+| Key | Required | Default | Description |
+| --- | --- | --- | --- |
+| `radius` | Yes | - | Radius in pixels. Its bounding box is a square of side `2 * radius`. |
 
 ```yaml
 - type: circle
@@ -372,7 +396,9 @@ A `circle` has a `radius`. Its bounding box is a square of side `2 * radius`. Us
 
 ![Ellipse shape](assets/shape_ellipse.png)
 
-An `ellipse` has `size: [w, h]`. It is drawn inside that box, tangent to its four sides.
+| Key | Required | Default | Description |
+| --- | --- | --- | --- |
+| `size` | Yes | - | Width and height, `[w, h]`. The ellipse is drawn inside that box, tangent to its four sides. |
 
 ```yaml
 - type: ellipse
@@ -387,7 +413,9 @@ An `ellipse` has `size: [w, h]`. It is drawn inside that box, tangent to its fou
 
 ![Polygon shape](assets/shape_polygon.png)
 
-A `polygon` has a list of `points: [[x, y], ...]` used as vertices. The points are relative to each other; `position` and `anchor` place the bounding box around them.
+| Key | Required | Default | Description |
+| --- | --- | --- | --- |
+| `points` | Yes | - | Vertex list, `[[x, y], ...]`. Points are relative to each other; `position` and `anchor` place the bounding box around them. |
 
 ```yaml
 - type: polygon
@@ -405,7 +433,10 @@ A `polygon` has a list of `points: [[x, y], ...]` used as vertices. The points a
 
 ![Regular polygon shape](assets/shape_regular_polygon.png)
 
-A `regular-polygon` has a `radius` and a number of `sides`. Its bounding box is a square of side `2 * radius`. Rotate it with `rotation`. Use `anchor: center` to place it by its center.
+| Key | Required | Default | Description |
+| --- | --- | --- | --- |
+| `radius` | Yes | - | Radius in pixels. Its bounding box is a square of side `2 * radius`. |
+| `sides` | Yes | - | Number of sides. |
 
 ```yaml
 - type: regular-polygon

@@ -29,8 +29,16 @@ DETAILS_PATTERN = re.compile(
 TABLE_CAPTIONS = {
     "writing-a-deckyaml-spec": ["Canvas keys", "Common element properties"],
     "text": ["Text properties"],
-    "images": ["Image filters"],
-    "shapes": ["Filled shape properties"],
+    "images": ["Image properties", "Image filters"],
+    "shapes": [
+        "Filled shape properties",
+        "Line properties",
+        "Rectangle properties",
+        "Circle properties",
+        "Ellipse properties",
+        "Polygon properties",
+        "Regular polygon properties",
+    ],
 }
 
 
